@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0CYA2qok4HpfUUpjMbYoSHDgs7bs7GnmrAmVx3pazCY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yae6aFJhfdmabhsDg/BYEKhYT/DRFbnBdvIVsZ6yrfE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -479,6 +479,24 @@ button.io:active{background:var(--surface-2)}
 .ex-op .c{display:block;font-size:13px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ex-op:active,.ex-op[aria-selected="true"]{background:var(--press)}
 .ex-op:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.cb{position:relative}
+.cb .inp{padding-right:44px}
+.cb-seta{position:absolute;top:0;right:0;bottom:0;width:44px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:var(--muted);border-radius:0 13px 13px 0;padding:0}
+.cb-seta svg{width:20px;height:20px;transition:transform .15s}
+.cb.aberto .cb-seta svg{transform:rotate(180deg)}
+.cb-seta:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.two.wd-topo{position:relative}
+.wd-ops{position:absolute;left:0;right:0;top:calc(100% - 8px);z-index:5;margin:0;max-height:286px;overflow-y:auto;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+@media (max-width:360px){.two.wd-topo{grid-template-columns:1fr;gap:0}}
+.wd-ops .cj{white-space:nowrap}
+.wd-neg{background:var(--neg-bg);border:1.5px solid var(--neg-line);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14.5px;overflow-wrap:anywhere}
+.wd-neg .t{color:var(--neg);font-weight:800;font-size:16px;margin:0 0 6px}
+.wd-neg p{margin:0 0 8px}
+.wd-neg dl{margin:0 0 8px;display:grid;gap:4px}
+.wd-neg dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wd-neg dt{color:var(--muted)}
+.wd-neg dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.wd-neg .btn{margin-top:2px;max-width:100%;white-space:normal;text-align:left;line-height:1.25;padding-top:8px;padding-bottom:8px}
 .cnpj-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .cnpj-in .btn{min-height:50px}
 #f-cnpj{font-variant-numeric:tabular-nums}
@@ -1112,7 +1130,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.8';
+const APP_VERSION = '0.9.9';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -1817,7 +1835,7 @@ function exChaves() {
   };
 }
 
-function exLivro() {
+function exLivro(sq = state.saques) {
   const set = S(), K = exChaves(), mov = [];
   const add = (d, o, i, nome, cnpj, s, t, x) => mov.push({ d, o, i, k: K(nome, cnpj), nome: String(nome == null ? '' : nome).trim(), s, t, x });
   for (const a of state.aportes) {
@@ -1825,7 +1843,7 @@ function exLivro() {
     else if (!set.utxo || a.dest !== 'self') add(a.date, 0, 0, a.ex, a.cnpj, a.sats, 'compra', a);
   }
   if (set.utxo) {
-    for (const w of state.saques) add(w.date, 2, 0, w.ex, '', -(w.sats + (w.fee || 0)), 'saque', w);
+    for (const w of sq) add(w.date, 2, 0, w.ex, '', -(w.sats + (w.fee || 0)), 'saque', w);
     spendsEmOrdem().forEach((sp, i) => { for (const o of sp.outputs) if (o.kind === 'ex') add(sp.date, 4, i, o.ex, '', o.sats, 'dep', o); });
   }
   mov.sort((p, q) => p.d.localeCompare(q.d) || p.o - q.o || p.i - q.i);
@@ -2114,12 +2132,14 @@ function monthsGrid(map, st = 0) {
   const xx = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg>';
   let h = `<section class="sec months-card" aria-label="Histórico mensal de aportes e vendas"><div class="mc-head"><h2 class="sec-t">Seus meses</h2>${st ? `<span class="mc-sum">${st} ${st === 1 ? 'mês seguido' : 'meses seguidos'}</span>` : ''}</div>
     <div class="mgrid"><div class="mgrid-ml" aria-hidden="true">${'JFMAMJJASOND'.split('').map(l => `<span>${l}</span>`).join('')}</div>`;
+  const fa = Object.keys(map).sort()[0] || null;
   for (const y of years) {
     let done = 0, past = 0, row = '';
     for (let m = 1; m <= 12; m++) {
       const k = `${y}-${pad2(m)}`, o = map[k], cur = y === cy && m === cm;
       if (y === cy && m > cm) { row += '<span class="cell future" aria-hidden="true"></span>'; continue; }
-      if (o) { done++; past++; } else if (!cur) past++;
+      if (o) done++;
+      if (fa && k >= fa) past++;
       const v = vendas[k]; if (v) comVenda = true;
       const name = `${MONTHS_FULL[m - 1]} de ${y}`, din = x => S().hide ? '••••' : fmtMoney(x, vcur(), 2);
       const dinV = v => !fxOn() ? din(v.fiat) : S().hide ? '••••' : `${fmtMoney(v.r, 'BRL')} (${fmtMoney(v.u, 'USD')})`;
@@ -4244,7 +4264,10 @@ const ACT = {
   'edit-saque': el => { closeSheet(true); sheetSaque(el.dataset.id); },
   'save-saque': saveSaque,
   'del-saque': el => delSaque(el.dataset.id),
-  'wd-all': () => { const b = wdBase(fv('ex')), fee = parseIntSafe(fv('fee')) || 0; $('#sheet-body [name="sats"]').value = amtIn(Math.max(0, b.sats - fee)); updateWdCalc(); },
+  'wd-all': () => { const b = wdBase(fv('ex'), fv('date'), ui.form && ui.form.id), fee = parseIntSafe(fv('fee')) || 0; $('#sheet-body [name="sats"]').value = amtIn(Math.max(0, Math.floor(b.sats - fee))); wdAtualiza(); },
+  'wd-seta': () => { if (wdAberto()) wdFecha(); else wdAbre(''); },
+  'wd-pick': el => wdEscolhe(+el.dataset.i),
+  'wd-ajusta': () => { const r = wdConta(), el = $('#sheet-body [name="sats"]'); if (el) el.value = amtIn(Math.max(0, Math.floor(r.b.sats - r.fee))); wdAtualiza(); },
   'new-utxo': () => sheetNewUtxo(),
   'un-origin': el => { ui.form.origin = el.dataset.o; $$('[data-act="un-origin"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); $('#un-hint').textContent = UN_DICA[ui.form.origin === 'externo' ? 'externo' : 'aportes']; $('#fld-fee').hidden = ui.form.origin === 'externo'; const fc = $('#fld-cost'); if (fc) fc.hidden = ui.form.origin !== 'externo'; const t = $('#sheet-body [data-act="form-kyc"]'); ui.form.kyc = ui.form.origin !== 'externo'; t.classList.toggle('on', ui.form.kyc); },
   'save-new-utxo': saveNewUtxo,
@@ -4308,8 +4331,9 @@ document.addEventListener('input', e => {
     cnpjDecideLimpa(); cnpjInfo();
   }
   else if (k === 'ap-date') { const d = e.target.value; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !ui.form.touched) { const p = histPrice(d.slice(0, 7), apFc()); if (p) $('#f-price').value = fmtInput(p, 0); const h = $('#price-hint'); if (h) h.innerHTML = priceHint(d); } apFxData(); updateApCalc(); }
-  else if (k === 'wd-calc') updateWdCalc();
-  else if (k === 'wd-ex') { const t = $('#wd-all'); if (t) t.innerHTML = wdTudoTxt(wdBase(e.target.value)); }
+  else if (k === 'wd-calc') wdAtualiza();
+  else if (k === 'wd-ex') { wdAbre(e.target.value); wdAtualiza(); }
+  else if (k === 'wd-data') { if (wdAberto()) wdAbre(document.activeElement && document.activeElement.id === 'w-e' ? fv('ex') : ''); wdAtualiza(); }
   else if (k === 'fee-rate') { const v = +e.target.value; S().feeRate = v; $('#fr-val').textContent = v; $('#utxo-list').innerHTML = utxoRows(v); $('#utxo-sum').innerHTML = utxoSummary(v); $$('[data-act="fee-preset"]').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); }
   else if (k === 'sim') { const amt = parseNum($('#sim-amt').value); ui.sim.amount = amt; ui.sim.start = `${$('#sim-y').value}-${pad2(+$('#sim-m').value)}`; $('#sim-out').innerHTML = simOut(); }
   else if (k === 'gl') { ui.gl = e.target.value; $('#gl-list').innerHTML = glList(); }
@@ -4327,14 +4351,25 @@ document.addEventListener('change', e => {
   if (t.dataset && t.dataset.chg) onSettingChange(t.dataset.chg, t);
   if (t.dataset && t.dataset.file && t.files && t.files[0]) handleFile(t.files[0]);
 });
-document.addEventListener('mousedown', e => { if (e.target && e.target.closest && e.target.closest('#ex-sug')) e.preventDefault(); });
+document.addEventListener('mousedown', e => { if (e.target && e.target.closest && e.target.closest('#ex-sug, #wd-ops, #sheet-body .cb-seta')) e.preventDefault(); });
 document.addEventListener('focusout', e => { if (e.target && e.target.id === 'f-ex') setTimeout(() => { const a = document.activeElement; if (!a || a.id !== 'f-ex') exFecha(); }, 200); });
+document.addEventListener('focusin', e => { if (e.target && e.target.id === 'w-e' && !wdAberto()) wdAbre(''); });
+document.addEventListener('click', e => { if (e.target && e.target.id === 'w-e' && !wdAberto()) wdAbre(''); });
+document.addEventListener('focusout', e => { if (e.target && e.target.id === 'w-e') setTimeout(() => { const a = document.activeElement; if (!a || !(a.closest && a.closest('#sheet-body .wd-ex, #wd-ops'))) wdFecha(); }, 200); });
+document.addEventListener('pointerdown', e => { if (wdAberto() && !(e.target && e.target.closest && e.target.closest('#sheet-body .wd-ex, #wd-ops'))) wdFecha(); });
 document.addEventListener('keydown', e => {
   if (e.target && e.target.id === 'f-ex' && ui.form && (ui.form.exOps || []).length) {
     const s = ui.form.exSel == null ? -1 : ui.form.exSel;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); exMarca(e.key === 'ArrowDown' ? s + 1 : s < 0 ? -1 : s - 1); return; }
     if (e.key === 'Escape') { e.preventDefault(); exFecha(); return; }
     if (e.key === 'Enter' && s >= 0) { e.preventDefault(); exEscolhe(s); return; }
+  }
+  if (e.target && e.target.id === 'w-e' && ui.form && ui.form.kind === 'saque') {
+    const aberto = wdAberto(), s = ui.form.wdSel == null ? -1 : ui.form.wdSel;
+    if (e.key === 'ArrowDown' && !aberto) { e.preventDefault(); wdAbre(''); return; }
+    if (aberto && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); wdMarca(e.key === 'ArrowDown' ? s + 1 : s < 0 ? -1 : s - 1); return; }
+    if (aberto && e.key === 'Escape') { e.preventDefault(); wdFecha(); return; }
+    if (aberto && e.key === 'Enter' && s >= 0) { e.preventDefault(); wdEscolhe(s); return; }
   }
   if (e.key === 'Escape' && ui.sheet && !ui.sheet.opts.noClose) closeSheet();
   if (e.key === 'Enter' && e.target.matches && e.target.matches('input.inp[data-chg]')) { e.preventDefault(); e.target.blur(); return; }
@@ -4544,29 +4579,119 @@ function resolvePicker(p, defLabel, role = 'recebimento', ov = {}) {
 }
 function pickerBad(p) { return fv(p + 'address') === '__new' && !validAddr(fv(p + 'newAddr')); }
 
-function wdBase(nome) {
-  const L = exLivro(), k = exChaves()(nome, '');
-  return L.saldo.size > 1 && L.saldo.has(k) ? { sats: L.saldo.get(k), nome: L.nome(k) } : { sats: calc().ex, nome: '' };
+
+function wdSaldos(date, id) {
+  const L = exLivro(id ? state.saques.filter(w => w.id !== id) : state.saques), antes = new Map(), menor = new Map(), entra = new Set(), nomes = new Map();
+  for (const m of L.mov) {
+    if (m.s > 0) entra.add(m.k);
+    if (!m.k0 && m.nome && !isDefEx(m.nome)) { if (!nomes.has(m.k)) nomes.set(m.k, new Set()); nomes.get(m.k).add(m.nome); }
+    if (m.d < date || (m.d === date && m.o <= 2)) antes.set(m.k, m.saldo);
+    else if (!menor.has(m.k) || m.saldo < menor.get(m.k).s) menor.set(m.k, { s: m.saldo, d: m.d });
+  }
+  const lista = [...entra].map(k => {
+    const a = antes.get(k) || 0, mn = menor.get(k), lim = !!mn && mn.s < a;
+    return { k, nome: L.nome(k), cnpj: L.cnpj(k), nomes: [...(nomes.get(k) || [])], sats: Math.max(0, lim ? mn.s : a), depois: lim ? mn.d : null };
+  }).sort((p, q) => q.sats - p.sats || p.nome.localeCompare(q.nome, 'pt-BR'));
+  return { lista, antes };
 }
+const wdData = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d : todayISO();
+function wdDisp(nome, date, id) {
+  const T = wdSaldos(wdData(date), id), k0 = exChaves()(nome, '');
+  let o = T.lista.find(x => x.k === k0), chute = false;
+  if (!o) { let alvo = null, mx = 0; for (const [k, v] of T.antes) if (v > mx) { mx = v; alvo = k; } o = alvo ? T.lista.find(x => x.k === alvo) : null; chute = !!o; }
+  if (!o) o = { k: k0, nome: k0 === EX_NI ? EX_NI_NOME : String(nome || '').trim(), cnpj: '', nomes: [], sats: 0, depois: null };
+  return { ...o, chute, uma: T.lista.length <= 1, lista: T.lista };
+}
+
+function wdBase(nome, date, id) { const d = wdDisp(nome, date, id); return { ...d, nome: d.uma ? '' : d.nome }; }
 const wdTudoTxt = b => `Sacar todo o saldo da ${b.nome ? esc(b.nome) : 'corretora'} (${AMT(Math.max(0, b.sats))})`;
+
+function wdOps(q) {
+  const f = ui.form; if (!f || f.kind !== 'saque') return [];
+  const t = exNorm(q), dig = cnpjLimpo(q || ''), ops = wdSaldos(wdData(fv('date')), f.id).lista;
+  if (!t) return ops;
+  const combina = n => n.startsWith(t) || n.split(' ').some(w => w.startsWith(t)) || (t.length >= 2 && n.includes(t));
+  return ops.filter(o => [o.nome, ...o.nomes].map(exNorm).some(combina) || (dig.length >= 4 && /^\d/.test(dig) && o.cnpj.startsWith(dig)));
+}
+const wdAberto = () => { const b = $('#wd-ops'); return !!b && !b.hidden; };
+function wdExpande(v) {
+  for (const e of [$('#w-e'), $('#sheet-body [data-act="wd-seta"]')]) if (e) e.setAttribute('aria-expanded', v ? 'true' : 'false');
+  const c = $('#sheet-body .wd-ex .cb'); if (c) c.classList.toggle('aberto', !!v);
+  const el = $('#w-e'); if (el && !v) el.removeAttribute('aria-activedescendant');
+}
+function wdAbre(q = '') {
+  const f = ui.form, box = $('#wd-ops'); if (!f || f.kind !== 'saque' || !box) return;
+  const ops = wdOps(q), oc = S().hide;
+  f.wdOps = ops; f.wdSel = -1;
+  box.innerHTML = ops.map((o, i) => `<button type="button" class="ex-op" role="option" id="wd-op-${i}" aria-selected="false" data-act="wd-pick" data-i="${i}"><span class="n">${esc(o.nome)}</span><span class="c">${oc || o.sats >= 0.5 ? `${AMT(o.sats)} disponíveis` : 'Sem saldo disponível'}${o.cnpj ? ` · <span class="cj">CNPJ ${esc(cnpjFmt(o.cnpj))}</span>` : ''}</span></button>`).join('');
+  box.hidden = !ops.length; wdExpande(ops.length > 0);
+}
+function wdFecha() {
+  const box = $('#wd-ops'); if (box) { box.hidden = true; box.innerHTML = ''; }
+  wdExpande(false); if (ui.form && ui.form.kind === 'saque') { ui.form.wdOps = []; ui.form.wdSel = -1; }
+}
+function wdMarca(i) {
+  const f = ui.form, n = (f.wdOps || []).length; if (!n) return;
+  f.wdSel = (i + n) % n; $$('#wd-ops .ex-op').forEach((b, k) => b.setAttribute('aria-selected', k === f.wdSel ? 'true' : 'false'));
+  const el = $('#w-e'); if (el) el.setAttribute('aria-activedescendant', `wd-op-${f.wdSel}`);
+  const b = $(`#wd-op-${f.wdSel}`); if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest' });
+}
+function wdEscolhe(i) {
+  const f = ui.form, o = f && f.wdOps && f.wdOps[i], el = $('#w-e'); if (!o || !el) return;
+  el.value = o.k === EX_NI ? '' : o.nome;
+  wdFecha(); wdAtualiza(); el.blur();
+}
+
+function wdConta() {
+  const f = ui.form, sats = parseAmt(fv('sats')) || 0, fee = parseIntSafe(fv('fee')) || 0, date = wdData(fv('date')), ex = fv('ex').trim().slice(0, 60);
+  const b = wdDisp(ex, date, f && f.id), tot = sats + fee;
+  return { sats, fee, tot, date, ex, b, over: sats > 0 && tot > b.sats + 0.5, sig: [b.k, date, sats, fee].join('|') };
+}
+function wdNegHTML(r) {
+  if (!r.over) return '';
+  const b = r.b, nome = esc(b.nome || 'corretora'), oc = S().hide, max = Math.max(0, Math.floor(b.sats - r.fee));
+  const quem = b.chute ? `<p>“${esc(r.ex)}” não tem aporte registrado: o saque sai da ${nome}, a corretora com mais saldo nessa data.</p>` : '';
+  const depois = b.depois ? `<p>O saldo disponível já desconta os saques e as vendas registrados depois desta data (o menor saldo vem em ${fmtDate(b.depois)}).</p>` : '';
+  return `<p class="t">Saldo insuficiente na ${nome}</p>${quem}
+    <dl><div><dt>Saldo disponível</dt><dd>${AMT(b.sats)}</dd></div><div><dt>Total do saque (recebido + taxa)</dt><dd>${esc(amtTxt(r.tot))}</dd></div><div><dt>Passa do saldo em</dt><dd>${oc ? AMT(r.tot - b.sats) : esc(amtTxt(r.tot - b.sats))}</dd></div></dl>${depois}
+    <p>Confirmar esse valor deixa o saldo da ${nome} negativo e distorce o Mapa dos sats. Revise o valor ou registre antes os aportes que faltam.</p>
+    ${max > 0 ? `<button type="button" class="btn btn-q btn-s" data-act="wd-ajusta">Ajustar ao saldo: ${AMT(max)}${r.fee > 0 ? ` + ${esc(fmtSats(r.fee))} sats de taxa` : ''}</button>` : oc ? '' : `<p class="hint">${b.sats >= 0.5 ? 'O saldo disponível não cobre nem a taxa de saque.' : `A ${nome} não tem saldo disponível para um saque nessa data.`}</p>`}`;
+}
+function wdAtualiza() {
+  const f = ui.form; if (!f || f.kind !== 'saque') return;
+  const r = wdConta(), box = $('#wd-neg'), t = $('#wd-all'), bt = $('#sheet-body [data-act="save-saque"]');
+  if (t) t.innerHTML = wdTudoTxt({ ...r.b, nome: r.b.uma ? '' : r.b.nome });
+  if (box) { const h = wdNegHTML(r); if (box.innerHTML !== h) box.innerHTML = h; box.hidden = !h; }
+  const voz = $('#wd-voz'), est = r.over ? 'neg:' + r.b.k : 'ok';
+  if (voz && f.wdVoz !== est) {
+    if (r.over) voz.textContent = `Saldo insuficiente na ${r.b.nome || 'corretora'}${S().hide ? '' : `: disponível ${amtTxt(r.b.sats)}, o saque passa em ${amtTxt(r.tot - r.b.sats)}`}. Confirmar deixa o saldo negativo.`;
+    else if (f.wdVoz) voz.textContent = 'O saque cabe no saldo disponível.';
+    f.wdVoz = est;
+  }
+  if (bt && f.wdNegOk && f.wdNegOk !== r.sig) { f.wdNegOk = null; bt.textContent = f.id ? 'Salvar alterações' : 'Registrar saque'; bt.classList.add('btn-p'); bt.classList.remove('btn-d'); const e = $('#sheet-body .err.form'); if (e) e.hidden = true; }
+  updateWdCalc();
+}
 function sheetSaque(id) {
-  const s = S(), w = id ? byId(state.saques, id) : null, c = calc(), u = w ? byId(state.utxos, w.utxoId) : null;
-  const exList = exNames(), fee = w ? (w.fee || 0) : (s.wdFee || 0), ex0 = w ? w.ex : (s.exchange || exList[exList.length - 1] || ''), b0 = wdBase(ex0);
-  ui.form = { kind: 'saque', id, kyc: u ? !!u.kyc : true };
+  const s = S(), w = id ? byId(state.saques, id) : null, u = w ? byId(state.utxos, w.utxoId) : null;
+  const exList = exNames(), fee = w ? (w.fee || 0) : (s.wdFee || 0), ex0 = w ? w.ex : (s.exchange || exList[exList.length - 1] || ''), b0 = wdBase(ex0, w ? w.date : todayISO(), id);
+  ui.form = { kind: 'saque', id, kyc: u ? !!u.kyc : true, wdOps: [], wdSel: -1, wdNegOk: null, wdVoz: '' };
+  const v0 = w ? w.sats : Math.max(0, Math.floor(b0.sats - fee));
   openSheet('saque', () => `<h2>${w ? 'Editar saque' : 'Registrar saque'}</h2><p class="sub">Da corretora para a sua carteira. O saque cria um UTXO no endereço de destino.</p>
     ${u && u.spent ? `<p class="note" style="margin-bottom:14px">O UTXO deste saque foi gasto em ${fmtDate(u.spentAt)}. Se você mudar o valor, as transações seguintes são recalculadas.</p>` : ''}
-    <div class="two"><div class="field"><label for="w-d">Data</label><input class="inp" id="w-d" name="date" type="date" value="${w ? w.date : todayISO()}" max="${todayISO()}"></div>
-    <div class="field"><label for="w-e">Corretora</label><input class="inp" id="w-e" name="ex" list="wex" autocomplete="off" value="${esc(ex0)}" data-inp="wd-ex"><datalist id="wex">${exList.map(e => `<option value="${esc(e)}">`).join('')}</datalist></div></div>
+    <div class="two wd-topo"><div class="field"><label for="w-d">Data</label><input class="inp" id="w-d" name="date" type="date" value="${w ? w.date : todayISO()}" max="${todayISO()}" data-inp="wd-data"></div>
+    <div class="field wd-ex"><label for="w-e">Corretora</label><div class="cb"><input class="inp" id="w-e" name="ex" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="wd-ops" placeholder="${esc(EX_NI_NOME)}" value="${esc(ex0)}" data-inp="wd-ex"><button type="button" class="cb-seta" data-act="wd-seta" tabindex="-1" aria-label="Mostrar as corretoras" aria-controls="wd-ops" aria-expanded="false">${I.chev}</button></div></div>
+    <div class="ex-sug wd-ops" id="wd-ops" role="listbox" aria-label="Corretoras dos seus aportes" hidden></div></div>
     ${addrPicker('w_', u ? u.wallet : (state.wallets[0] || {}).id, u ? u.address : '__new', { exclude: u ? u.id : '' })}
-    <div class="two"><div class="field"><label for="w-s">Valor recebido (${unitName()})</label><input class="inp" id="w-s" name="sats" ${amtAttrs()} autocomplete="off" value="${(w ? w.sats : Math.max(0, b0.sats - fee)) ? amtIn(w ? w.sats : Math.max(0, b0.sats - fee)) : ''}" data-inp="wd-calc"></div>
+    <div class="two"><div class="field"><label for="w-s">Valor recebido (${unitName()})</label><input class="inp" id="w-s" name="sats" ${amtAttrs()} autocomplete="off" value="${v0 ? amtIn(v0) : ''}" data-inp="wd-calc"></div>
     <div class="field"><label for="w-f">Taxa de saque (sats)</label><input class="inp" id="w-f" name="fee" inputmode="numeric" autocomplete="off" data-num="int" value="${fmtSats(fee)}" data-inp="wd-calc"></div></div>
     ${w ? '' : `<p style="margin:-6px 0 12px"><button class="link-btn small" id="wd-all" data-act="wd-all">${wdTudoTxt(b0)}</button></p>`}
     <div class="calc-line" id="wd-calc"></div>
+    <div class="wd-neg" id="wd-neg" hidden></div><p class="sr" id="wd-voz" aria-live="polite"></p>
     <div class="field"><label for="w-l">Etiqueta do UTXO</label><input class="inp" id="w-l" name="label" autocomplete="off" value="${esc(u ? u.label : '')}" placeholder="Ex.: Saque ${esc(s.exchange || 'corretora')} ${fmtYM(nowYM())}"></div>
     <div class="two"><div class="field"><label for="w-t">TXID (opcional)</label><input class="inp mono" id="w-t" name="txid" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(u ? u.txid : '')}"></div><div class="field"><label for="w-v">vout (opcional)</label><input class="inp" id="w-v" name="vout" inputmode="numeric" autocomplete="off" value="${esc(u ? u.vout : '')}"></div></div>
     <div class="switch"><span><span class="t">Comprado com cadastro (KYC)</span><br><span class="d">Fica marcado no UTXO</span></span><button class="tog ${ui.form.kyc ? 'on' : ''}" data-act="form-kyc" aria-pressed="${ui.form.kyc}" aria-label="KYC"></button></div>
     <p class="err form" hidden style="margin-top:12px"></p><button class="btn btn-p block" style="margin-top:12px" data-act="save-saque">${w ? 'Salvar alterações' : 'Registrar saque'}</button>
-    ${w ? `<button class="btn btn-d block" style="margin-top:10px" data-act="del-saque" data-id="${w.id}">Desfazer saque</button>` : ''}`, { label: 'Saque', onOpen: updateWdCalc });
+    ${w ? `<button class="btn btn-d block" style="margin-top:10px" data-act="del-saque" data-id="${w.id}">Desfazer saque</button>` : ''}`, { label: 'Saque', onOpen: wdAtualiza });
 }
 function updateWdCalc() { const el = $('#wd-calc'); if (!el) return; const sats = parseAmt(fv('sats')) || 0, fee = parseIntSafe(fv('fee')) || 0; const out = sats + fee, pct = out ? fee / out * 100 : 0, over = sats > 0 && pct > S().wdPct; el.classList.toggle('over', over); el.innerHTML = sats > 0 ? `Sai da corretora: <b>${esc(amtTxt(out))}</b> · taxa ${esc(pct.toLocaleString('pt-BR', { maximumFractionDigits: 2 }))}%${over ? `, acima do seu limite de ${esc(String(S().wdPct).replace('.', ','))}%` : ''}` : 'Informe os sats que chegaram na carteira.'; }
 function saveSaque() {
@@ -4578,6 +4703,12 @@ function saveSaque() {
   if (vout && !/^\d+$/.test(vout)) return formErr('O vout é um número inteiro, como 0 ou 1.');
   if (u0 && u0.spent && date > u0.spentAt) return formErr(`O UTXO deste saque foi gasto em ${fmtDate(u0.spentAt)}. A data do saque não pode ser depois disso.`);
   if (pickerBad('w_')) return formErr('O endereço de destino não é válido.');
+  const r = wdConta();
+  if (r.over && f.wdNegOk !== r.sig) {
+    f.wdNegOk = r.sig; const bt = $('#sheet-body [data-act="save-saque"]');
+    if (bt) { bt.textContent = w ? 'Salvar com saldo negativo' : 'Registrar com saldo negativo'; bt.classList.remove('btn-p'); bt.classList.add('btn-d'); }
+    return formErr(`O saque passa do saldo disponível da ${r.b.nome || 'corretora'} em ${S().hide ? '••••' : amtTxt(r.tot - r.b.sats)}: o saldo dela fica negativo e o Mapa dos sats mostra a corretora abaixo de zero. Toque de novo para registrar assim mesmo, ou ajuste o valor.`);
+  }
   const def = `Saque ${ex || 'corretora'} ${fmtYM(date.slice(0, 7))}`;
   const ok = attempt(() => {
     const r = resolvePicker('w_', def); if (r.err) throw new Error(r.err);
@@ -5410,14 +5541,28 @@ function mapaGrafo() {
   };
   const taxa = (x0, y0, kk) => camada.topo.push(`<path class="el tf" d="M${mapaN(x0)} ${mapaN(y0)}C${mapaN(x0 + 9)} ${mapaN(y0)} ${mapaN(x0 + 12)} ${mapaN(y0 + 6)} ${mapaN(x0 + 13)} ${mapaN(y0 + 16)}" data-a="${kk}" data-b="${kk}"/><ellipse class="el tp" cx="${mapaN(x0 + 13)}" cy="${mapaN(y0 + 18.5)}" rx="2.3" ry="2.3" data-a="${kk}" data-b="${kk}"/>`);
   const rotU = u => `UTXO de ${fmtDate(u.date)}, ${walletName(u.wallet)}${qt(u.sats)}, ${u.kyc ? 'com' : 'sem'} KYC`;
-  const segs = [], atual = new Map();
+  const segs = [], atual = new Map(), segsK = new Map();
+  const fila = new Map(), deve = new Map(), pares = [], falta = new Map(), EPS = 1e-6;
+  const entra = (k, no, i, s) => {
+    const d = deve.get(k) || 0, p = Math.min(d, s); if (p > 0) deve.set(k, d - p); s -= p;
+    if (s > EPS) { if (!fila.has(k)) fila.set(k, []); fila.get(k).push({ no, c: i, s }); }
+  };
+  const sai = (k, no, i, s) => {
+    const q = fila.get(k) || [];
+    while (s > EPS && q.length) { const L = q[0], p = Math.min(L.s, s); L.s -= p; s -= p; if (L.no) pares.push([L.no, no, p, k, L.c, i]); if (L.s <= EPS) q.shift(); }
+    if (s > EPS) { deve.set(k, (deve.get(k) || 0) + s); falta.set(no, (falta.get(no) || 0) + s); }
+  };
   cols.forEach((c, i) => {
     const dep = c.t === 'tx' && c.D > 0, ks = dep ? [...c.depOut.keys()] : c.R ? [c.k] : [];
     for (const k of ks) {
+      if (c.t === 'aportes') entra(k, 'a:' + i, i, c.A);
+      else if (dep) entra(k, c.lane ? 't:' + c.sp.id : null, i, c.depOut.get(k) - c.depIn.get(k));
+      else if (c.t === 'venda') sai(k, 'v:' + c.a.id, i, c.V);
+      else if (c.t === 'saque') sai(k, 'w:' + c.w.id, i, c.S + c.F);
       const x0 = dep && c.lane ? c.x + MAPA.NW / 2 : c.x, de = atual.get(k); if (de) { de.x1 = x0; de.d1 = c.d; }
       const sats = dep ? c.depOut.get(k) : c.exOut;
       const novo = sats > 0 ? { s: segs.length, c: i, k, x0, x1: 0, d0: c.d, d1: null, sats } : null;
-      if (novo) segs.push(novo);
+      if (novo) { segs.push(novo); if (!segsK.has(k)) segsK.set(k, []); segsK.get(k).push(novo); }
       if (c.t === 'aportes' && novo) liga('a:' + i, 'r:' + novo.s, 'in');
       if (dep && novo && c.lane) liga('t:' + c.sp.id, 'r:' + novo.s, 'in');
       if (c.t === 'venda' && de) liga('r:' + de.s, 'v:' + c.a.id, 'out');
@@ -5428,6 +5573,19 @@ function mapaGrafo() {
     }
   });
   for (const g of atual.values()) if (g) g.x1 = xFim;
+  const via = (k, c0, c1) => (segsK.get(k) || []).filter(g => g.c >= c0 && g.c < c1).map(g => 'r:' + g.s);
+  const fontes = new Map(), destinos = new Map(), dest = a => destinos.get(a) || destinos.set(a, { saidas: [], resto: 0 }).get(a);
+  for (const [a, b, s, k, c0, c1] of pares) {
+    if (!fontes.has(b)) fontes.set(b, []);
+    fontes.get(b).push({ no: a, s, c: c0 }); dest(a).saidas.push({ no: b, s, c: c1 });
+    const v = via(k, c0, c1);
+    if (!dn.has(a)) dn.set(a, []); if (!up.has(b)) up.set(b, []);
+    dn.get(a).push([b, false, v]); up.get(b).push([a, false, v]);
+  }
+  for (const [k, q] of fila) for (const L of q) if (L.no && L.s > EPS) {
+    dest(L.no).resto += L.s; const v = via(k, L.c, Infinity);
+    if (v.length) { if (!dn.has(L.no)) dn.set(L.no, []); dn.get(L.no).push([v[v.length - 1], false, v]); }
+  }
   for (const g of segs) {
     const c = cols[g.c], R = rios.get(g.k), h = th(g.sats), yb = R.yB - h, kk = 'r:' + g.s;
     let L, d;
@@ -5530,7 +5688,7 @@ function mapaGrafo() {
   const svg = `<svg id="mapa-svg" width="${W}" height="${Hs}" viewBox="0 0 ${W} ${Hs}" preserveAspectRatio="none" role="group" aria-label="${esc(resumo)}">${defs}${fundo.join('')}${camada.rio.join('')}${camada.fita.join('')}${camada.banda.join('')}${camada.bolha.join('')}${camada.topo.join('')}</svg>`;
   const rots = [...rioL.map(R => ({ y: R.top + 3, t: R.nome })), ...faixas.map(f => ({ y: f.top + 3, t: walletName(f.w) })), ...(N ? [{ y: base - 2, t: 'Saiu' }] : [])];
   const ordem = [...nos.entries()].sort((p, q) => p[1].x - q[1].x).map(e => e[0]);
-  return { cols, vida, segs, nos, dn, up, ordem, W, H: Hs + MAPA.AX, Hs, k, MIN, rio, rios: rioL, faixas, base, xFim, svg, rots, eixo, bolhas, els: null, lv: null };
+  return { cols, vida, segs, nos, dn, up, ordem, W, H: Hs + MAPA.AX, Hs, k, MIN, rio, rios: rioL, faixas, base, xFim, svg, rots, eixo, bolhas, lin: { fontes, destinos, falta }, els: null, lv: null };
 }
 
 
@@ -5538,9 +5696,10 @@ function mapaLinhagem(k) {
   const M = ui.mapa, lv = new Map();
   for (const adj of [M.up, M.dn]) {
     const nv = new Map([[k, 2]]); let fila = [k];
-    while (fila.length) { const n = fila.pop(); for (const [to, fraca] of adj.get(n) || []) if (!fraca && !nv.has(to)) { nv.set(to, 2); fila.push(to); } }
+    const poe = (n, l) => { if (!nv.has(n)) { nv.set(n, l); fila.push(n); } };
+    while (fila.length) { const n = fila.pop(); for (const [to, fraca, via] of adj.get(n) || []) if (!fraca) { poe(to, 2); if (via) for (const g of via) poe(g, 2); } }
     fila = [...nv.keys()];
-    while (fila.length) { const n = fila.pop(); for (const [to] of adj.get(n) || []) if (!nv.has(to)) { nv.set(to, 1); fila.push(to); } }
+    while (fila.length) { const n = fila.pop(); for (const [to, , via] of adj.get(n) || []) { poe(to, 1); if (via) for (const g of via) poe(g, 1); } }
     for (const [n, l] of nv) lv.set(n, Math.max(lv.get(n) || 0, l));
   }
   return lv;
@@ -5601,6 +5760,26 @@ function mapaPopPos() {
   const x = Math.max(6, Math.min(W - w - 6, cx - w / 2)), y = Math.max(6, Math.min(H - h - 6, (topo + pe) / 2 > H / 2 ? topo - h - 10 : pe + 10));
   p.style.left = Math.round(x) + 'px'; p.style.top = Math.round(y) + 'px';
 }
+
+function mapaLinTxt(k) {
+  const M = ui.mapa, L = M && M.lin; if (!L) return '';
+  const dia = no => { const n = M.nos.get(no); return n && n.c ? n.c.d : ''; };
+  const periodo = ds => { ds = ds.filter(Boolean).sort(); return !ds.length ? '' : ds[0] === ds[ds.length - 1] ? ` de ${fmtDate(ds[0])}` : ` de ${fmtDate(ds[0])} a ${fmtDate(ds[ds.length - 1])}`; };
+  const qtd = (n, um, varios) => n === 1 ? um : `${n} ${varios}`;
+  const fs = L.fontes.get(k) || [], d = L.destinos.get(k), falta = L.falta.get(k) || 0; let h = '';
+  if (fs.length) {
+    const na = fs.filter(f => f.no.startsWith('a:')).length, nt = fs.length - na;
+    const quem = fs.length === 1 ? (na ? 'o aporte' : 'o envio para a corretora') : [na ? qtd(na, '1 aporte', 'aportes') : '', nt ? qtd(nt, '1 envio para a corretora', 'envios para a corretora') : ''].filter(Boolean).join(' e ');
+    h += `<p>De onde veio, na ordem de chegada: ${quem}${periodo(fs.map(f => dia(f.no)))}.</p>`;
+  }
+  if (falta >= 0.5) h += `<p class="mp-av">${AMT(falta)} passaram do saldo registrado da corretora: faltam aportes antes ${k.startsWith('v:') ? 'desta venda' : 'deste saque'}, ou o valor está maior que o real.</p>`;
+  if (d) {
+    const n = d.saidas.length, nw = d.saidas.filter(x => x.no.startsWith('w:')).length, nv = n - nw, resto = d.resto >= 0.5;
+    const quem = n === 1 ? (nw ? 'o saque' : 'a venda') : [nw ? qtd(nw, '1 saque', 'saques') : '', nv ? qtd(nv, '1 venda', 'vendas') : ''].filter(Boolean).join(' e ');
+    if (n || resto) h += `<p>Para onde foi, na ordem de chegada: ${n ? quem + periodo(d.saidas.map(x => dia(x.no))) : ''}${resto ? (n ? `; ${AMT(d.resto)} ainda na corretora` : 'ainda está na corretora') : ''}.</p>`;
+  }
+  return h;
+}
 function mapaPopHTML(k) {
   const M = ui.mapa, n = M && M.nos.get(k); if (!n) return '';
   const tag = kyc => kyc ? '<span class="tag k">KYC</span>' : '<span class="tag">sem KYC</span>', lin = t => `<p>${t}</p>`;
@@ -5622,7 +5801,7 @@ function mapaPopHTML(k) {
     if (dep.length) ls.push(`Para a corretora (${esc(depN)}): ${AMT(dep.reduce((t, o) => t + o.sats, 0))}`);
     if (para) ls.push(`Para mim: ${AMT(para)}`); if (troco) ls.push(`Troco: ${AMT(troco)}`); if (sv) ls.push(`Vendido: ${AMT(sv.sats)}`); if (env) ls.push(`Enviado: ${AMT(env)}`);
     ls.push(`Taxa da rede: ${emSats(sp.fee || 0)}`);
-    return `<p class="mp-t"><b>${esc(sp.saleId ? 'Venda pela carteira' : txKind(sp))}</b></p>${lin(fmtDate(sp.date))}${ls.map(lin).join('')}
+    return `<p class="mp-t"><b>${esc(sp.saleId ? 'Venda pela carteira' : txKind(sp))}</b></p>${lin(fmtDate(sp.date))}${ls.map(lin).join('')}${dep.length ? mapaLinTxt(k) : ''}
       ${c.mix ? '<p class="mp-av">Mistura de KYC: moedas com e sem KYC se juntaram aqui. Na blockchain elas ficam ligadas, e as saídas ficam com KYC.</p>' : ''}
       ${dep.length && c.ins.some(v => !v.u.kyc) ? '<p class="mp-av">Moedas sem KYC foram para a corretora: lá ficam ligadas ao seu cadastro, e o troco passa a ter KYC.</p>' : ''}
       <div class="mp-bt">${bt('open-tx', sp.id, 'Ver transação')}</div>`;
@@ -5630,7 +5809,7 @@ function mapaPopHTML(k) {
   const cor = R => R ? lin(`${esc(R.nome)}${R.cnpj ? ` · CNPJ ${esc(cnpjFmt(R.cnpj))}` : ''}`) : '';
   if (n.tp === 'a') {
     const c = n.c, a = c.aps[0];
-    return `<p class="mp-t"><b>${AMT(c.A)}</b> ${tag(true)}</p>${lin(`Aporte em ${fmtDate(c.d)}${a && a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${lin(`Saldo da corretora depois dele: ${AMT(c.exOut)}`)}${lin('A corretora tem o seu cadastro: o saldo dela tem KYC.')}${a ? `<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir aporte')}</div>` : ''}`;
+    return `<p class="mp-t"><b>${AMT(c.A)}</b> ${tag(true)}</p>${lin(`Aporte em ${fmtDate(c.d)}${a && a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${lin(`Saldo da corretora depois dele: ${AMT(c.exOut)}`)}${mapaLinTxt(k)}${lin('A corretora tem o seu cadastro: o saldo dela tem KYC.')}${a ? `<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir aporte')}</div>` : ''}`;
   }
   if (n.tp === 'r') {
     const g = n.g;
@@ -5638,11 +5817,11 @@ function mapaPopHTML(k) {
   }
   if (n.tp === 'w') {
     const c = n.c, w = c.w, u = w.utxoId ? byId(state.utxos, w.utxoId) : null;
-    return `<p class="mp-t"><b>${AMT(w.sats)}</b></p>${lin(`Saque em ${fmtDate(w.date)}`)}${cor(c.R)}${c.chute ? `<p class="mp-av">${w.ex && !isDefEx(w.ex) ? `"${esc(w.ex)}" não tem aporte registrado` : 'O saque não diz a corretora'}: ele saiu da ${esc(c.R.nome)}, a de mais saldo nessa data. Para mudar, abra o saque e escreva o nome da corretora.</p>` : ''}${lin(`Taxa de saque: ${emSats(w.fee || 0)}`)}${c.uv ? '' : lin(u ? 'O UTXO deste saque aparece antes da data dele: confira as datas.' : 'Saque sem UTXO registrado.')}<div class="mp-bt">${bt('edit-saque', w.id, 'Abrir saque')}${u ? bt('edit-utxo', u.id, 'Abrir UTXO') : ''}</div>`;
+    return `<p class="mp-t"><b>${AMT(w.sats)}</b></p>${lin(`Saque em ${fmtDate(w.date)}`)}${cor(c.R)}${c.chute ? `<p class="mp-av">${w.ex && !isDefEx(w.ex) ? `"${esc(w.ex)}" não tem aporte registrado` : 'O saque não diz a corretora'}: ele saiu da ${esc(c.R.nome)}, a de mais saldo nessa data. Para mudar, abra o saque e escreva o nome da corretora.</p>` : ''}${lin(`Taxa de saque: ${emSats(w.fee || 0)}`)}${mapaLinTxt(k)}${c.uv ? '' : lin(u ? 'O UTXO deste saque aparece antes da data dele: confira as datas.' : 'Saque sem UTXO registrado.')}<div class="mp-bt">${bt('edit-saque', w.id, 'Abrir saque')}${u ? bt('edit-utxo', u.id, 'Abrir UTXO') : ''}</div>`;
   }
   if (n.tp === 'v') {
     const c = n.c, a = c.a;
-    return `<p class="mp-t"><b>${AMT(a.sats)}</b></p>${lin(`Venda em ${fmtDate(a.date)}${a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${c.chute ? `<p class="mp-av">A venda não diz a corretora: ela saiu da ${esc(c.R.nome)}, a de mais saldo nessa data.</p>` : ''}<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir venda')}</div>`;
+    return `<p class="mp-t"><b>${AMT(a.sats)}</b></p>${lin(`Venda em ${fmtDate(a.date)}${a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${c.chute ? `<p class="mp-av">A venda não diz a corretora: ela saiu da ${esc(c.R.nome)}, a de mais saldo nessa data.</p>` : ''}${mapaLinTxt(k)}<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir venda')}</div>`;
   }
   return '';
 }

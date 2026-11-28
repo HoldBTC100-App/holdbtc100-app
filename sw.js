@@ -1,4 +1,4 @@
-const CACHE = 'holdbtc100-v0.9.8';
+const CACHE = 'holdbtc100-v0.9.9';
 const FLAGS = 'holdbtc100-flags';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const EXTRA = ['./privacidade.html'];
