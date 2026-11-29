@@ -1,12 +1,12 @@
-const CACHE = 'holdbtc100-v0.9.11';
+const CACHE = 'holdbtc100-v0.9.12';
 const FLAGS = 'holdbtc100-flags';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
-const EXTRA = ['./privacidade.html'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png'];
+const EXTRA = ['./privacidade.html', './apple-touch-icon.png', './favicon.ico'];
 const isAPI = h => /coingecko|binance|mempool\.space|blockstream\.info|bcb\.gov\.br|frankfurter|brasilapi\.com\.br/.test(h);
 const isApp = u => /\/(index\.html)?$/.test(u.pathname);
 const doSite = u => new Request(u, { cache: 'reload' });
 
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(doSite)).then(() => c.addAll(EXTRA.map(doSite)).catch(() => { }))).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(doSite)).then(() => Promise.all(EXTRA.map(u => c.add(doSite(u)).catch(() => { }))))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('holdbtc100-') && k !== CACHE && k !== FLAGS).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
