@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yae6aFJhfdmabhsDg/BYEKhYT/DRFbnBdvIVsZ6yrfE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-muPSSNRRzIc+jEjYBkWfodtj/o9ZwmNDvKqd5W8mENQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -497,6 +497,34 @@ button.io:active{background:var(--surface-2)}
 .wd-neg dt{color:var(--muted)}
 .wd-neg dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .wd-neg .btn{margin-top:2px;max-width:100%;white-space:normal;text-align:left;line-height:1.25;padding-top:8px;padding-bottom:8px}
+.lt{margin:-2px 0 14px}
+.lt-bt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 8px;width:100%;text-align:left;border:1px dashed var(--line);border-radius:14px;background:none;color:var(--ink);font:inherit;padding:8px 12px;min-height:46px}
+.lt-bt .t{font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.lt-bt .d{grid-column:1;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.lt-bt .chev{grid-row:1/3;grid-column:2;display:inline-grid;place-items:center;width:20px;height:20px;color:var(--muted);transition:transform .15s}
+.lt-bt .chev svg{width:18px;height:18px}
+.lt-bt[aria-expanded="true"]{border-style:solid;border-radius:14px 14px 0 0}
+.lt-bt[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.lt-bt:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.lt-corpo{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:10px 12px 8px}
+.lt-corpo[hidden]{display:none}
+.lt-corpo>.hint{margin:0 0 8px}
+.lt-itens{max-height:340px;overflow-y:auto;margin:0 -12px;border-top:1px solid var(--line);overscroll-behavior:contain}
+.lt-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1px 10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:10px 12px}
+.lt-it .ck{grid-row:span 3;align-self:start;margin-top:1px;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);display:inline-grid;place-items:center;font:800 13px/1 var(--fc)}
+.lt-it.on{background:var(--warn-bg)}
+.lt-it.on .ck{background:var(--orange);border-color:var(--orange);color:#000}
+.lt-it .a{font-weight:600;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+.lt-it .s{grid-column:3;grid-row:1;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lt-it .s small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+.lt-it .p{grid-column:2/4;font-size:13px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lt-it .u{grid-column:2/4;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.lt-it .u.pad{font-weight:500;color:var(--muted)}
+.lt-it:active{background-image:linear-gradient(var(--press),var(--press))}
+.lt-it:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.lt-res{margin:8px 0 6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.lt-corpo .link-btn{text-align:left}
+.lt-conta{font-size:14.5px} .calc-line .lt-conta b{font-family:inherit;font-size:inherit;font-weight:700} .lt-conta .small{color:var(--muted)}
 .cnpj-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .cnpj-in .btn{min-height:50px}
 #f-cnpj{font-variant-numeric:tabular-nums}
@@ -720,6 +748,7 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .mapa-leg .lg{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 .mapa-leg .lg.ex{background:var(--custodia)} .mapa-leg .lg.ut{background:var(--orange)} .mapa-leg .lg.mix{background:var(--orange);box-shadow:inset 0 0 0 2.5px var(--neg)}
 .mapa-leg .lg.kyc{background:repeating-linear-gradient(45deg,rgba(0,0,0,.34) 0 2px,transparent 2px 5px),var(--orange)}
+.mapa-leg .lg.vd{background:var(--pos)}
 .mapa-leg .dica{flex-basis:100%;font-size:12.5px}
 .mapa-ctl{display:flex;align-items:center;gap:6px;margin:0 0 8px}
 .mapa-ctl .mz{min-width:44px;font-size:20px;line-height:1;padding-left:0;padding-right:0}
@@ -748,6 +777,8 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .mapa .bo .alvo{fill:transparent} .mapa .bo .c{stroke:var(--surface);stroke-width:1.5} .mapa .bo.no.mix .c{stroke:var(--neg);stroke-width:2.5}
 .mapa .av{fill:var(--neg);stroke:var(--surface);stroke-width:1.2}
 .mapa .bo.sel .c{stroke:var(--ink);stroke-width:2.5} .mapa .bo.no.mix.sel .c{stroke-width:4} .mapa path.an.sel{stroke:var(--ink);stroke-width:2}
+.mapa .bo .lv{fill:var(--pos)} .mapa .bo .lw{fill:var(--orange)} .mapa .bo .ol{fill:none;stroke:var(--surface);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.mapa .bo.sel .ol{stroke:var(--ink);stroke-width:2.5}
 .mapa [data-k]{cursor:pointer} .mapa .an:focus{outline:none} .mapa .an:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .mapa .sep{stroke:var(--line);stroke-width:1} .mapa .hoje{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3} .mapa .ax,.mapa .tk{stroke:var(--line);stroke-width:1;fill:none}
 .mapa .bo .c,.mapa .tf,.mapa .pe.tr,.mapa .sep,.mapa .hoje,.mapa path.an.sel,.mapa .av{vector-effect:non-scaling-stroke}
@@ -1130,7 +1161,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.9';
+const APP_VERSION = '0.9.10';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -1165,10 +1196,20 @@ function lastDay(ym) { const [y, m] = ym.split('-').map(Number); return new Date
 const nfInt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
 const fmtSats = s => nfInt.format(Math.round(s));
 const fmtBTC = s => (s / 1e8).toLocaleString('pt-BR', { minimumFractionDigits: 8, maximumFractionDigits: 8 });
+
+const sepEn = c => c === 'USD';
+const trocaSep = s => String(s).replace(/[.,]/g, ch => ch === '.' ? ',' : '.');
+const sepAttr = c => sepEn(c) ? ' data-sep="en"' : '';
+const zeroTxt = c => sepEn(c) ? '0.00' : '0,00';
+const sepDe = el => !!el && !!el.dataset && el.dataset.sep === 'en';
+const numDe = el => parseNum(!el ? '' : sepDe(el) ? trocaSep(el.value) : el.value);
+const numC = (t, c) => typeof t === 'number' ? t : parseNum(sepEn(c) ? trocaSep(t == null ? '' : t) : t);
 const _cf = {};
-function fmtMoney(v, c = cur(), dec = 2) { const k = c + dec; if (!_cf[k]) _cf[k] = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: c, minimumFractionDigits: dec, maximumFractionDigits: dec }); return _cf[k].format(v); }
+function fmtMoney(v, c = cur(), dec = 2) { const k = c + dec; if (!_cf[k]) _cf[k] = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: c, minimumFractionDigits: dec, maximumFractionDigits: dec }); const s = _cf[k].format(v); return sepEn(c) ? trocaSep(s) : s; }
 function fmtPct(p, plus = true) { const a = Math.abs(p * 100); const s = a.toLocaleString('pt-BR', { maximumFractionDigits: a < 10 ? 1 : 0 }); return (p > 0 && plus ? '+' : p < 0 ? '−' : '') + s + '%'; }
-function fmtInput(v, dec = 2) { return Number(v).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
+function fmtInput(v, dec = 2, c) { const s = Number(v).toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec }); return sepEn(c) ? trocaSep(s) : s; }
+const fmtInEl = (el, v, dec = 2) => fmtInput(v, dec, sepDe(el) ? 'USD' : 'BRL');
+const sepPoe = (el, c) => { if (sepEn(c)) el.dataset.sep = 'en'; else delete el.dataset.sep; };
 
 function parseNum(str) {
   if (typeof str === 'number') return str;
@@ -1183,14 +1224,16 @@ function parseNum(str) {
 const groupDigits = d => d.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 const cotTxt = v => { const n = Number(Number(v).toPrecision(15)), s = String(n); return /e/i.test(s) ? n.toFixed(8).replace(/\.?0+$/, '') : s; };
-const cotIn = v => { if (!(Number(v) > 0)) return ''; const [i, d] = cotTxt(v).split('.'); return groupDigits(i) + (d ? ',' + d : ''); };
+const cotIn = (v, c) => { if (!(Number(v) > 0)) return ''; const [i, d] = cotTxt(v).split('.'), s = groupDigits(i) + (d ? ',' + d : ''); return sepEn(c) ? trocaSep(s) : s; };
 const cotCSV = v => { if (!(Number(v) > 0)) return '0,00'; const [i, d = ''] = cotTxt(v).split('.'); return i + ',' + d.padEnd(2, '0'); };
 const fmtNum = v => Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
 
 function fmtLive(el, e) {
   const kind = el.dataset.num; if (!kind) return;
-  let v = el.value, pos = el.selectionStart == null ? v.length : el.selectionStart;
-  const prev = el.dataset.prev == null ? v : el.dataset.prev, it = e ? e.inputType || '' : '';
+  const sw = sepDe(el) ? trocaSep : x => x;
+  if (e && e.data != null && sepDe(el)) e = { inputType: e.inputType, data: trocaSep(e.data) };
+  let v = sw(el.value), pos = el.selectionStart == null ? v.length : el.selectionStart;
+  const prev = sw(el.dataset.prev == null ? el.value : el.dataset.prev), it = e ? e.inputType || '' : '';
   if (it === 'deleteContentBackward' && v.length < prev.length && v.replace(/\D/g, '') === prev.replace(/\D/g, '') && !((kind === 'dec' || kind === 'cot') && prev[pos] === ',')) {
     let k = pos - 1; while (k >= 0 && !/\d/.test(v[k])) k--;
     if (k >= 0) { v = v.slice(0, k) + v.slice(k + 1); pos = k; }
@@ -1212,7 +1255,7 @@ function fmtLive(el, e) {
     out = (ip ? groupDigits(ip) : '') + (dp !== null ? ',' + dp : '');
   }
   if (neg) out = '-' + out;
-  el.value = out; el.dataset.prev = out;
+  el.value = sw(out); el.dataset.prev = el.value;
   let p2 = 0, c = 0; while (p2 < out.length && c < sig) { if (sigC(out[p2])) c++; p2++; }
   if (document.activeElement === el) { try { el.setSelectionRange(p2, p2); } catch (err) { } }
 }
@@ -1229,7 +1272,7 @@ function fmtMoneyLive(el, v, pos, it, data) {
     caret = after;
   }
   if (neg) out = '-' + out;
-  el.value = out; el.dataset.prev = out;
+  el.value = sepDe(el) ? trocaSep(out) : out; el.dataset.prev = el.value;
   if (document.activeElement !== el) return;
   let p2 = out.length;
   if (caret) { let k = 0; while (p2 > 0 && k < caret) { p2--; if (/\d/.test(out[p2])) k++; } }
@@ -1244,6 +1287,7 @@ function defaultState() {
     settings: { offline: false, currency: 'BRL', monthly: 100, day: 10, goalSats: 1000000, unit: 'sats', theme: 'auto', hide: false, utxo: false, feeRate: 5, wdFee: 0, wdPct: 1, wdNotif: false, exchange: '', onboarded: false, pin: null, bio: null, lockMin: 5, gridAll: false, viewCur: null, bkAt: 0, bkSig: '', bkAdiar: 0, bkLembrar: true, grafModo: 'valor'  , trilhaTudo: false  , apGraf: false  , irExOutro: {}   },
     aportes: [], saques: [], utxos: [], wallets: [], addresses: [], spends: [],
     corretoras: [],
+    vinculos: [],
     learn: { done: {}, quiz: {}, nivel: {}, qv: {} },
     price: { ...REF_PRICE }, fees: null, fxm: null
   };
@@ -1262,11 +1306,11 @@ const SF = {
   nums: new Set(['fiat', 'price', 'sats', 'fee', 'feeSats', 'dolar', 'vsize', 'outSats', 'sent']),
   bools: new Set(['kyc', 'frozen', 'spent', 'rem', 'vsizeReal', 'sale', 'entrada', 'fora']),
   texts: new Set(['note', 'ex', 'name', 'label', 'addr', 'razao']),
-  opts: new Set(['type', 'kind', 'role', 'origin', 'dest', 'src', 'moeda', 'dono']),
+  opts: new Set(['type', 'kind', 'role', 'origin', 'dest', 'src', 'moeda', 'dono', 'lm']),
   dates: new Set(['date', 'spentAt'])
 };
 
-const SF_REG = new Set([...SF.ids, ...SF.nums, ...SF.bools, ...SF.texts, ...SF.opts, ...SF.dates, 'createdAt', 'txid', 'vout', 'path', 'inputs', 'outputs', 'cnpj']);
+const SF_REG = new Set([...SF.ids, ...SF.nums, ...SF.bools, ...SF.texts, ...SF.opts, ...SF.dates, 'createdAt', 'txid', 'vout', 'path', 'inputs', 'outputs', 'cnpj', 'lotes']);
 const COR_REG = new Set(['nome', 'cnpj', 'razao']);
 function camposDesconhecidos(o) {
   const fora = new Set(), d = defaultState(), ver = (obj, ok, onde) => { if (obj && typeof obj === 'object' && !Array.isArray(obj)) for (const k of Object.keys(obj)) if (!ok.has(k)) fora.add(onde + k); };
@@ -1303,6 +1347,12 @@ function sanitizeState(o) {
       else if (k === 'cnpj') { const c = cnpjLimpo(v); if (!CNPJ_RE.test(c)) { delete x[k]; n++; } else if (c !== v) { x[k] = c; n++; } }
       else if (k === 'inputs') { const ok = (Array.isArray(v) ? v : []).filter(y => typeof y === 'string' || isNum(y)); n += (Array.isArray(v) ? v.length : 1) - ok.length; x[k] = ok.map(newId); }
       else if (k === 'outputs') { if (!Array.isArray(v)) { delete x[k]; n++; } else { x[k] = objs(v); x[k].forEach(rec); } }
+      else if (k === 'lotes') {
+        const ok = (Array.isArray(v) ? v : []).filter(y => y && typeof y === 'object' && (typeof y.id === 'string' || isNum(y.id)) && isNum(toNum(y.s)) && toNum(y.s) > 0).slice(0, LOTES_MAX)
+          .map(y => ({ id: /^d_/.test(String(y.id)) ? String(y.id).slice(0, 64) : newId(y.id), s: toNum(y.s) }));
+        if (!Array.isArray(v) || ok.length !== v.length || ok.some((y, i) => y.id !== v[i].id || y.s !== v[i].s || Object.keys(v[i]).length !== 2)) n++;
+        if (ok.length) x[k] = ok; else { delete x[k]; if (x.lm) delete x.lm; }
+      }
     }
   };
   for (const k of ['aportes', 'saques', 'utxos', 'wallets', 'addresses', 'spends']) {
@@ -1358,6 +1408,7 @@ function migrate(s) {
   for (const x of o.aportes) if (!x.ex) x.ex = DEF_EX(x.type);
   migrateV2(o);
   migrateLearn(o);
+  o.vinculos = [];
   return o;
 }
 
@@ -1418,6 +1469,7 @@ async function persistAgora() {
   const cifra = !!(S().pin && (S().pin.cofre || cofre.raw));
   if (cifra && !(cofre.dek && cofre.chaves)) { storageMode = 'memória'; storeWarn(false); return; }
   let data;
+  try { state.vinculos = lotesVinculos(); } catch (e) { state.vinculos = []; }
   try { data = cifra ? await cofreSelar() : JSON.parse(JSON.stringify(state)); } catch (e) { storageMode = 'memória'; storeWarn(false); return; }
   const [k, outra, ls, lsOutra] = cifra ? [KEY_COFRE, KEY, LS_COFRE, LSKEY] : [KEY, KEY_COFRE, LSKEY, LS_COFRE];
   if (!idb) { try { idb = await idbOpen(); } catch (e) { idb = null; } }
@@ -1438,7 +1490,7 @@ function storeWarn(ok) {
   r.innerHTML = ok ? '' : `<div class="warn-bar" role="alert"><p><b>Seus dados não estão sendo guardados neste aparelho.</b> O navegador recusou a gravação (armazenamento cheio ou modo restrito). Exporte um backup agora para não perder nada; o app tenta gravar de novo a cada mudança.</p><button class="btn btn-p btn-s" data-act="export">Exportar backup agora</button></div>`;
 }
 function save() {
-  state.updatedAt = Date.now();
+  state.updatedAt = Date.now(); lotesMemo = null;
   clearTimeout(saveTimer); saveTimer = setTimeout(persist, 200);
   cloudSchedule();
   if (!persistAsked && !IN_CLAUDE && navigator.storage && navigator.storage.persist) { persistAsked = true; navigator.storage.persist().catch(() => { }); }
@@ -1446,7 +1498,7 @@ function save() {
 
 
 const cloud = { ref: null, busy: false, again: false, timer: null, on: false, pausado: false };
-function cloudPayload() { const s = JSON.parse(JSON.stringify(state)); s.settings.pin = null; s.settings.bio = null; return s; }
+function cloudPayload() { try { state.vinculos = lotesVinculos(); } catch (e) { state.vinculos = []; } const s = JSON.parse(JSON.stringify(state)); s.settings.pin = null; s.settings.bio = null; return s; }
 function cloudSchedule() { if (!cloud.ref || S().offline) return; clearTimeout(cloud.timer); cloud.timer = setTimeout(cloudPush, 1800); }
 async function cloudPush() {
   if (!cloud.ref || S().offline) return;
@@ -1650,6 +1702,7 @@ function exEscolhe(i) {
   f.cz = o.cnpj ? { cnpj: o.cnpj, razao: o.razao || cnpjRazao(o.cnpj) } : null;
   if (cEl) cEl.value = o.cnpj ? cnpjFmt(o.cnpj) : '';
   exFecha(); cnpjDecideLimpa(); cnpjInfo(); if (el) el.blur();
+  if (f.type === 'venda') updateApCalc();
 }
 
 function cnpjSegueNome(nome) {
@@ -1835,10 +1888,10 @@ function exChaves() {
   };
 }
 
-function exLivro(sq = state.saques) {
+function exLivro(sq = state.saques, aps = state.aportes) {
   const set = S(), K = exChaves(), mov = [];
   const add = (d, o, i, nome, cnpj, s, t, x) => mov.push({ d, o, i, k: K(nome, cnpj), nome: String(nome == null ? '' : nome).trim(), s, t, x });
-  for (const a of state.aportes) {
+  for (const a of aps) {
     if (isSale(a)) { if (!set.utxo || a.src !== 'self') add(a.date, 1, 0, a.ex, a.cnpj, -a.sats, 'venda', a); }
     else if (!set.utxo || a.dest !== 'self') add(a.date, 0, 0, a.ex, a.cnpj, a.sats, 'compra', a);
   }
@@ -1860,6 +1913,101 @@ function exLivro(sq = state.saques) {
   return { mov, de, saldo, chute, ult, nome, cnpj: k => k.startsWith('c:') ? k.slice(2) : '', chaves: [...saldo.keys()] };
 }
 function exSaldoDe(nome, L = exLivro()) { const k = exChaves()(nome, ''); return L.saldo.has(k) ? L.saldo.get(k) : null; }
+
+const LOTES_MAX = 300;
+const lotesPedido = r => r && r.lm === 'm' && Array.isArray(r.lotes) && r.lotes.length ? r.lotes : null;
+const loteIdDep = (sp, o, j) => ('d_' + (o.key || `${sp.id}_${j}`)).slice(0, 64);
+let lotesMemo = null;
+const lotes = () => lotesMemo || (lotesMemo = lotesMotor());
+function lotesMotor(o = {}) {
+  const sem = o.sem || null, sd = o.sonda || null, EPS = 1e-6;
+  const aps = state.aportes.filter(a => a.id !== sem), sq = state.saques.filter(w => w.id !== sem);
+  if (sd) (sd.t === 'saque' ? sq : aps).push(sd.r);
+  const LV = exLivro(sq, aps), dep = new Map();
+  for (const sp of state.spends) sp.outputs.forEach((out, j) => { if (out.kind === 'ex') dep.set(out, { sp, j }); });
+  const fila = new Map(), lote = new Map(), saida = new Map(), deve = new Map(), reserva = new Map(), livre = id => Math.max(0, reserva.get(id) || 0);
+  for (const m of LV.mov) if (m.s < 0) { const p = lotesPedido(m.x); if (p) for (const q of p) reserva.set(q.id, (reserva.get(q.id) || 0) + Math.max(0, +q.s || 0)); }
+  const usa = (S, L, s, tarde) => {
+    const p = S.partes.find(z => z.id === L.id); if (p) { p.s += s; if (tarde) p.tarde = true; } else S.partes.push({ id: L.id, s, tarde: !!tarde });
+    const u = L.usos.find(z => z.x === S.x); if (u) u.s += s; else L.usos.push({ x: S.x, t: S.t, d: S.d, s, tarde: !!tarde });
+  };
+  let sondaFila = null;
+  for (const m of LV.mov) {
+    if (m.s > 0) {
+      const ref = m.t === 'dep' ? dep.get(m.x) : null, id = ref ? loteIdDep(ref.sp, m.x, ref.j) : m.t === 'dep' ? 'd_' + lote.size : m.x.id;
+      const L = { id, t: m.t === 'dep' ? 'dep' : 'ap', k: m.k, d: m.d, s0: m.s, s: m.s, x: m.x, sp: ref ? ref.sp : null, usos: [] };
+      lote.set(id, L);
+      const dv = deve.get(m.k) || [];
+      while (L.s > EPS && dv.length) { const S = dv[0], p = Math.min(S.deve, L.s); L.s -= p; S.deve -= p; usa(S, L, p, true); if (S.deve <= EPS) dv.shift(); }
+      if (L.s > EPS) { if (!fila.has(m.k)) fila.set(m.k, []); fila.get(m.k).push(L); }
+      continue;
+    }
+    const q = fila.get(m.k) || [], ped = lotesPedido(m.x), tot = -m.s;
+    const S = { x: m.x, t: m.t, k: m.k, d: m.d, tot, partes: [], escolha: !!ped, pedido: 0, fora: 0, deve: 0, falta: 0 };
+    saida.set(m.x, S);
+    if (ped) for (const r of ped) reserva.set(r.id, (reserva.get(r.id) || 0) - Math.max(0, +r.s || 0));
+    if (sd && m.x === sd.r) sondaFila = q.map(L => ({ L, s: L.s, res: livre(L.id) }));
+    let falta = tot;
+    if (ped) for (const r of ped) {
+      if (falta <= EPS) break;
+      const quer = Math.min(Math.max(0, +r.s || 0), falta); if (!(quer > 0)) continue; S.pedido += quer;
+      const L = q.find(z => z.id === r.id), p = L ? Math.min(quer, L.s) : 0;
+      if (p > EPS) { L.s -= p; falta -= p; usa(S, L, p); }
+      if (quer - p > EPS) S.fora += quer - p;
+    }
+    for (const so of [true, false]) for (const L of q) {
+      if (falta <= EPS) break;
+      const pode = so ? L.s - livre(L.id) : L.s; if (pode <= EPS) continue;
+      const p = Math.min(pode, falta); L.s -= p; falta -= p; usa(S, L, p);
+    }
+    if (q.length) fila.set(m.k, q.filter(L => L.s > EPS));
+    if (falta > EPS) { S.deve = falta; if (!deve.has(m.k)) deve.set(m.k, []); deve.get(m.k).push(S); }
+  }
+  for (const S of saida.values()) S.falta = S.deve;
+  return { lote, saida, fila, sondaFila, sonda: sd ? saida.get(sd.r) || null : null, LV };
+}
+
+function lotesCusto(R = lotes()) {
+  const novo = () => ({ c: 0, v: 0, ap: new Map() }), mL = new Map(), mU = new Map(), mT = new Map(), U = new Map(state.utxos.map(u => [u.id, u]));
+  const soma = (a, b, k = 1) => { a.c += b.c * k; a.v += b.v * k; for (const [id, s] of b.ap) a.ap.set(id, (a.ap.get(id) || 0) + s * k); return a; };
+  const deAporte = (a, s) => { const n = novo(); if (a && a.sats > 0) { const k = s / a.sats; n.c = a.fiat * k; n.v = toVa(a, a.fiat) * k; n.ap.set(a.id, s); } return n; };
+  const memo = (m, id, f) => { if (m.has(id)) return m.get(id); m.set(id, novo()); const r = f(); m.set(id, r); return r; };
+  const loteTodo = L => memo(mL, L.id, () => L.t === 'ap' ? deAporte(L.x, L.s0) : L.sp ? txOut(L.sp, L.x) : novo());
+  const loteC = (id, s) => { const L = R.lote.get(id); return L && L.s0 > 0 ? soma(novo(), loteTodo(L), s / L.s0) : novo(); };
+  const txIn = sp => memo(mT, sp.id, () => { const r = novo(); for (const id of sp.inputs) { const u = U.get(id); if (u) soma(r, utxo(u)); } return r; });
+  const txOut = (sp, out) => { const tot = sp.outputs.reduce((t, o) => t + (o.sats || 0), 0); return tot > 0 ? soma(novo(), txIn(sp), (out.sats || 0) / tot) : novo(); };
+  const saida = S => { const r = novo(); if (S) for (const p of S.partes) soma(r, loteC(p.id, p.s)); return r; };
+  const utxo = u => memo(mU, u.id, () => {
+    if (u.origin === 'saque') { const w = byId(state.saques, u.saqueId); return saida(w && R.saida.get(w)); }
+    if (u.origin === 'aporte') { const a = (u.aporteId && byId(state.aportes, u.aporteId)) || state.aportes.find(x => x.utxoId === u.id && !isSale(x)); return a ? deAporte(a, a.sats) : novo(); }
+    if (u.origin === 'tx') { const sp = byId(state.spends, u.txId), out = sp && sp.outputs.find(o => o.kind === 'own' && o.utxo === u.id); return sp && out ? txOut(sp, out) : novo(); }
+    return novo();
+  });
+  return { loteC, loteTodo, txIn, txOut, saida, utxo };
+}
+
+function vendaLotes(a, R = lotes(), K = lotesCusto(R), L = null) {
+  const inf = () => (L || (L = ledger())).info[a.id] || { cost: 0 }, ok = { c: 0, v: 0, medio: 0, partes: [] };
+  if (a.src === 'self' && S().utxo) {
+    const sp = a.txId ? byId(state.spends, a.txId) : null, sv = sp ? saidaVenda(sp) : null;
+    if (!sv) { const c = inf().cost; return { ...ok, c, v: toVa(a, c), medio: a.sats }; }
+    const x = K.txOut(sp, sv); return { ...ok, c: x.c, v: x.v, ap: x.ap };
+  }
+  const Sd = R.saida.get(a); if (!Sd) { const c = inf().cost; return { ...ok, c, v: toVa(a, c), medio: a.sats }; }
+  const x = K.saida(Sd); let c = x.c, v = x.v;
+  if (Sd.falta > 0.5 && a.sats > 0) { const k = inf().cost * Sd.falta / a.sats; c += k; v += toVa(a, k); }
+  return { c, v, medio: Sd.falta > 0.5 ? Sd.falta : 0, partes: Sd.partes, escolha: Sd.escolha, ap: x.ap };
+}
+function vendasLotes() {
+  const R = lotes(), K = lotesCusto(R), L = ledger(); let c = 0, v = 0, rc = 0, rv = 0, n = 0;
+  for (const a of state.aportes) if (isSale(a)) { const x = vendaLotes(a, R, K, L); c += x.c; v += x.v; rc += a.fiat; rv += toVa(a, a.fiat); n++; }
+  return { c, v, gc: rc - c, gv: rv - v, n };
+}
+function lotesVinculos() {
+  const R = lotesMotor(), out = [];
+  for (const S of R.saida.values()) out.push({ tipo: S.t, id: S.x.id, modo: S.escolha ? 'escolha' : 'fifo', lotes: S.partes.map(p => ({ id: p.id, s: Math.round(p.s * 1000) / 1000 })), ...(S.falta > 0.5 ? { semLote: Math.round(S.falta) } : {}) });
+  return out;
+}
 const walletName = id => { const w = byId(state.wallets, id); return w ? w.name : 'Carteira'; };
 const walletType = id => { const w = byId(state.wallets, id); return w ? w.type : 'p2wpkh'; };
 const spendCost = (u, fr) => Math.ceil((VB.in[u.type] || 68) * fr);
@@ -1904,6 +2052,7 @@ function applyTheme() {
   const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', '#F7931A');
 }
 function render() {
+  lotesMemo = null;
   applyTheme();
   $('#hide-btn').innerHTML = S().hide ? I.eyeOff : I.eye;
   $('#hide-btn').setAttribute('aria-label', S().hide ? 'Mostrar valores' : 'Ocultar valores');
@@ -1999,11 +2148,12 @@ const grafLeitura = (pts, i, valor) => {
   return valor ? `${mes} · valor ${MV(p.val, 0)} · aportado ${MV(p.inv, 0)}` : `${mes} · ${AMT(p.hold)}`;
 };
 
-const numCurto = v => {
+const numCurto = (v, c) => {
   let a = Math.abs(v), i = 0; const U = ['', 'k', 'M', 'B', 'T'];
   while (a >= 999.5 && i < U.length - 1) { a /= 1000; i++; }
   let t = i && a < 9.95 ? String(Math.round(a * 10) / 10) : String(Math.round(a));
   if (t === '1000' && i < U.length - 1) { t = '1'; i++; }
+  if (c && !sepEn(c)) t = t.replace('.', ',');
   return (v < 0 ? '−' : '') + t + U[i];
 };
 const btcCurto = s => {
@@ -2011,7 +2161,7 @@ const btcCurto = s => {
   const t = b.toFixed(Math.min(8, Math.max(0, 2 - Math.floor(Math.log10(b)))));
   return (t.includes('.') ? t.replace(/\.?0+$/, '') : t).replace('.', ',');
 };
-const grafRotTxt = (v, valor, hide) => hide ? '••••' : valor ? numCurto(v) : isBTCu() ? btcCurto(v) + ' BTC' : numCurto(v) + ' sats';
+const grafRotTxt = (v, valor, hide) => hide ? '••••' : valor ? numCurto(v, vcur()) : isBTCu() ? btcCurto(v) + ' BTC' : numCurto(v) + ' sats';
 const ROT_F = 13, ROT_CAP = 9.1;
 const rotLarg = t => [...t].reduce((w, c) => w + ({ '1': .29, '.': .23, ',': .23, ' ': .21, t: .3, '•': .31, M: .56 }[c] || .49), 0) * ROT_F;
 function grafRotulos(g, pts, valor, hide) {
@@ -2355,12 +2505,15 @@ function vendasSecao(c) {
   const R = !dual ? conj(c, vcur()) : cur() === 'BRL' ? conj(Lb, 'BRL') : conj(c, 'BRL'), U = !dual ? null : cur() === 'BRL' ? conj(c, 'USD') : conj(Lb, 'USD');
   const custo = X => X.proceeds - X.realized, dif = X => X.soldNow - X.proceeds, dR = dif(R), lado = Math.abs(dR) < 0.005 ? 0 : dR > 0 ? 1 : -1;
   const u = f => U ? `<small>${f(U)}</small>` : '', dU = U ? dif(U) : 0;
+  const VL = vendasLotes(), lB = { g: VL.gc, c: VL.c }, lV = { g: VL.gv, c: VL.v }, lR = !dual ? lV : cur() === 'BRL' ? lB : lV, lU = !dual ? null : cur() === 'BRL' ? lV : lB;
   return `<section class="sec" id="vendas-sec"><div class="sec-head"><h2 class="sec-t">Vendas</h2><span class="small muted">${c.sales} ${c.sales === 1 ? 'venda' : 'vendas'} · ${AMT(c.sold)}</span></div>
     <ul class="receipt">
       <li><span class="k">Recebido nas vendas</span><span class="dots"></span><span class="v">${M2(R.proceeds, R.c)}${u(X => M2(X.proceeds, X.c))}</span></li>
       <li><span class="k">Custo do que foi vendido</span><span class="dots"></span><span class="v">${M2(custo(R), R.c)}<small>pelo custo médio${U ? ' · ' + M2(custo(U), U.c) : ''}</small></span></li>
       <li><span class="k"><b>Lucro realizado</b></span><span class="dots"></span><span class="v ${R.realized >= 0 ? 'pos' : 'neg'}">${sgc(R.realized, R.c)}${u(X => sgc(X.realized, X.c))}</span></li>
+      <li class="lt-li"><span class="k">Lucro pelos lotes</span><span class="dots"></span><span class="v ${lR.g >= 0 ? 'pos' : 'neg'}">${sgc(lR.g, R.c)}${lU ? `<small>${sgc(lU.g, U.c)}</small>` : ''}<small>custo ${M2(lR.c, R.c)}${lU ? ' · ' + M2(lU.c, U.c) : ''}</small></span></li>
     </ul>
+    <p class="hint">Pelos lotes: o custo dos aportes de onde cada venda saiu (os escolhidos na venda ou, sem escolha, os mais antigos da corretora). É controle seu: o IR usa o custo médio.</p>
     <p class="hint">O total aportado não muda com a venda: ele soma tudo o que você já pôs. Muda o que ainda está aplicado, ${M2(R.cost, R.c)}: o custo do que ficou, que vai na ficha Bens e Direitos do IR.${U ? ' Em reais, a conta é a do IR; em dólar, cada compra e cada venda vai pelo dólar do dia dela, e o lucro pode ser outro.' : ''}</p>
     <h3 class="mini">Comparação com hoje</h3>
     <ul class="receipt">
@@ -2371,9 +2524,10 @@ function vendasSecao(c) {
 }
 function vendasResumo(c) {
   const sgc = (v, cc) => S().hide ? OCULTO : esc((v >= 0 ? '+' : '−') + fmtMoney(Math.abs(v), cc));
-  if (!fxOn()) return `${MV(c.proceeds)}<small>lucro realizado ${sgc(c.realized, vcur())}</small>`;
-  const Lb = ledger(), R = cur() === 'BRL' ? Lb : c, U = cur() === 'BRL' ? c : Lb;
-  return `${priv(fmtMoney(R.proceeds, 'BRL'))}<small>lucro realizado ${sgc(R.realized, 'BRL')}</small><small>em dólar: ${priv(fmtMoney(U.proceeds, 'USD'))} · ${sgc(U.realized, 'USD')}</small>`;
+  const VL = vendasLotes();
+  if (!fxOn()) return `${MV(c.proceeds)}<small>lucro realizado ${sgc(c.realized, vcur())}</small><small>pelos lotes ${sgc(VL.gc, vcur())}</small>`;
+  const Lb = ledger(), R = cur() === 'BRL' ? Lb : c, U = cur() === 'BRL' ? c : Lb, gR = cur() === 'BRL' ? VL.gc : VL.gv;
+  return `${priv(fmtMoney(R.proceeds, 'BRL'))}<small>lucro realizado ${sgc(R.realized, 'BRL')}</small><small>pelos lotes ${sgc(gR, 'BRL')}</small><small>em dólar: ${priv(fmtMoney(U.proceeds, 'USD'))} · ${sgc(U.realized, 'USD')}</small>`;
 }
 
 function contaSecao(c) {
@@ -2559,7 +2713,7 @@ function pageSim() {
   return `${pageHead('Se eu tivesse começado antes')}<div class="article">
     <p class="ls">O projeto começou em outubro de 2019. Escolha quando você teria começado e quanto aportaria por mês.</p>
     <div class="field"><span class="lbl">Moeda</span><div class="seg"><button class="${s.c === 'BRL' ? 'on' : ''}" data-act="sim-cur" data-c="BRL">Real (R$)</button><button class="${s.c === 'USD' ? 'on' : ''}" data-act="sim-cur" data-c="USD">Dólar (US$)</button></div></div>
-    <div class="field"><label for="sim-amt">Valor por mês (${curSym(s.c)})</label><input placeholder="0,00" class="inp big" id="sim-amt" inputmode="decimal" data-num="money" value="${fmtInput(s.amount)}" data-inp="sim"></div>
+    <div class="field"><label for="sim-amt">Valor por mês (${curSym(s.c)})</label><input placeholder="${zeroTxt(s.c)}" class="inp big" id="sim-amt" inputmode="decimal" data-num="money"${sepAttr(s.c)} value="${fmtInput(s.amount, 2, s.c)}" data-inp="sim"></div>
     <div class="two"><div class="field"><label for="sim-m">Mês de início</label><select class="inp" id="sim-m" data-inp="sim">${MONTHS_FULL.map((m, i) => `<option value="${i + 1}" ${i + 1 === sm ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
     <div class="field"><label for="sim-y">Ano</label><select class="inp" id="sim-y" data-inp="sim">${years.map(y => `<option ${y === sy ? 'selected' : ''}>${y}</option>`).join('')}</select></div></div>
     <div id="sim-out">${simOut()}</div>
@@ -2693,8 +2847,9 @@ function pageIR() {
   const envY = ev.filter(e => e.ev === 'envio' && inY(e)), envS = envY.reduce((t, e) => t + e.sats, 0), envC = envY.reduce((t, e) => t + ((Lall.info[e.id] || {}).cost || 0), 0);
   const taxY = ev.filter(e => e.ev === 'taxa' && inY(e)).reduce((t, e) => t + e.sats, 0);
   ui.irText = disc;
-  const byM = {}; for (const a of salesY) { const k = a.date.slice(0, 7), inf = Lall.info[a.id] || { cost: 0 }, o = byM[k] || (byM[k] = { v: 0, c: 0, n: 0, p: 0 }); o.v += a.fiat; o.c += inf.cost; o.n++; if (a.src === 'self') o.p += a.fiat; }
-  const sales = Object.keys(byM).sort().map(k => { const o = byM[k], g = o.v - o.c, tax = o.v > 35000 && g > 0; return `<div class="io"><span class="k">${Cap(fmtYM(k))} · vendido ${M(o.v)}<small>custo ${S().hide ? '••••' : esc(fmtMoney(o.c, 'BRL'))} · ${g >= 0 ? 'ganho' : 'perda'} ${S().hide ? '••••' : esc(fmtMoney(Math.abs(g), 'BRL'))}${o.p > 0 ? ` · da carteira (P2P) ${S().hide ? '••••' : esc(fmtMoney(o.p, 'BRL'))}` : ''}</small></span><span class="v ${tax ? 'warn' : 'pos'}">${tax ? 'tributável' : 'isento'}${tax ? `<small>15% ≈ ${S().hide ? '••••' : esc(fmtMoney(g * 0.15, 'BRL'))}</small>` : ''}</span></div>`; }).join('');
+  const LTi = lotes(), KTi = lotesCusto(LTi);
+  const byM = {}; for (const a of salesY) { const k = a.date.slice(0, 7), inf = Lall.info[a.id] || { cost: 0 }, o = byM[k] || (byM[k] = { v: 0, c: 0, l: 0, n: 0, p: 0 }); o.v += a.fiat; o.c += inf.cost; o.l += vendaLotes(a, LTi, KTi, Lall).c; o.n++; if (a.src === 'self') o.p += a.fiat; }
+  const sales = Object.keys(byM).sort().map(k => { const o = byM[k], g = o.v - o.c, gl = o.v - o.l, tax = o.v > 35000 && g > 0; return `<div class="io"><span class="k">${Cap(fmtYM(k))} · vendido ${M(o.v)}<small>custo ${S().hide ? '••••' : esc(fmtMoney(o.c, 'BRL'))} · ${g >= 0 ? 'ganho' : 'perda'} ${S().hide ? '••••' : esc(fmtMoney(Math.abs(g), 'BRL'))}${o.p > 0 ? ` · da carteira (P2P) ${S().hide ? '••••' : esc(fmtMoney(o.p, 'BRL'))}` : ''}</small><small class="lt-ir">pelos lotes: ${gl >= 0 ? 'ganho' : 'perda'} ${S().hide ? '••••' : esc(fmtMoney(Math.abs(gl), 'BRL'))} (custo ${S().hide ? '••••' : esc(fmtMoney(o.l, 'BRL'))})</small></span><span class="v ${tax ? 'warn' : 'pos'}">${tax ? 'tributável' : 'isento'}${tax ? `<small>15% ≈ ${S().hide ? '••••' : esc(fmtMoney(g * 0.15, 'BRL'))}</small>` : ''}</span></div>`; }).join('');
   const temP2P = salesY.some(a => a.src === 'self');
   const dcMeses = [];
   for (let m = 1; m <= 12; m++) { const k = `${y}-${pad2(m)}`; if (k > nowYM()) break; const o = opsCarteiraMes(k), v = (byM[k] || {}).p || 0, tot = v + o.envios + o.depositos, lim = decriptoLim(k); if (tot > lim.v) dcMeses.push({ k, v, o, tot, lim }); }
@@ -2718,7 +2873,7 @@ function pageIR() {
     ${Ly.pend > 0 ? `<p class="note warn" style="margin:8px 0 0">Em 31/12/${y}, ${esc(amtTxt(Ly.pend))} tinham saído da carteira sem aportes registrados antes que os cobrissem. Registre os aportes que faltam ou confira as datas.</p>` : ''}
     <p class="small ${custoY >= 5000 ? 'warn' : 'muted'}" style="margin:8px 0 0;font-weight:600">${custoY >= 5000 ? 'Item obrigatório na declaração: o custo de aquisição chegou a R$ 5 mil.' : 'Custo abaixo de R$ 5 mil: informar este item na declaração é opcional.'}</p></div>
     ${disc ? `<div class="field" style="margin-top:16px"><label for="ir-d">Discriminação sugerida</label><textarea class="inp" id="ir-d" rows="6" readonly>${esc(disc)}</textarea></div><button class="btn btn-q btn-s" data-act="copy-ir">Copiar discriminação</button>` : ''}
-    ${sales ? `<h3>Vendas em ${y}</h3>${sales}<p class="hint">Custo pelo custo médio. Vendas de até R$ 35 mil no mês em plataformas no Brasil têm o ganho isento. Acima disso, o ganho paga de 15% a 22,5%, com DARF até o último dia útil do mês seguinte (código 1897 para vendas desde maio de 2026; antes, 4600). No exterior não há isenção: 15% na declaração anual.${temP2P ? ' Venda direta da carteira (P2P), sem corretora no Brasil: quando as operações assim passam de R$ 35 mil no mês, você mesmo informa a Receita na DeCripto, pelo e-CAC (desde julho de 2026; antes, a IN 1.888 pedia acima de R$ 30 mil). É obrigação de informar, não imposto.' : ''}</p>` : ''}
+    ${sales ? `<h3>Vendas em ${y}</h3>${sales}<p class="hint">Custo pelo custo médio: a Receita não define o método para criptoativos, e o custo médio ponderado é o usado no mercado e neste relatório. A linha “pelos lotes” usa os aportes de onde cada venda saiu (os escolhidos ou, sem escolha, os mais antigos): é controle seu e não muda o ganho, a isenção nem o DARF. Vendas de até R$ 35 mil no mês em plataformas no Brasil têm o ganho isento. Acima disso, o ganho paga de 15% a 22,5%, com DARF até o último dia útil do mês seguinte (código 1897 para vendas desde maio de 2026; antes, 4600). No exterior não há isenção: 15% na declaração anual.${temP2P ? ' Venda direta da carteira (P2P), sem corretora no Brasil: quando as operações assim passam de R$ 35 mil no mês, você mesmo informa a Receita na DeCripto, pelo e-CAC (desde julho de 2026; antes, a IN 1.888 pedia acima de R$ 30 mil). É obrigação de informar, não imposto.' : ''}</p>` : ''}
     ${dc}
     ${envY.length || taxY ? `<p class="hint">Envio sem venda (presente, doação) sai pelo custo médio, sem ganho: é a doação pelo valor da sua declaração; por um valor maior, a diferença é ganho de capital. Pagamento com bitcoin é venda: marque a saída como Venda. As taxas de saque e de rede, pagas em bitcoin, tiram sats e ficam no custo de aquisição do que sobrou.</p>` : ''}
     <div class="tip">Informe sempre o <b>custo de aquisição</b>, não o valor de mercado. Ele já inclui as taxas informadas nos aportes; nas vendas, o valor recebido é líquido da taxa. O app calcula o custo das vendas pelo custo médio. Trocas por outra criptomoeda e gastos também contam como venda. Isto não é aconselhamento tributário: confirme com um contador.</div>
@@ -2763,6 +2918,7 @@ function closeSheet(instant = false, up = true) {
   histQueue(); syncInert();
 }
 const fv = name => { const el = $(`#sheet-body [name="${name}"]`); return el ? el.value : ''; };
+const fvn = name => numDe($(`#sheet-body [name="${name}"]`));
 function formErr(msg) { const e = $('#sheet-body .err.form'); if (e) { e.textContent = msg; e.hidden = false; e.scrollIntoView({ block: 'nearest' }); } return false; }
 function confirmSheet(title, text, okLabel, onOk, danger = false, extra = '') {
   openSheet('confirm', () => `<h2>${esc(title)}</h2><p class="sub">${text}</p>${extra}<div class="btn-row"><button class="btn ${danger ? 'btn-d' : 'btn-p'}" data-act="confirm-ok">${esc(okLabel)}</button><button class="btn btn-q" data-act="close-sheet">Cancelar</button></div>`, { label: title });
@@ -2843,8 +2999,9 @@ function sheetAporte(id, presetDate, presetAddr, presetType, presetSrc) {
   const src = a ? (a.src || 'ex') : set.utxo && (presetSrc === 'ex' || presetSrc === 'self') ? presetSrc : (set.utxo && calc().ex <= 0 && state.utxos.some(x => !x.spent) ? 'self' : 'ex');
   const fx = fxOn() ? apFxIni(a, date) : null, fc = apFcDe(type), bv = fc === cur(), q = fx && !bv ? fxToB(1, fx.d) : 1, b0 = a ? a.fiat : type === 'venda' ? 0 : set.monthly;
   ui.form = { kind: 'aporte', id, type, mode: a ? 'sats' : 'price', touched: !!a, dest: a ? (a.dest || 'ex') : (presetAddr ? 'self' : 'ex'), src, exLimpo: !a && type === 'venda' && src === 'self', kyc: u ? !!u.kyc : true, warned: false, presetAddr: presetAddr || null, fx,
-    d: { date, fiat: b0 > 0 ? fmtInput(b0 / q) : '', falt: fx && b0 > 0 ? fmtInput(bv ? fxToF(b0, fx.d) : b0) : '', dolar: fx ? fmtInput(fx.d, 4) : '', price: a ? cotIn(a.price / q) : fmtInput(histPrice(date.slice(0, 7), fc) || priceNow(fc), 0), sats: a ? amtIn(a.sats) : '', ex: a ? (isDefEx(a.ex) ? '' : a.ex) : type === 'venda' && src === 'self' ? '' : exLembrada(), note: a ? a.note : '', afee: a && a.feeSats > 0 ? fmtSats(a.feeSats) : a && a.fee ? fmtInput(a.fee / q) : '', cnpj: '' }, feeU: a && a.feeSats > 0 ? 'sats' : 'fiat' };
+    d: { date, fiat: b0 > 0 ? fmtInput(b0 / q, 2, fc) : '', falt: fx && b0 > 0 ? fmtInput(bv ? fxToF(b0, fx.d) : b0, 2, fc === 'BRL' ? 'USD' : 'BRL') : '', dolar: fx ? fmtInput(fx.d, 4) : '', price: a ? cotIn(a.price / q, fc) : fmtInput(histPrice(date.slice(0, 7), fc) || priceNow(fc), 0, fc), sats: a ? amtIn(a.sats) : '', ex: a ? (isDefEx(a.ex) ? '' : a.ex) : type === 'venda' && src === 'self' ? '' : exLembrada(), note: a ? a.note : '', afee: a && a.feeSats > 0 ? fmtSats(a.feeSats) : a && a.fee ? fmtInput(a.fee / q, 2, fc) : '', cnpj: '' }, feeU: a && a.feeSats > 0 ? 'sats' : 'fiat' };
   const f0 = ui.form, lig = a ? (a.cnpj ? { cnpj: a.cnpj, razao: a.razao || cnpjRazao(a.cnpj) } : null) : cnpjDoNome(f0.d.ex);
+  f0.lt = ltIni(a && isSale(a) ? a : null);
   if (lig && exSugCampo(f0)) { f0.d.cnpj = cnpjFmt(lig.cnpj); f0.cnpjLig = { nome: f0.d.ex, cnpj: lig.cnpj }; f0.cz = { cnpj: lig.cnpj, razao: lig.razao }; }
   openSheet('aporte', apHTML, { label: type === 'venda' ? 'Venda' : 'Aporte', onOpen: () => { updateApCalc(); cnpjInfo(); } });
   if (fx) fxSync(false, true);
@@ -2871,15 +3028,16 @@ function apHTML() {
     ${a ? '' : `<div class="field"><div class="seg" role="group" aria-label="Tipo de registro"><button class="${sale ? '' : 'on'}" data-act="ap-type" data-t="compra" aria-pressed="${!sale}">Compra</button><button class="${sale ? 'on' : ''}" data-act="ap-type" data-t="venda" aria-pressed="${sale}">Venda</button></div></div>`}
     ${set.utxo && sale ? src : ''}
     <div class="field"><label for="f-date">Data da ${sale ? 'venda' : 'compra'}</label><input class="inp" id="f-date" name="date" type="date" value="${esc(d.date)}" max="${todayISO()}" data-inp="ap-date"></div>
-    <div class="field"><label for="f-fiat">Valor ${sale ? 'recebido' : 'pago'} (${curSym(fc)})</label><input class="inp big" id="f-fiat" name="fiat" inputmode="decimal" autocomplete="off" data-num="money" data-neg="1" placeholder="0,00" value="${esc(d.fiat)}" data-inp="${f.fx ? 'ap-v' : 'ap-calc'}"></div>
+    <div class="field"><label for="f-fiat">Valor ${sale ? 'recebido' : 'pago'} (${curSym(fc)})</label><input class="inp big" id="f-fiat" name="fiat" inputmode="decimal" autocomplete="off" data-num="money" data-neg="1"${sepAttr(fc)} placeholder="${zeroTxt(fc)}" value="${esc(d.fiat)}" data-inp="${f.fx ? 'ap-v' : 'ap-calc'}"></div>
     ${f.fx ? apFxHTML(d) : ''}
     <div class="field"${a && a.entrada ? ' hidden' : ''}><span class="lbl">Você vai informar</span><div class="seg" role="group" aria-label="Forma de informar"><button class="${pm ? 'on' : ''}" data-act="ap-mode" data-mode="price" aria-pressed="${pm}">A cotação</button><button class="${pm ? '' : 'on'}" data-act="ap-mode" data-mode="sats" aria-pressed="${!pm}">Os ${isBTCu() ? 'BTC' : 'sats'} ${sale ? 'vendidos' : 'recebidos'}</button></div></div>
-    <div class="field" id="fld-price" ${pm ? '' : 'hidden'}><label for="f-price">Cotação do bitcoin na ${sale ? 'venda' : 'compra'} (${curSym(fc)})</label><input class="inp" id="f-price" name="price" inputmode="decimal" autocomplete="off" data-num="cot" value="${esc(d.price)}" data-inp="ap-price"><p class="hint" id="price-hint">${a ? '' : priceHint(d.date)}</p></div>
+    <div class="field" id="fld-price" ${pm ? '' : 'hidden'}><label for="f-price">Cotação do bitcoin na ${sale ? 'venda' : 'compra'} (${curSym(fc)})</label><input class="inp" id="f-price" name="price" inputmode="decimal" autocomplete="off" data-num="cot"${sepAttr(fc)} value="${esc(d.price)}" data-inp="ap-price"><p class="hint" id="price-hint">${a ? '' : priceHint(d.date)}</p></div>
     <div class="field" id="fld-sats" ${pm ? 'hidden' : ''}><label for="f-sats">${isBTCu() ? 'BTC' : 'Sats'} ${sale ? 'vendidos' : 'recebidos'}</label><input class="inp" id="f-sats" name="sats" ${amtAttrs()} autocomplete="off" value="${esc(d.sats)}" data-inp="ap-calc"${a && a.entrada ? ' readonly' : ''}><p class="hint">${a && a.entrada ? 'Os sats desta entrada são os do UTXO na carteira e não mudam aqui.' : 'Confira no comprovante. 1 BTC = 100.000.000 sats.'}</p></div>
-    <div class="field"><label for="f-afee">Taxa da operação (opcional)</label><div class="fee-in"><input class="inp" id="f-afee" name="afee" inputmode="${f.feeU === 'sats' ? 'numeric' : 'decimal'}" data-num="${f.feeU === 'pct' ? 'dec' : f.feeU === 'sats' ? 'int' : 'money'}" autocomplete="off" placeholder="${f.feeU === 'fiat' ? '0,00' : '0'}" value="${esc(d.afee || '')}" data-inp="ap-calc"><div class="seg" role="group" aria-label="Unidade da taxa">${[['fiat', curSym(fc)], ['pct', '%'], ['sats', 'sats']].map(([k, t]) => `<button class="${f.feeU === k ? 'on' : ''}" data-act="ap-feeu" data-u="${k}" aria-pressed="${f.feeU === k}">${t}</button>`).join('')}</div></div><p class="hint" id="fee-hint">${apFeeDica(sale, f.feeU)}</p></div>
+    <div class="field"><label for="f-afee">Taxa da operação (opcional)</label><div class="fee-in"><input class="inp" id="f-afee" name="afee" inputmode="${f.feeU === 'sats' ? 'numeric' : 'decimal'}" data-num="${f.feeU === 'pct' ? 'dec' : f.feeU === 'sats' ? 'int' : 'money'}"${f.feeU === 'fiat' ? sepAttr(fc) : ''} autocomplete="off" placeholder="${f.feeU === 'fiat' ? zeroTxt(fc) : '0'}" value="${esc(d.afee || '')}" data-inp="ap-calc"><div class="seg" role="group" aria-label="Unidade da taxa">${[['fiat', curSym(fc)], ['pct', '%'], ['sats', 'sats']].map(([k, t]) => `<button class="${f.feeU === k ? 'on' : ''}" data-act="ap-feeu" data-u="${k}" aria-pressed="${f.feeU === k}">${t}</button>`).join('')}</div></div><p class="hint" id="fee-hint">${apFeeDica(sale, f.feeU)}</p></div>
     <div class="calc-line" id="ap-calc" aria-live="polite"></div>
     <div class="field ex-campo"><label for="f-ex">Onde ${sale ? 'vendeu' : 'comprou'}</label><input class="inp" id="f-ex" name="ex" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ex-sug" data-inp="ap-ex" placeholder="${sale ? exPlaceholder(f.src) : 'Corretora, app ou P2P'}" value="${esc(d.ex)}"><div class="ex-sug" id="ex-sug" role="listbox" aria-label="Corretoras" hidden></div><p class="hint">Em branco, fica como “${sale ? 'Venda' : 'Aporte'}”.</p></div>
     <div class="field" id="fld-cnpj"${exSugCampo(f) ? '' : ' hidden'}><label for="f-cnpj">CNPJ da corretora (opcional)</label><div class="cnpj-in"><input class="inp" id="f-cnpj" name="cnpj" inputmode="numeric" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="00.000.000/0000-00" data-inp="ap-cnpj" value="${esc(d.cnpj || '')}">${NET() ? '<button type="button" class="btn btn-q btn-s" data-act="ap-cnpj-busca" aria-label="Buscar a razão social do CNPJ">Buscar</button>' : ''}</div><p class="hint" id="cnpj-info" aria-live="polite"></p></div>
+    ${sale ? '<div class="lt" id="lt-box" hidden></div><div class="wd-neg lt-neg" id="lt-neg" hidden></div><p class="sr" id="lt-voz" aria-live="polite"></p>' : ''}
     ${set.utxo ? (sale ? selfBox : dest) : ''}
     <div class="field" style="margin-top:14px"><label for="f-note">Observação (opcional)</label><input class="inp" id="f-note" name="note" autocomplete="off" value="${esc(d.note)}"></div>
     <div id="ap-cnpj-aviso" hidden></div>
@@ -2952,8 +3110,8 @@ function updateSaleTx() {
 function apSwitch(type, over = {}) {
   const f = ui.form; apCapture();
   if (type === 'venda' && f.type !== 'venda') {
-    if (!f.fx) { if (f.d.fiat === fmtInput(S().monthly)) f.d.fiat = ''; }
-    else if (!f.fx.ord.some(k => k === 'v' || k === 'o') && f.d[apBaseV() ? 'fiat' : 'falt'] === fmtInput(S().monthly)) { f.d.fiat = ''; f.d.falt = ''; }
+    if (!f.fx) { if (f.d.fiat === fmtInput(S().monthly, 2, cur())) f.d.fiat = ''; }
+    else if (!f.fx.ord.some(k => k === 'v' || k === 'o') && f.d[apBaseV() ? 'fiat' : 'falt'] === fmtInput(S().monthly, 2, cur())) { f.d.fiat = ''; f.d.falt = ''; }
   }
   if (type === 'venda' && S().utxo && f.src === 'self' && f.d.ex && f.d.ex === exLembrada()) { f.d.ex = ''; f.exLimpo = true; }
   else if (type !== 'venda' && f.exLimpo && !(f.d.ex || '').trim()) { f.d.ex = exLembrada(); f.exLimpo = false; }
@@ -2970,12 +3128,12 @@ function cotFica(p, fiat, fee, feeS, sats, sale) {
   return Math.round(apBase(fiat, fee, sale) / p * 1e8) === sats;
 }
 function apNums() {
-  const f = ui.form, sale = f.type === 'venda', fiatIn = parseNum(fv('fiat')), V = Math.abs(fiatIn), t = parseNum(fv('afee'));
+  const f = ui.form, sale = f.type === 'venda', fiatIn = fvn('fiat'), V = Math.abs(fiatIn), t = fvn('afee');
   let fee = 0, feeS = 0, sats = NaN, price = NaN, semTaxa = NaN, err = '';
   if (f.feeU === 'sats') feeS = t > 0 ? Math.round(t) : 0;
   else if (t > 0) { if (f.feeU !== 'pct') fee = t; else if (sale && t >= 100) err = 'A taxa em % precisa ficar abaixo de 100%.'; else fee = sale ? V * t / (100 - t) : V * t / 100; }
   if (f.mode === 'price') {
-    price = parseNum(fv('price'));
+    price = fvn('price');
     if (V > 0 && price > 0) {
       semTaxa = Math.round(V / price * 1e8);
       if (!feeS) sats = Math.round(apBase(V, fee, sale) / price * 1e8);
@@ -3014,18 +3172,22 @@ function updateApCalc() {
     el.innerHTML = (!(sats > 0) ? (cot ? 'Preencha valor e cotação.' : 'Preencha valor e sats recebidos.') : cot ? `= <b>${esc(fmtSats(sats))}</b> sats · ${esc(fmtBTC(sats))} BTC` : `Cotação ${fee > 0 ? 'sem a taxa' : 'efetiva'}: <b>${esc(fmtMoney(price, c))}</b>`) + apFeeLine(V, fee, sats, false, c, feeS, efeito) + apTaxaFica(false, fee);
     return;
   }
-  if (n.err) { el.innerHTML = `<span class="neg">${esc(n.err)}</span>`; updateSaleTx(); return; }
-  if (!(sats > 0)) { el.innerHTML = cot ? 'Preencha o valor recebido e a cotação.' : 'Preencha o valor recebido e os sats vendidos.'; return; }
+  if (n.err) { el.innerHTML = `<span class="neg">${esc(n.err)}</span>`; updateSaleTx(); ltAtualiza(); return; }
+  if (!(sats > 0)) { el.innerHTML = cot ? 'Preencha o valor recebido e a cotação.' : 'Preencha o valor recebido e os sats vendidos.'; ltAtualiza(); return; }
   const date = /^\d{4}-\d{2}-\d{2}$/.test(fv('date')) ? fv('date') : todayISO(), daCarteira = S().utxo && f.src === 'self';
-  let exAviso = '';
-  if (S().utxo && !daCarteira) {
-    const prev = f.id ? byId(state.aportes, f.id) : null, exAt = holdAt(date).ex + (prev && isSale(prev) && prev.src !== 'self' && prev.date <= date ? prev.sats : 0);
-    if (sats > exAt) exAviso = `<br><span class="warn">Pelos registros, a corretora tinha ${esc(amtTxt(Math.max(0, exAt)))} nessa data. Se os sats saíram da sua carteira, escolha “Da minha carteira”.</span>`;
-  }
-  const x = f.fx, O = parseNum(fv('falt')), bv = !!x && apBaseV(), qO = x ? (V > 0 && O > 0 ? O / V : fxFO(1, x.d)) : 1, qB = x && !bv ? qO : 1, qD = x && bv ? qO : 1;
-  const efeito = cot && fee > 0 && !feeS ? `${fmtSats(sats - n.semTaxa)} sats a mais vendidos` : '';
-  el.innerHTML = `${cot ? `= <b>${esc(fmtSats(sats))}</b> sats vendidos` : `Cotação efetiva: <b>${esc(fmtMoney(price, c))}</b>`}${exAviso}${vendaConta(sats, V * qB, fee * qB, date, f.id, daCarteira, { feeS, efeito, form: { v: V, fee, c }, disp: x ? { v: V * qD, fee: fee * qD } : null })}${apTaxaFica(true, fee)}`;
   updateSaleTx();
+  const E = daCarteira ? null : ltEstado(), lc = daCarteira ? saleLotesP2P(sats) : E && E.al ? ltCusto(E) : null;
+  const x = f.fx, O = fvn('falt'), bv = !!x && apBaseV(), qO = x ? (V > 0 && O > 0 ? O / V : fxFO(1, x.d)) : 1, qB = x && !bv ? qO : 1, qD = x && bv ? qO : 1;
+  const efeito = cot && fee > 0 && !feeS ? `${fmtSats(sats - n.semTaxa)} sats a mais vendidos` : '';
+  el.innerHTML = `${cot ? `= <b>${esc(fmtSats(sats))}</b> sats vendidos` : `Cotação efetiva: <b>${esc(fmtMoney(price, c))}</b>`}${vendaConta(sats, V * qB, fee * qB, date, f.id, daCarteira, { feeS, efeito, form: { v: V, fee, c }, disp: x ? { v: V * qD, fee: fee * qD } : null, lotes: lc && lc.s > 0.5 ? lc : null })}${apTaxaFica(true, fee)}`;
+  ltAtualiza();
+}
+function saleLotesP2P(sats) {
+  const f = ui.form, ins = [...(f.pick || [])].map(id => byId(state.utxos, id)).filter(u => u && !u.spent && u.wallet === f.sw); if (!ins.length || !(sats > 0)) return null;
+  const n = saleTxCalc(sats, ins); if (!isFinite(n.fee) || n.change < 0) return null;
+  const K = lotesCusto(), k = sats / (sats + Math.max(0, n.change)), r = { c: 0, v: 0, s: sats };
+  for (const u of ins) { const x = K.utxo(u); r.c += x.c * k; r.v += x.v * k; }
+  return r;
 }
 
 function vendaConta(sats, fiat, fee, date, excludeId, daCarteira, o = {}) {
@@ -3034,13 +3196,14 @@ function vendaConta(sats, fiat, fee, date, excludeId, daCarteira, o = {}) {
   const falta = sats > pos.held ? `<br><span class="neg">Pelos registros, nessa data você tinha ${esc(fmtSats(pos.held))} sats.</span>` : '';
   const dc = daCarteira ? decriptoLinha(date, fiat, excludeId) : '';
   const fl = o.form ? apFeeLine(o.form.v, o.form.fee, sats, true, o.form.c, o.feeS, o.efeito) : apFeeLine(fiat, fee, sats, true, cur(), o.feeS, o.efeito);
+  const lote = (cc, f0, c0) => `<br><span class="lt-conta">Pelos lotes: preço médio ${esc(fmtMoney(c0 / sats * 1e8, cc, 0))} · lucro <b class="${f0 - c0 >= 0 ? 'pos' : 'neg'}">${sg(f0 - c0, cc)}</b> <span class="small">(controle seu; o IR usa o custo médio)</span></span>`;
   if (!o.disp) return `${falta}
-    <br>Custo médio ${esc(fmtMoney(per * 1e8, cur(), 0))} · lucro realizado <b class="${gain >= 0 ? 'pos' : 'neg'}">${sg(gain)}</b>
+    <br>Custo médio ${esc(fmtMoney(per * 1e8, cur(), 0))} · lucro realizado <b class="${gain >= 0 ? 'pos' : 'neg'}">${sg(gain)}</b>${o.lotes ? lote(cur(), fiat, o.lotes.c) : ''}
     <br>Hoje esses sats valeriam ${esc(fmtMoney(sats / 1e8 * priceNow()))}${fl}${dc}`;
   const pv = posBefore(date, excludeId, apV), perV = pv.held > 0 ? pv.cost / pv.held : 0, gainV = o.disp.v - perV * Math.min(sats, pv.held);
   const br = cur() === 'BRL', R = br ? { per, gain } : { per: perV, gain: gainV }, U = br ? { per: perV, gain: gainV } : { per, gain };
   return `${falta}
-    <br>Custo médio ${esc(fmtMoney(R.per * 1e8, 'BRL', 0))} · lucro realizado <b class="${R.gain >= 0 ? 'pos' : 'neg'}">${sg(R.gain, 'BRL')}</b>
+    <br>Custo médio ${esc(fmtMoney(R.per * 1e8, 'BRL', 0))} · lucro realizado <b class="${R.gain >= 0 ? 'pos' : 'neg'}">${sg(R.gain, 'BRL')}</b>${o.lotes ? lote('BRL', br ? fiat : o.disp.v, br ? o.lotes.c : o.lotes.v) : ''}
     <br><span class="fx-sub">Em dólar: custo médio ${esc(fmtMoney(U.per * 1e8, 'USD', 0))} · lucro realizado ${sg(U.gain, 'USD')}</span>
     <br>Hoje esses sats valeriam ${esc(fmtMoney(sats / 1e8 * priceNow('BRL'), 'BRL'))} <span class="fx-sub">(${esc(fmtMoney(sats / 1e8 * priceNow('USD'), 'USD'))})</span>${fl}${dc}`;
 }
@@ -3062,6 +3225,105 @@ function decriptoLinha(date, fiat, excludeId) {
   const ym = date.slice(0, 7), o = opsCarteiraMes(ym);
   return decriptoAviso(ym, vendasCarteiraMes(ym, excludeId) + fiat + o.envios + o.depositos);
 }
+
+function ltIni(r) { return { aberto: false, sel: (lotesPedido(r) || []).map(q => q.id), chave: '', F: null }; }
+function ltCtx() {
+  const f = ui.form; if (!f || !f.lt) return null;
+  if (f.kind === 'saque') { const sats = parseAmt(fv('sats')) || 0, fee = parseIntSafe(fv('fee')) || 0; return { t: 'saque', ok: true, date: wdData(fv('date')), ex: fv('ex').trim().slice(0, 60), cnpj: '', tot: sats > 0 ? sats + fee : 0, fee }; }
+  if (f.kind !== 'aporte' || f.type !== 'venda') return null;
+  const a = f.id ? byId(state.aportes, f.id) : null, ok = !(S().utxo && f.src === 'self') && !(a && a.txId && byId(state.spends, a.txId));
+  const n = apNums(), date = /^\d{4}-\d{2}-\d{2}$/.test(fv('date')) ? fv('date') : todayISO();
+  return { t: 'venda', ok, date, ex: (fv('ex') || '').trim().slice(0, 60), cnpj: exSugCampo(f) ? cnpjLimpo(fv('cnpj')) : '', tot: !n.err && n.sats > 0 ? n.sats : 0, fee: 0 };
+}
+function ltFila(c) {
+  const f = ui.form, r = c.t === 'saque' ? { id: '__lt', date: c.date, ex: c.ex, sats: 1, fee: 0 } : { id: '__lt', type: 'venda', src: 'ex', date: c.date, ex: c.ex || DEF_EX('venda'), cnpj: CNPJ_RE.test(c.cnpj) ? c.cnpj : undefined, sats: 1 };
+  const R = lotesMotor({ sem: f.id, sonda: { t: c.t, r } }), K = lotesCusto(R), Sd = R.sonda;
+  const lista = (R.sondaFila || []).map(z => { const L = z.L, cu = K.loteTodo(L); return { id: L.id, t: L.t, d: L.d, s: z.s, s0: L.s0, res: z.res, ex: L.t === 'ap' ? L.x.ex : '', cv: L.s0 > 0 ? cu.v / L.s0 : 0, cb: L.s0 > 0 ? cu.c / L.s0 : 0, price: L.t === 'ap' ? toVa(L.x, L.x.price) : 0 }; });
+  return { k: Sd ? Sd.k : '', nome: Sd ? R.LV.nome(Sd.k) : '', lista, by: new Map(lista.map(L => [L.id, L])) };
+}
+function ltAloca(F, sel, tot) {
+  const usa = new Map(), EPS = 1e-6; let falta = Math.max(0, tot || 0), man = 0;
+  for (const id of sel) { const L = F.by.get(id); if (!L || falta <= EPS) continue; const p = Math.min(L.s, falta); if (p > EPS) { usa.set(id, { s: p, man: true }); falta -= p; man += p; } }
+  for (const so of [true, false]) for (const L of F.lista) {
+    if (falta <= EPS) break;
+    const ja = usa.get(L.id), resto = L.s - (ja ? ja.s : 0), pode = so ? resto - L.res : resto; if (pode <= EPS) continue;
+    const p = Math.min(pode, falta); if (ja) ja.s += p; else usa.set(L.id, { s: p, man: false }); falta -= p;
+  }
+  const disp = sel.reduce((t, id) => t + ((F.by.get(id) || {}).s || 0), 0), total = F.lista.reduce((t, L) => t + L.s, 0);
+  return { usa, falta: falta > EPS ? falta : 0, man, disp, total };
+}
+function ltEstado() {
+  const f = ui.form, c = ltCtx(); if (!c) return null;
+  if (!c.ok) return { c };
+  const chave = [c.t, c.date, c.ex, c.cnpj, f.id || ''].join('|');
+  if (f.lt.chave !== chave || !f.lt.F) { f.lt.chave = chave; f.lt.F = ltFila(c); f.lt.sel = f.lt.sel.filter(id => f.lt.F.by.has(id)); }
+  return { c, F: f.lt.F, al: ltAloca(f.lt.F, f.lt.sel, c.tot) };
+}
+function ltCusto(E, so) {
+  const r = { c: 0, v: 0, s: 0 }; if (!E || !E.al) return r;
+  for (const [id, u] of E.al.usa) { if ((so === 'man' && !u.man) || (so === 'pad' && u.man)) continue; const L = E.F.by.get(id); if (!L) continue; r.c += u.s * L.cb; r.v += u.s * L.cv; r.s += u.s; }
+  return r;
+}
+function ltLinha(L, uso, lt) {
+  const on = lt.sel.includes(L.id), ord = on ? lt.sel.indexOf(L.id) + 1 : 0;
+  const nome = L.t === 'ap' ? 'Aporte' + (L.ex && !isDefEx(L.ex) ? ' · ' + esc(L.ex) : '') : 'Envio da carteira';
+  const cot = L.t === 'ap' && L.price > 0 ? `cotação ${priv(fmtV(L.price))} · ` : '', pm = L.cv > 0 ? `preço médio ${priv(fmtV(L.cv * 1e8, 0))}` : 'custo zero';
+  const usa = uso ? `<span class="u${uso.man ? '' : ' pad'}">${uso.man ? 'Usa' : 'Pelo padrão, usa'} ${AMT(uso.s)}</span>` : on ? '<span class="u pad">Sem uso: os de antes já cobrem</span>' : '';
+  return `<button type="button" class="lt-it${on ? ' on' : ''}" data-act="lt-pick" data-id="${esc(L.id)}" aria-pressed="${on}"><span class="ck" aria-hidden="true">${ord || ''}</span><span class="a">${fmtDate(L.d)} · ${nome}</span><span class="s">${AMT(L.s)}${L.s < L.s0 - 0.5 ? ` <small>de ${AMT(L.s0)}</small>` : ''}</span><span class="p">${cot}${pm}</span>${usa}</button>`;
+}
+function ltResumo(E) {
+  const lt = ui.form.lt, al = E.al, pm = x => x.s > 0 ? MV(x.v / x.s * 1e8, 0) : '—', fal = al.falta > 0.5 ? `; faltam ${AMT(al.falta)}, acima do saldo da corretora` : '';
+  if (!(E.c.tot > 0)) return lt.sel.length ? `Marcados: ${lt.sel.length} ${lt.sel.length === 1 ? 'lote' : 'lotes'}, com ${AMT(al.disp)}. Informe o valor para ver quanto sai de cada um.` : 'Informe o valor para ver de onde saem os sats.';
+  if (!lt.sel.length) { const x = ltCusto(E), n = al.usa.size; return `Pelo padrão, o mais antigo primeiro: ${n} ${n === 1 ? 'lote' : 'lotes'}, ${AMT(x.s)}, preço médio ${pm(x)}${fal}.`; }
+  const m = ltCusto(E, 'man'), p = ltCusto(E, 'pad');
+  return `Escolhidos: ${AMT(m.s)}, preço médio ${pm(m)}${p.s > 0.5 ? `; e, pelo padrão, ${AMT(p.s)}, a ${pm(p)}` : ''}${fal}.`;
+}
+function ltHTML(E) {
+  const lt = ui.form.lt, n = lt.sel.length, F = E.F, nome = esc(F.nome || 'corretora');
+  const bt = `<button type="button" class="lt-bt" data-act="lt-abre" aria-expanded="${lt.aberto}" aria-controls="lt-lista"><span class="t">${n ? `${n} ${n === 1 ? 'aporte escolhido' : 'aportes escolhidos'}` : 'Vincular aportes específicos (opcional)'}</span><span class="d">${n ? 'Toque para ver ou mudar' : 'Padrão: o mais antigo primeiro'}</span><span class="chev" aria-hidden="true">${I.chev}</span></button>`;
+  if (!lt.aberto) return `${bt}<div class="lt-corpo" id="lt-lista" hidden></div>`;
+  const itens = F.lista.length ? F.lista.map(L => ltLinha(L, E.al.usa.get(L.id), lt)).join('') : `<p class="hint">A ${nome} não tem aportes com saldo em ${fmtDate(E.c.date)}.</p>`;
+  return `${bt}<div class="lt-corpo" id="lt-lista"><p class="hint">Aportes da ${nome} com saldo em ${fmtDate(E.c.date)}. Toque na ordem de uso: o último pode ficar só em parte. Sem nenhum marcado, vale o padrão.</p><div class="lt-itens" role="group" aria-label="Aportes da ${nome}">${itens}</div><p class="lt-res" id="lt-res">${ltResumo(E)}</p>${n ? '<button type="button" class="link-btn small" data-act="lt-limpa">Voltar ao padrão (o mais antigo primeiro)</button>' : ''}</div>`;
+}
+function ltNegHTML(E) {
+  const lt = ui.form && ui.form.lt; if (!E || !E.al || !lt || !lt.sel.length || !(E.c.tot > 0) || E.c.tot <= E.al.disp + 0.5) return '';
+  const tot = E.c.tot, d = E.al.disp, oc = S().hide, saque = E.c.t === 'saque', max = Math.floor(d - E.c.fee);
+  return `<p class="t">Os aportes escolhidos não cobrem ${saque ? 'o saque' : 'a venda'}</p>
+    <dl><div><dt>Saldo nos aportes escolhidos</dt><dd>${AMT(d)}</dd></div><div><dt>${saque ? 'Total do saque (recebido + taxa)' : 'Total da venda'}</dt><dd>${esc(amtTxt(tot))}</dd></div><div><dt>Passa dos escolhidos em</dt><dd>${oc ? AMT(tot - d) : esc(amtTxt(tot - d))}</dd></div></dl>
+    <p>${E.al.falta > 0.5 ? 'Nem a corretora tem esse saldo nessa data: revise o valor ou registre antes os aportes que faltam.' : 'O que passar sai dos aportes mais antigos da corretora. Marque mais aportes ou ajuste o valor.'}</p>
+    ${saque && max > 0 ? `<button type="button" class="btn btn-q btn-s" data-act="lt-ajusta">Ajustar aos escolhidos: ${AMT(max)}${E.c.fee > 0 ? ` + ${esc(fmtSats(E.c.fee))} sats de taxa` : ''}</button>` : ''}`;
+}
+
+function vendaNegHTML(E) {
+  if (!E || !E.c || !E.c.ok || !(E.c.tot > 0) || !S().utxo) return '';
+  const b = wdDisp(E.c.ex, E.c.date, ui.form.id, 1, E.c.cnpj); if (E.c.tot <= b.sats + 0.5) return '';
+  const nome = esc(b.nome || 'corretora'), oc = S().hide, tot = E.c.tot;
+  const quem = b.chute ? `<p>“${esc(E.c.ex)}” não tem aporte registrado: a venda sai da ${nome}, a corretora com mais saldo nessa data.</p>` : '';
+  return `<p class="t">Saldo insuficiente na ${nome}</p>${quem}
+    <dl><div><dt>Saldo disponível</dt><dd>${AMT(b.sats)}</dd></div><div><dt>Total da venda</dt><dd>${esc(amtTxt(tot))}</dd></div><div><dt>Passa do saldo em</dt><dd>${oc ? AMT(tot - b.sats) : esc(amtTxt(tot - b.sats))}</dd></div></dl>
+    <p>Pelos registros, a corretora tinha ${AMT(b.sats)} disponíveis nessa data${b.depois ? ` (o menor saldo vem em ${fmtDate(b.depois)}, com as saídas registradas depois)` : ''}. Se os sats saíram da sua carteira, escolha “Da minha carteira”; senão, registre antes os aportes que faltam.</p>`;
+}
+function ltAtualiza() {
+  const f = ui.form, box = $('#lt-box'); if (!f || !f.lt || !box) return;
+  const E = ltEstado(), ok = !!(E && E.c.ok && E.F);
+  box.hidden = !ok;
+  if (ok) {
+    const foco = document.activeElement && document.activeElement.closest && document.activeElement.closest('#lt-box [data-act]'), fk = foco ? foco.dataset.act + '|' + (foco.dataset.id || '') : '';
+    const h = ltHTML(E); if (box.innerHTML !== h) { box.innerHTML = h; if (fk) { const [act, id] = fk.split('|'), el = [...box.querySelectorAll(`[data-act="${act}"]`)].find(x => (x.dataset.id || '') === id); if (el) el.focus({ preventScroll: true }); } }
+  }
+  if (f.kind !== 'aporte') return;
+  const neg = $('#lt-neg'), vNeg = ok ? vendaNegHTML(E) : '', lNeg = ok && !vNeg ? ltNegHTML(E) : '', h = vNeg || lNeg;
+  if (neg) { if (neg.innerHTML !== h) neg.innerHTML = h; neg.hidden = !h; }
+  const voz = $('#lt-voz'), est = vNeg ? 'ex' : lNeg ? 'lt' : 'ok';
+  if (voz && f.ltVoz !== est) { voz.textContent = vNeg ? 'Saldo insuficiente na corretora para esta venda.' : lNeg ? 'Os aportes escolhidos não cobrem a venda.' : f.ltVoz ? 'A venda cabe no saldo.' : ''; f.ltVoz = est; }
+}
+function ltRefaz() { const f = ui.form; if (!f) return; if (f.kind === 'saque') wdAtualiza(); else updateApCalc(); }
+function ltGrava(tot) {
+  const f = ui.form, E = ltEstado(), nada = { lm: undefined, lotes: undefined };
+  if (!E || !E.c.ok || !E.F || !f.lt.sel.length) return nada;
+  const al = ltAloca(E.F, f.lt.sel, tot), lotes = f.lt.sel.map(id => { const u = al.usa.get(id); return { id, s: u && u.man ? Math.round(u.s * 1000) / 1000 : 0 }; }).filter(q => q.s > 0).slice(0, LOTES_MAX);
+  return lotes.length ? { lm: 'm', lotes } : nada;
+}
 function ensureWallet(sel, newName) {
   if (sel && sel !== '__new' && byId(state.wallets, sel)) return sel;
   const name = (newName || '').trim().slice(0, 40) || 'Minha carteira', same = state.wallets.find(w => w.name.trim().toLowerCase() === name.toLowerCase());
@@ -3073,7 +3335,7 @@ function saveAporte() {
   const date = fv('date'), n = apNums(), fiatIn = n.fiatIn;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return formErr(sale ? 'Informe a data da venda.' : 'Informe a data da compra.');
   if (date > todayISO()) return formErr('A data não pode estar no futuro.');
-  if (!sale && fiatIn < 0 && !prev) { apSwitch('venda', { fiat: fmtInput(-fiatIn) }); return formErr('Valor negativo vira venda. Confira os dados e salve de novo.'); }
+  if (!sale && fiatIn < 0 && !prev) { apSwitch('venda', { fiat: fmtInput(-fiatIn, 2, apFc()) }); return formErr('Valor negativo vira venda. Confira os dados e salve de novo.'); }
   if (!(sale ? n.V > 0 : fiatIn > 0)) return formErr(sale ? 'Informe o valor recebido.' : 'Informe o valor pago.');
   if (f.mode === 'price' && !(n.price > 0)) return formErr(`Informe a cotação do bitcoin na ${sale ? 'venda' : 'compra'}.`);
   if (f.mode !== 'price' && !(parseAmt(fv('sats')) > 0)) return formErr(sale ? 'Informe os sats vendidos.' : 'Informe os sats recebidos.');
@@ -3095,6 +3357,7 @@ function saveAporte() {
   const base = { id: prev ? prev.id : uid(), date, fiat, price: pG, sats, ex: (fv('ex').trim() || DEF_EX(sale ? 'venda' : 'compra')).slice(0, 60), note: fv('note').trim().slice(0, 140), fee: feeG, feeSats: n.feeS > 0 ? n.feeS : undefined, dolar, moeda, cnpj: cnpj || undefined, razao: razao || undefined };
   if (sale) {
     const ap = { ...base, type: 'venda', src: set.utxo ? (f.src || 'ex') : (prev ? prev.src || 'ex' : 'ex') };
+    Object.assign(ap, set.utxo && ap.src === 'self' ? { lm: undefined, lotes: undefined } : ltGrava(ap.sats));
     if (prev && prev.txId && byId(state.spends, prev.txId)) {
       Object.assign(ap, { sats: prev.sats, date: prev.date, src: 'self', txId: prev.txId, wallet: prev.wallet });
       if (ap.feeSats > 0 && ap.sats > ap.feeSats) { ap.price = round2(ap.fiat / ((ap.sats - ap.feeSats) / 1e8)); ap.fee = round2(ap.feeSats * ap.price / 1e8); }
@@ -3204,7 +3467,7 @@ function sheetPrice() {
   openSheet('price', () => `<h2>Cotação do bitcoin</h2><p class="sub">${esc(priceAge())}</p>
     <ul class="receipt">${['BRL', 'USD', 'EUR'].map(c => `<li><span class="k">${c === 'BRL' ? 'Real' : c === 'USD' ? 'Dólar' : 'Euro'}</span><span class="dots"></span><span class="v">${esc(fmtMoney(priceNow(c), c, 0))}</span></li>`).join('')}${fxOn() ? (t => `<li><span class="k">US$ 1 em reais</span><span class="dots"></span><span class="v">${esc(fmtFx(t.r, 4))}<small>${esc(fxLabel(t))}</small></span></li>`)(fxToday()) : ''}</ul>
     ${S().offline ? `<p class="note" style="margin:12px 0">Modo 100% offline: o app não busca a cotação na internet. Informe abaixo a cotação atual do bitcoin.</p>` : IN_CLAUDE ? `<p class="note" style="margin:12px 0">Nesta prévia a cotação ao vivo é bloqueada. No app instalado ela atualiza sozinha (CoinGecko, com Binance e mempool.space como reserva).</p>` : `<button class="btn btn-q block" style="margin:12px 0" data-act="refresh-price">Atualizar agora</button>`}
-    <div class="field"><label for="f-mp">${S().offline ? 'Cotação atual' : 'Definir cotação manual'} (${curSym()})</label><input class="inp" id="f-mp" name="mprice" inputmode="decimal" autocomplete="off" data-num="int" ${S().offline ? `value="${fmtInput(priceNow(), 0)}"` : `placeholder="${fmtInput(priceNow(), 0)}"`}></div>
+    <div class="field"><label for="f-mp">${S().offline ? 'Cotação atual' : 'Definir cotação manual'} (${curSym()})</label><input class="inp" id="f-mp" name="mprice" inputmode="decimal" autocomplete="off" data-num="int"${sepAttr(cur())} ${S().offline ? `value="${fmtInput(priceNow(), 0, cur())}"` : `placeholder="${fmtInput(priceNow(), 0, cur())}"`}></div>
     ${fxManField()}
     <p class="err form" hidden></p><button class="btn btn-p block" data-act="save-mprice">Usar esta cotação</button>`, { label: 'Cotação' });
 }
@@ -3214,7 +3477,7 @@ function setManualPrice(v) {
   state.price.at = Date.now(); state.price.src = 'manual';
 }
 function saveManualPrice() {
-  const v = parseNum(fv('mprice')), dEl = $('#f-md'), dTxt = dEl ? dEl.value.trim() : '', dv = parseNum(dTxt);
+  const v = fvn('mprice'), dEl = $('#f-md'), dTxt = dEl ? dEl.value.trim() : '', dv = parseNum(dTxt);
   if (dTxt && !(dv >= 1 && dv <= 20)) return formErr('Confira o dólar: quanto custa US$ 1 em reais (exemplo: 5,43).');
   const dolChg = !!dEl && (dTxt ? !(state.fxm && Math.abs(state.fxm.r - dv) < 1e-9) : !!state.fxm);
   const priceSet = v > 0 && (Math.round(v) !== Math.round(priceNow()) || !dolChg);
@@ -3336,7 +3599,7 @@ function sheetSettings() {
     return `<h2>Configurações</h2><p class="sub">${versaoTxt()} · dados guardados ${cloud.on && !s.offline ? 'neste aparelho e no seu espaço privado do Claude' : `neste aparelho (${storageMode})`}${s.offline ? ' · modo 100% offline' : ''}</p>
     <div class="set-group"><h3>Aporte</h3>
       <div class="field"><span class="lbl">Moeda dos aportes</span>${locked ? `<p class="small muted" style="margin:0">${s.currency} · para trocar, exporte um backup e comece um registro novo.${fxPairOk() ? ` Para só ver os valores em ${s.currency === 'USD' ? 'R$' : 'US$'}, use Exibição › Moeda dos valores.` : ''}</p>` : seg('currency', [['BRL', 'R$'], ['USD', 'US$'], ['EUR', '€']])}</div>
-      <div class="two"><div class="field"><label for="s-m">Valor mensal (${curSym()})</label><input placeholder="0,00" class="inp" id="s-m" inputmode="decimal" data-num="money" value="${fmtInput(s.monthly)}" data-chg="monthly"></div>
+      <div class="two"><div class="field"><label for="s-m">Valor mensal (${curSym()})</label><input placeholder="${zeroTxt(cur())}" class="inp" id="s-m" inputmode="decimal" data-num="money"${sepAttr(cur())} value="${fmtInput(s.monthly, 2, cur())}" data-chg="monthly"></div>
       <div class="field"><label for="s-d">Dia do aporte</label><select class="inp" id="s-d" data-chg="day">${Array.from({ length: 28 }, (_, i) => `<option ${i + 1 === s.day ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></div></div>
       <div class="btn-row"><button class="btn btn-q btn-s" data-act="calendar">Lembrete no Google Agenda</button>${!caps.downloads && !IN_CLAUDE ? '<button class="btn btn-q btn-s" data-act="ics">Baixar lembrete .ics</button>' : ''}</div></div>
     <div class="set-group"><h3>Meta</h3><div class="chips" id="goal">${METAS.map(([v, l]) => `<button class="chip-btn ${s.goalSats === v ? 'on' : ''}" data-act="set" data-k="goalSats" data-v="${v}">${l}</button>`).join('')}</div>
@@ -3368,7 +3631,7 @@ function setValue(k, v) {
 }
 function onSettingChange(k, el) {
   const s = S();
-  if (k === 'monthly') { const v = parseNum(el.value); if (v > 0) { s.monthly = round2(v); el.value = fmtInput(s.monthly); } }
+  if (k === 'monthly') { const v = numDe(el); if (v > 0) { s.monthly = round2(v); el.value = fmtInEl(el, s.monthly); } }
   if (k === 'day') s.day = +el.value;
   if (k === 'goalSats') {
     if (!el.value.trim()) { refreshSheet(); return; }
@@ -4133,8 +4396,8 @@ function sheetOnboarding() {
     <p class="sub">Um valor fixo em bitcoin todo mês, registrado aqui e guardado no longo prazo. Seus dados ficam neste aparelho, sem cadastro.</p>
     <div class="field"><span class="lbl">Moeda dos aportes</span><div class="seg">${[['BRL', 'R$'], ['USD', 'US$'], ['EUR', '€']].map(([v, l]) => `<button class="${s.currency === v ? 'on' : ''}" data-act="ob-cur" data-v="${v}">${l}</button>`).join('')}</div></div>
     <div class="field"><span class="lbl">Conexão com a internet</span><div class="seg"><button class="${s.offline ? '' : 'on'}" data-act="ob-net" data-v="on">Online</button><button class="${s.offline ? 'on' : ''}" data-act="ob-net" data-v="off">100% offline</button></div><p class="hint" id="ob-net-h">${netHint(s.offline)}</p></div>
-    <div class="field" id="ob-price" ${s.offline ? '' : 'hidden'}><label for="o-p">Cotação atual do bitcoin (${curSym()})</label><input class="inp" id="o-p" name="obprice" inputmode="decimal" data-num="int" value="${fmtInput(priceNow(), 0)}"><p class="hint">Sem internet, o app usa esta cotação até você atualizar.</p></div>
-    <div class="two"><div class="field"><label for="o-m">Aporte mensal (${curSym()})</label><input placeholder="0,00" class="inp" id="o-m" name="monthly" inputmode="decimal" data-num="money" value="${fmtInput(s.monthly)}"></div>
+    <div class="field" id="ob-price" ${s.offline ? '' : 'hidden'}><label for="o-p">Cotação atual do bitcoin (${curSym()})</label><input class="inp" id="o-p" name="obprice" inputmode="decimal" data-num="int"${sepAttr(cur())} value="${fmtInput(priceNow(), 0, cur())}"><p class="hint">Sem internet, o app usa esta cotação até você atualizar.</p></div>
+    <div class="two"><div class="field"><label for="o-m">Aporte mensal (${curSym()})</label><input placeholder="${zeroTxt(cur())}" class="inp" id="o-m" name="monthly" inputmode="decimal" data-num="money"${sepAttr(cur())} value="${fmtInput(s.monthly, 2, cur())}"></div>
     <div class="field"><label for="o-d">Dia do aporte</label><select class="inp" id="o-d" name="day">${Array.from({ length: 28 }, (_, i) => `<option ${i + 1 === s.day ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></div></div>
     ${subtleOk() ? `<div class="field ob-pin"><span class="lbl">Proteção com PIN (recomendado)</span>${s.pin ? '<p class="hint">PIN criado. Seus registros ficam criptografados neste aparelho.</p>' : '<button class="btn btn-q block" data-act="ob-pin">Criar um PIN</button><p class="hint">Com PIN, seus registros ficam criptografados neste aparelho. Só números, quantos você quiser: quanto mais dígitos, mais difícil descobrir.</p>'}</div>` : ''}
     <p class="lbl" style="font-size:13.5px;font-weight:600;color:var(--muted);margin:6px 0 8px">Como você quer começar?</p>
@@ -4146,8 +4409,8 @@ function sheetOnboarding() {
 }
 function netHint(off) { return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `O app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`; }
 function obGuarda() {
-  const s = S(), m = parseNum(fv('monthly')); if (m > 0) s.monthly = round2(m); s.day = +fv('day') || s.day;
-  if (s.offline) { const p = parseNum(fv('obprice')); if (p > 0) setManualPrice(p); }
+  const s = S(), m = fvn('monthly'); if (m > 0) s.monthly = round2(m); s.day = +fv('day') || s.day;
+  if (s.offline) { const p = fvn('obprice'); if (p > 0) setManualPrice(p); }
 }
 function obCommit() { const s = S(); obGuarda(); s.onboarded = true; save(); setSwOffline(s.offline); netStart(); }
 let deferredInstall = null;
@@ -4268,6 +4531,10 @@ const ACT = {
   'wd-seta': () => { if (wdAberto()) wdFecha(); else wdAbre(''); },
   'wd-pick': el => wdEscolhe(+el.dataset.i),
   'wd-ajusta': () => { const r = wdConta(), el = $('#sheet-body [name="sats"]'); if (el) el.value = amtIn(Math.max(0, Math.floor(r.b.sats - r.fee))); wdAtualiza(); },
+  'lt-abre': () => { const f = ui.form; if (!f || !f.lt) return; f.lt.aberto = !f.lt.aberto; ltRefaz(); },
+  'lt-pick': el => { const f = ui.form; if (!f || !f.lt) return; const id = el.dataset.id, i = f.lt.sel.indexOf(id); if (i >= 0) f.lt.sel.splice(i, 1); else if (f.lt.sel.length < LOTES_MAX) f.lt.sel.push(id); ltRefaz(); },
+  'lt-limpa': () => { const f = ui.form; if (!f || !f.lt) return; f.lt.sel = []; ltRefaz(); const b = $('#lt-box .lt-bt'); if (b) b.focus({ preventScroll: true }); },
+  'lt-ajusta': () => { const E = ltEstado(), el = $('#sheet-body [name="sats"]'); if (!E || !E.al || !el) return; el.value = amtIn(Math.max(0, Math.floor(E.al.disp - E.c.fee))); wdAtualiza(); },
   'new-utxo': () => sheetNewUtxo(),
   'un-origin': el => { ui.form.origin = el.dataset.o; $$('[data-act="un-origin"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); $('#un-hint').textContent = UN_DICA[ui.form.origin === 'externo' ? 'externo' : 'aportes']; $('#fld-fee').hidden = ui.form.origin === 'externo'; const fc = $('#fld-cost'); if (fc) fc.hidden = ui.form.origin !== 'externo'; const t = $('#sheet-body [data-act="form-kyc"]'); ui.form.kyc = ui.form.origin !== 'externo'; t.classList.toggle('on', ui.form.kyc); },
   'save-new-utxo': saveNewUtxo,
@@ -4296,14 +4563,19 @@ const ACT = {
   'pin-del': () => { pinBuf = pinBuf.slice(0, -1); $$('#pin-dots i').forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); },
   'pin-bio': tryBio,
   'pin-forgot': lockForgot, 'pin-back': () => lockPad(), 'pin-wipe': pinWipe,
-  'ob-cur': el => { S().currency = el.dataset.v; $$('[data-act="ob-cur"]').forEach(b => b.classList.toggle('on', b === el)); const l = $('label[for="o-m"]'); if (l) l.textContent = `Aporte mensal (${curSym()})`; const lp = $('label[for="o-p"]'); if (lp) lp.textContent = `Cotação atual do bitcoin (${curSym()})`; const ip = $('#o-p'); if (ip) ip.value = fmtInput(priceNow(), 0); },
+  'ob-cur': el => {
+    const im = $('#o-m'), m = im ? numDe(im) : NaN;
+    S().currency = el.dataset.v; $$('[data-act="ob-cur"]').forEach(b => b.classList.toggle('on', b === el)); const l = $('label[for="o-m"]'); if (l) l.textContent = `Aporte mensal (${curSym()})`; const lp = $('label[for="o-p"]'); if (lp) lp.textContent = `Cotação atual do bitcoin (${curSym()})`;
+    const ip = $('#o-p'); if (ip) { sepPoe(ip, cur()); ip.value = fmtInput(priceNow(), 0, cur()); ip.dataset.prev = ip.value; }
+    if (im) { sepPoe(im, cur()); im.placeholder = zeroTxt(cur()); if (im.value.trim() && m > 0) im.value = fmtInput(m, 2, cur()); im.dataset.prev = im.value; }
+  },
   'ob-net': el => { S().offline = el.dataset.v === 'off'; $$('[data-act="ob-net"]').forEach(b => b.classList.toggle('on', b === el)); const h = $('#ob-net-h'); if (h) h.textContent = netHint(S().offline); const f = $('#ob-price'); if (f) f.hidden = !S().offline; },
   'toggle-offline': () => { const s = S(); s.offline = !s.offline; save(); setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); } render(); refreshSheet(); toast(s.offline ? 'Modo 100% offline ligado: nenhuma conexão com a internet.' : 'Modo online: a cotação volta a ser buscada sozinha.'); },
   'ob-pin': () => { obGuarda(); sheetPin('set'); },
   'ob-go': async el => {
     const v = el.dataset.v;
     if (IN_CLAUDE && !S().offline && !cloudTried) {
-      const m = parseNum(fv('monthly')), d = +fv('day'); S().onboarded = true;
+      const m = fvn('monthly'), d = +fv('day'); S().onboarded = true;
       if (await initCloud()) { netStart(); return; }
       if (ui.sheet && ui.sheet.kind === 'onboarding') { if (m > 0) S().monthly = round2(m); if (d) S().day = d; }
     }
@@ -4324,18 +4596,18 @@ document.addEventListener('input', e => {
   const k = e.target.dataset && e.target.dataset.inp; if (!k) return;
   if (k === 'ap-calc') updateApCalc();
   else if (k === 'ap-price') { ui.form.touched = true; updateApCalc(); }
-  else if (k === 'ap-ex') { exSugere(e.target); cnpjSegueNome(e.target.value); cnpjDecideLimpa(); cnpjInfo(); }
+  else if (k === 'ap-ex') { exSugere(e.target); cnpjSegueNome(e.target.value); cnpjDecideLimpa(); cnpjInfo(); if (ui.form && ui.form.type === 'venda') updateApCalc(); }
   else if (k === 'ap-cnpj') {
     cnpjDigita(e.target, e); const f = ui.form, c = cnpjLimpo(e.target.value);
     if (f) { f.cnpjMao = true; f.cnpjApagado = ''; f.exNota = ''; if (f.cz && f.cz.cnpj !== c) f.cz = null; }
-    cnpjDecideLimpa(); cnpjInfo();
+    cnpjDecideLimpa(); cnpjInfo(); if (f && f.type === 'venda') updateApCalc();
   }
-  else if (k === 'ap-date') { const d = e.target.value; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !ui.form.touched) { const p = histPrice(d.slice(0, 7), apFc()); if (p) $('#f-price').value = fmtInput(p, 0); const h = $('#price-hint'); if (h) h.innerHTML = priceHint(d); } apFxData(); updateApCalc(); }
+  else if (k === 'ap-date') { const d = e.target.value; if (/^\d{4}-\d{2}-\d{2}$/.test(d) && !ui.form.touched) { const p = histPrice(d.slice(0, 7), apFc()); if (p) $('#f-price').value = fmtInput(p, 0, apFc()); const h = $('#price-hint'); if (h) h.innerHTML = priceHint(d); } apFxData(); updateApCalc(); }
   else if (k === 'wd-calc') wdAtualiza();
   else if (k === 'wd-ex') { wdAbre(e.target.value); wdAtualiza(); }
   else if (k === 'wd-data') { if (wdAberto()) wdAbre(document.activeElement && document.activeElement.id === 'w-e' ? fv('ex') : ''); wdAtualiza(); }
   else if (k === 'fee-rate') { const v = +e.target.value; S().feeRate = v; $('#fr-val').textContent = v; $('#utxo-list').innerHTML = utxoRows(v); $('#utxo-sum').innerHTML = utxoSummary(v); $$('[data-act="fee-preset"]').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); }
-  else if (k === 'sim') { const amt = parseNum($('#sim-amt').value); ui.sim.amount = amt; ui.sim.start = `${$('#sim-y').value}-${pad2(+$('#sim-m').value)}`; $('#sim-out').innerHTML = simOut(); }
+  else if (k === 'sim') { const amt = numDe($('#sim-amt')); ui.sim.amount = amt; ui.sim.start = `${$('#sim-y').value}-${pad2(+$('#sim-m').value)}`; $('#sim-out').innerHTML = simOut(); }
   else if (k === 'gl') { ui.gl = e.target.value; $('#gl-list').innerHTML = glList(); }
   else if (k === 'ir-year') { ui.irYear = +e.target.value; render(); }
   else if (k === 'ir-ex') { if (ui.form && ui.form.kind === 'ir-menu') ui.form.ex = e.target.value; irMenuSoma(); }
@@ -4347,7 +4619,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset && t.dataset.inp === 'fee-rate') save();
-  if (t.dataset && t.dataset.inp === 'sim') { const amt = parseNum($('#sim-amt').value); if (amt > 0) $('#sim-amt').value = fmtInput(amt); }
+  if (t.dataset && t.dataset.inp === 'sim') { const el = $('#sim-amt'), amt = numDe(el); if (amt > 0) el.value = fmtInEl(el, amt); }
   if (t.dataset && t.dataset.chg) onSettingChange(t.dataset.chg, t);
   if (t.dataset && t.dataset.file && t.files && t.files[0]) handleFile(t.files[0]);
 });
@@ -4580,12 +4852,12 @@ function resolvePicker(p, defLabel, role = 'recebimento', ov = {}) {
 function pickerBad(p) { return fv(p + 'address') === '__new' && !validAddr(fv(p + 'newAddr')); }
 
 
-function wdSaldos(date, id) {
-  const L = exLivro(id ? state.saques.filter(w => w.id !== id) : state.saques), antes = new Map(), menor = new Map(), entra = new Set(), nomes = new Map();
+function wdSaldos(date, id, ord = 2) {
+  const L = exLivro(id ? state.saques.filter(w => w.id !== id) : state.saques, id ? state.aportes.filter(a => a.id !== id) : state.aportes), antes = new Map(), menor = new Map(), entra = new Set(), nomes = new Map();
   for (const m of L.mov) {
     if (m.s > 0) entra.add(m.k);
     if (!m.k0 && m.nome && !isDefEx(m.nome)) { if (!nomes.has(m.k)) nomes.set(m.k, new Set()); nomes.get(m.k).add(m.nome); }
-    if (m.d < date || (m.d === date && m.o <= 2)) antes.set(m.k, m.saldo);
+    if (m.d < date || (m.d === date && m.o <= ord)) antes.set(m.k, m.saldo);
     else if (!menor.has(m.k) || m.saldo < menor.get(m.k).s) menor.set(m.k, { s: m.saldo, d: m.d });
   }
   const lista = [...entra].map(k => {
@@ -4595,8 +4867,8 @@ function wdSaldos(date, id) {
   return { lista, antes };
 }
 const wdData = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d : todayISO();
-function wdDisp(nome, date, id) {
-  const T = wdSaldos(wdData(date), id), k0 = exChaves()(nome, '');
+function wdDisp(nome, date, id, ord = 2, cnpj = '') {
+  const T = wdSaldos(wdData(date), id, ord), k0 = exChaves()(nome, CNPJ_RE.test(cnpj || '') ? cnpj : '');
   let o = T.lista.find(x => x.k === k0), chute = false;
   if (!o) { let alvo = null, mx = 0; for (const [k, v] of T.antes) if (v > mx) { mx = v; alvo = k; } o = alvo ? T.lista.find(x => x.k === alvo) : null; chute = !!o; }
   if (!o) o = { k: k0, nome: k0 === EX_NI ? EX_NI_NOME : String(nome || '').trim(), cnpj: '', nomes: [], sats: 0, depois: null };
@@ -4661,10 +4933,13 @@ function wdAtualiza() {
   const f = ui.form; if (!f || f.kind !== 'saque') return;
   const r = wdConta(), box = $('#wd-neg'), t = $('#wd-all'), bt = $('#sheet-body [data-act="save-saque"]');
   if (t) t.innerHTML = wdTudoTxt({ ...r.b, nome: r.b.uma ? '' : r.b.nome });
-  if (box) { const h = wdNegHTML(r); if (box.innerHTML !== h) box.innerHTML = h; box.hidden = !h; }
-  const voz = $('#wd-voz'), est = r.over ? 'neg:' + r.b.k : 'ok';
+  ltAtualiza();
+  const lNeg = r.over ? '' : ltNegHTML(ltEstado());
+  if (box) { const h = wdNegHTML(r) || lNeg; if (box.innerHTML !== h) box.innerHTML = h; box.hidden = !h; }
+  const voz = $('#wd-voz'), est = r.over ? 'neg:' + r.b.k : lNeg ? 'lt' : 'ok';
   if (voz && f.wdVoz !== est) {
     if (r.over) voz.textContent = `Saldo insuficiente na ${r.b.nome || 'corretora'}${S().hide ? '' : `: disponível ${amtTxt(r.b.sats)}, o saque passa em ${amtTxt(r.tot - r.b.sats)}`}. Confirmar deixa o saldo negativo.`;
+    else if (lNeg) voz.textContent = 'Os aportes escolhidos não cobrem o saque: o que passar sai dos mais antigos.';
     else if (f.wdVoz) voz.textContent = 'O saque cabe no saldo disponível.';
     f.wdVoz = est;
   }
@@ -4674,7 +4949,7 @@ function wdAtualiza() {
 function sheetSaque(id) {
   const s = S(), w = id ? byId(state.saques, id) : null, u = w ? byId(state.utxos, w.utxoId) : null;
   const exList = exNames(), fee = w ? (w.fee || 0) : (s.wdFee || 0), ex0 = w ? w.ex : (s.exchange || exList[exList.length - 1] || ''), b0 = wdBase(ex0, w ? w.date : todayISO(), id);
-  ui.form = { kind: 'saque', id, kyc: u ? !!u.kyc : true, wdOps: [], wdSel: -1, wdNegOk: null, wdVoz: '' };
+  ui.form = { kind: 'saque', id, kyc: u ? !!u.kyc : true, wdOps: [], wdSel: -1, wdNegOk: null, wdVoz: '', lt: ltIni(w) };
   const v0 = w ? w.sats : Math.max(0, Math.floor(b0.sats - fee));
   openSheet('saque', () => `<h2>${w ? 'Editar saque' : 'Registrar saque'}</h2><p class="sub">Da corretora para a sua carteira. O saque cria um UTXO no endereço de destino.</p>
     ${u && u.spent ? `<p class="note" style="margin-bottom:14px">O UTXO deste saque foi gasto em ${fmtDate(u.spentAt)}. Se você mudar o valor, as transações seguintes são recalculadas.</p>` : ''}
@@ -4686,6 +4961,7 @@ function sheetSaque(id) {
     <div class="field"><label for="w-f">Taxa de saque (sats)</label><input class="inp" id="w-f" name="fee" inputmode="numeric" autocomplete="off" data-num="int" value="${fmtSats(fee)}" data-inp="wd-calc"></div></div>
     ${w ? '' : `<p style="margin:-6px 0 12px"><button class="link-btn small" id="wd-all" data-act="wd-all">${wdTudoTxt(b0)}</button></p>`}
     <div class="calc-line" id="wd-calc"></div>
+    <div class="lt" id="lt-box" hidden></div>
     <div class="wd-neg" id="wd-neg" hidden></div><p class="sr" id="wd-voz" aria-live="polite"></p>
     <div class="field"><label for="w-l">Etiqueta do UTXO</label><input class="inp" id="w-l" name="label" autocomplete="off" value="${esc(u ? u.label : '')}" placeholder="Ex.: Saque ${esc(s.exchange || 'corretora')} ${fmtYM(nowYM())}"></div>
     <div class="two"><div class="field"><label for="w-t">TXID (opcional)</label><input class="inp mono" id="w-t" name="txid" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(u ? u.txid : '')}"></div><div class="field"><label for="w-v">vout (opcional)</label><input class="inp" id="w-v" name="vout" inputmode="numeric" autocomplete="off" value="${esc(u ? u.vout : '')}"></div></div>
@@ -4709,12 +4985,12 @@ function saveSaque() {
     if (bt) { bt.textContent = w ? 'Salvar com saldo negativo' : 'Registrar com saldo negativo'; bt.classList.remove('btn-p'); bt.classList.add('btn-d'); }
     return formErr(`O saque passa do saldo disponível da ${r.b.nome || 'corretora'} em ${S().hide ? '••••' : amtTxt(r.tot - r.b.sats)}: o saldo dela fica negativo e o Mapa dos sats mostra a corretora abaixo de zero. Toque de novo para registrar assim mesmo, ou ajuste o valor.`);
   }
-  const def = `Saque ${ex || 'corretora'} ${fmtYM(date.slice(0, 7))}`;
+  const def = `Saque ${ex || 'corretora'} ${fmtYM(date.slice(0, 7))}`, lt = ltGrava(sats + fee);
   const ok = attempt(() => {
     const r = resolvePicker('w_', def); if (r.err) throw new Error(r.err);
     const a = addrById(r.aid), label = (fv('label').trim() || def).slice(0, 80);
-    if (w) { Object.assign(w, { date, sats, fee, ex }); const u = byId(state.utxos, w.utxoId); if (u) { const moved = u.address !== a.id; Object.assign(u, { sats, date, address: a.id, wallet: a.wallet, type: a.type, label, txid, vout, kyc: f.kyc }); if (moved) reestimateSpends(); cascadeFrom(u); } }
-    else { const sid = uid(), u = { id: uid(), sats, address: a.id, wallet: a.wallet, type: a.type, label, date, txid, vout, origin: 'saque', saqueId: sid, kyc: f.kyc, frozen: false, spent: false }; state.utxos.push(u); state.saques.push({ id: sid, date, sats, fee, ex, utxoId: u.id }); }
+    if (w) { Object.assign(w, { date, sats, fee, ex, ...lt }); const u = byId(state.utxos, w.utxoId); if (u) { const moved = u.address !== a.id; Object.assign(u, { sats, date, address: a.id, wallet: a.wallet, type: a.type, label, txid, vout, kyc: f.kyc }); if (moved) reestimateSpends(); cascadeFrom(u); } }
+    else { const sid = uid(), u = { id: uid(), sats, address: a.id, wallet: a.wallet, type: a.type, label, date, txid, vout, origin: 'saque', saqueId: sid, kyc: f.kyc, frozen: false, spent: false }; state.utxos.push(u); state.saques.push({ id: sid, date, sats, fee, ex, utxoId: u.id, ...lt }); }
   });
   if (!ok) return false;
   save(); closeSheet(); render(); toast(w ? 'Saque atualizado' : 'Saque registrado');
@@ -4733,7 +5009,7 @@ function sheetNewUtxo() {
     <div class="field"><span class="lbl">De onde vieram estes sats</span><div class="seg" role="group" aria-label="De onde vieram estes sats"><button class="on" data-act="un-origin" data-o="aportes" aria-pressed="true">Da corretora</button><button data-act="un-origin" data-o="externo" aria-pressed="false">De terceiros</button></div><p class="hint" id="un-hint">${UN_DICA.aportes}</p></div>
     <div class="field"><label for="n-s">Valor do UTXO (${unitName()})</label><input class="inp big" id="n-s" name="sats" ${amtAttrs()} autocomplete="off"></div>
     <div class="field" id="fld-fee"><label for="n-f">Taxa de saque paga (sats, opcional)</label><input class="inp" id="n-f" name="fee" inputmode="numeric" autocomplete="off" data-num="int" value="0"></div>
-    <div class="field" id="fld-cost" hidden><label for="n-c">Valor pago (${curSym()}, opcional)</label><input class="inp" id="n-c" name="cost" inputmode="decimal" data-num="money" placeholder="0,00" autocomplete="off"><p class="hint">Se você comprou estes sats fora do app, informe quanto pagou: o valor entra no total aportado, como aporte direto na carteira.</p></div>
+    <div class="field" id="fld-cost" hidden><label for="n-c">Valor pago (${curSym()}, opcional)</label><input class="inp" id="n-c" name="cost" inputmode="decimal" data-num="money"${sepAttr(cur())} placeholder="${zeroTxt(cur())}" autocomplete="off"><p class="hint">Se você comprou estes sats fora do app, informe quanto pagou: o valor entra no total aportado, como aporte direto na carteira.</p></div>
     ${addrPicker('n_', (state.wallets[0] || {}).id, '__new', { addrLabel: 'Endereço' })}
     <div class="two"><div class="field"><label for="n-d">Data</label><input class="inp" id="n-d" name="date" type="date" value="${todayISO()}" max="${todayISO()}"></div><div class="field"><label for="n-l">Etiqueta</label><input class="inp" id="n-l" name="label" autocomplete="off" placeholder="Origem da moeda"></div></div>
     <div class="two"><div class="field"><label for="n-t">TXID (opcional)</label><input class="inp mono" id="n-t" name="txid" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="field"><label for="n-v">vout (opcional)</label><input class="inp" id="n-v" name="vout" inputmode="numeric" autocomplete="off"></div></div>
@@ -4747,7 +5023,7 @@ function saveNewUtxo() {
   if (!validTxid(txid)) return formErr('O TXID tem 64 caracteres (0-9 e a-f).');
   if (vout && !/^\d+$/.test(vout)) return formErr('O vout é um número inteiro, como 0 ou 1.');
   if (pickerBad('n_')) return formErr('O endereço informado não é válido.');
-  const cTxt = f.origin === 'externo' ? (fv('cost') || '').trim() : '', cost = cTxt ? parseNum(cTxt) : 0;
+  const cTxt = f.origin === 'externo' ? (fv('cost') || '').trim() : '', cost = cTxt ? fvn('cost') : 0;
   if (cTxt && !(cost >= 0)) return formErr('Confira o valor pago: use só números, como 1.500,00. Ou deixe o campo vazio.');
   if (cost > 0 && !f.warned) { const est = histPrice(date.slice(0, 7)), pr = cost / (sats / 1e8); if (est && (pr > est * 2.5 || pr < est / 2.5)) { f.warned = true; const b = $('[data-act="save-new-utxo"]'); if (b) b.textContent = 'Adicionar mesmo assim'; return formErr(`O valor pago dá ${fmtMoney(pr, cur(), 0)} por bitcoin, bem diferente da média do mês (${fmtMoney(est, cur(), 0)}). Confira se não faltou ou sobrou um zero.`); } }
   const def = f.origin === 'externo' ? DEF_TERCEIROS : 'Saque antigo', antes = calc().hold;
@@ -4787,10 +5063,10 @@ function sheetEditUtxo(id) {
   openSheet('utxo-edit', () => `<h2>◈ ${AMT(u.sats)}</h2><p class="sub">${esc(src.t)} · recebido em ${fmtDate(u.date)}${u.spent ? ` · gasto em ${fmtDate(u.spentAt || u.date)}` : ''}</p>
     <div class="btn-row" style="margin-bottom:14px">${sp ? `<button class="btn btn-q btn-s" data-act="open-tx" data-id="${sp.id}">Transação que gastou</button>` : ''}${!u.spent ? `<button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="move">Transferir</button><button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="send">Enviar</button><button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="sale">Vender</button><button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="dep">Para a corretora</button>` : ''}${onAddr ? '' : `<button class="btn btn-q btn-s" data-act="open-addr" data-id="${u.address}" data-hl="${u.id}">Ver o endereço</button>`}<button class="btn btn-q btn-s" data-act="mapa-utxo" data-id="${u.id}">Ver no mapa</button></div>
     ${kycDif ? `<p class="note warn" style="margin:0 0 12px">O KYC deste UTXO não bate com o das entradas da transação que o criou (${kycDif.para ? 'uma delas tem KYC' : 'nenhuma tem KYC'}). <button class="link-btn" data-act="utxo-kyc">Corrigir o KYC</button></p>` : ''}
-    ${origemHTML(u)}
+    ${origemHTML(u)}${origemLotesHTML(u)}
     <div class="field"><label for="e-l">Etiqueta</label><input class="inp" id="e-l" name="label" autocomplete="off" value="${esc(u.label)}" placeholder="${esc(a ? a.label : '')}"></div>
     ${u.origin === 'externo' ? `<div class="field"><label for="e-s">Valor (${unitName()})</label><input class="inp" id="e-s" name="sats" ${amtAttrs()} value="${amtIn(u.sats)}"></div>
-    <div class="field"><label for="e-c">Valor pago (${curSym()}, opcional)</label><input class="inp" id="e-c" name="cost" inputmode="decimal" data-num="money" placeholder="0,00" autocomplete="off"><p class="hint">Se você pagou por estes sats (numa compra P2P, por exemplo), informe quanto: o valor entra no total aportado e no custo médio. Sem valor, eles ficam na pilha com custo zero.</p></div>` : ''}
+    <div class="field"><label for="e-c">Valor pago (${curSym()}, opcional)</label><input class="inp" id="e-c" name="cost" inputmode="decimal" data-num="money"${sepAttr(cur())} placeholder="${zeroTxt(cur())}" autocomplete="off"><p class="hint">Se você pagou por estes sats (numa compra P2P, por exemplo), informe quanto: o valor entra no total aportado e no custo médio. Sem valor, eles ficam na pilha com custo zero.</p></div>` : ''}
     ${addrPicker('e_', u.wallet, u.address, { addrLabel: 'Endereço', exclude: u.id })}
     <div class="two"><div class="field"><label for="e-t">TXID</label><input class="inp mono" id="e-t" name="txid" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(u.txid || '')}"></div><div class="field"><label for="e-v">vout</label><input class="inp" id="e-v" name="vout" inputmode="numeric" value="${esc(u.vout || '')}"></div></div>
     <div class="switch"><span><span class="t">Origem com cadastro (KYC)</span></span><button class="tog ${u.kyc ? 'on' : ''}" data-act="form-kyc" aria-pressed="${!!u.kyc}" aria-label="KYC"></button></div>
@@ -4807,7 +5083,7 @@ function saveEditUtxo() {
   if (vout && !/^\d+$/.test(vout)) return formErr('O vout é um número inteiro, como 0 ou 1.');
   if (pickerBad('e_')) return formErr('O endereço informado não é válido.');
   let s = u.sats; if (u.origin === 'externo') { s = parseAmt(fv('sats')); if (!(s > 0)) return formErr('Informe o valor do UTXO.'); }
-  const cTxt = u.origin === 'externo' ? (fv('cost') || '').trim() : '', cost = cTxt ? parseNum(cTxt) : 0;
+  const cTxt = u.origin === 'externo' ? (fv('cost') || '').trim() : '', cost = cTxt ? fvn('cost') : 0;
   if (cTxt && !(cost >= 0)) return formErr('Confira o valor pago: use só números, como 1.500,00. Ou deixe o campo vazio.');
   if (cost > 0 && !f.warned) { const est = histPrice(u.date.slice(0, 7)), pr = cost / (s / 1e8); if (est && (pr > est * 2.5 || pr < est / 2.5)) { f.warned = true; const b = $('[data-act="save-edit-utxo"]'); if (b) b.textContent = 'Salvar mesmo assim'; return formErr(`O valor pago dá ${fmtMoney(pr, cur(), 0)} por bitcoin, bem diferente da média do mês (${fmtMoney(est, cur(), 0)}). Confira se não faltou ou sobrou um zero.`); } }
   const ok = attempt(() => {
@@ -4902,7 +5178,7 @@ function txEdit(id, opts = {}) {
   const form = o => { if (o.kind === 'ex') return { key: o.key || uid(), kind: 'ex', ex: o.ex || '', fora: !!o.fora, depAddr: o.addr || '', sats: amtIn(o.sats) }; if (o.kind === 'ext') return { key: o.key || uid(), kind: 'ext', extAddr: o.addr || '', sats: amtIn(o.sats), sale: o === sv0 }; const u = byId(state.utxos, o.utxo); return { key: o.key || uid(), kind: 'own', utxo: o.utxo, wallet: u ? u.wallet : src, address: u ? u.address : '__new', newLabel: '', newAddr: '', newWallet: '', sats: amtIn(o.sats) }; };
   const ch = sp.outputs.find(o => isChangeOut(sp, o)), cu = ch ? byId(state.utxos, ch.utxo) : null;
   const outputs = sp.outputs.filter(o => o !== ch).map(o => { const f = form(o); if (!sale && opts.venda != null && o === sp.outputs[opts.venda] && o.kind === 'ext') f.sale = true; if (opts.corretora != null && o === sp.outputs[opts.corretora] && o.kind === 'ext' && o !== sv0) Object.assign(f, { kind: 'ex', sale: false, ex: exLembrada(), fora: false, depAddr: o.addr || '' }); return f; });
-  const sv = sale ? { fiat: fmtInput(sale.fiat), fee: sale.fee > 0 ? fmtInput(sale.fee) : '', feeU: 'fiat', ex: isDefEx(sale.ex) ? '' : sale.ex } : txSvVazio();
+  const sv = sale ? { fiat: fmtInput(sale.fiat, 2, cur()), fee: sale.fee > 0 ? fmtInput(sale.fee, 2, cur()) : '', feeU: 'fiat', ex: isDefEx(sale.ex) ? '' : sale.ex } : txSvVazio();
   ui.form = { kind: 'tx', tx: { mode: 'edit', id, inputs: [...sp.inputs], outputs, change: { key: ch ? (ch.key || uid()) : uid(), utxo: cu ? cu.id : null, address: cu ? cu.address : ((unusedChange(src) || {}).id || '__new'), newLabel: '', newAddr: '' }, feeMode: 'sats', rate: fmtRate(sp.fee / sp.vsize), fee: fmtSats(sp.fee), vsizeReal: sp.vsizeReal ? sp.vsize : null, date: sp.date, txid: sp.txid || '', note: sp.note || '', sv } };
   ui.form.tx.simple = sp.outputs.length === 1 && sp.outputs[0].kind === 'own' && !sp.outputs[0].rem;
   openSheet('tx', ui.form.tx.simple ? consSheetHTML : txSheetHTML, { label: outputs.some(f => f.sale) ? 'Editar venda' : outputs.some(f => f.kind === 'ex') ? 'Editar envio para a corretora' : 'Editar transação', onOpen: txRefresh });
@@ -5046,15 +5322,15 @@ function txDepField(o, i) {
 
 function txSaleBlock() {
   const t = ui.form.tx, v = t.sv || (t.sv = txSvVazio()), pct = v.feeU === 'pct';
-  return `<div class="field"><label for="sv-f">Valor recebido (${curSym()})</label><input class="inp big" id="sv-f" name="svfiat" inputmode="decimal" autocomplete="off" data-num="money" placeholder="0,00" value="${esc(v.fiat || '')}" data-inp="tx-sv"><p class="hint">O que entrou para você, já sem a taxa: Pix, dinheiro ou o valor da compra paga com bitcoin.</p></div>
-    <div class="field"><label for="sv-t">Taxa da operação (opcional)</label><div class="fee-in"><input class="inp" id="sv-t" name="svfee" inputmode="decimal" data-num="${pct ? 'dec' : 'money'}" autocomplete="off" placeholder="${pct ? '0' : '0,00'}" value="${esc(v.fee || '')}" data-inp="tx-sv"><div class="seg" role="group" aria-label="Unidade da taxa"><button class="${pct ? '' : 'on'}" data-act="sv-feeu" data-u="fiat">${curSym()}</button><button class="${pct ? 'on' : ''}" data-act="sv-feeu" data-u="pct">%</button></div></div><p class="hint">Spread ou taxa do app de P2P, já descontada do valor recebido.</p></div>
+  return `<div class="field"><label for="sv-f">Valor recebido (${curSym()})</label><input class="inp big" id="sv-f" name="svfiat" inputmode="decimal" autocomplete="off" data-num="money"${sepAttr(cur())} placeholder="${zeroTxt(cur())}" value="${esc(v.fiat || '')}" data-inp="tx-sv"><p class="hint">O que entrou para você, já sem a taxa: Pix, dinheiro ou o valor da compra paga com bitcoin.</p></div>
+    <div class="field"><label for="sv-t">Taxa da operação (opcional)</label><div class="fee-in"><input class="inp" id="sv-t" name="svfee" inputmode="decimal" data-num="${pct ? 'dec' : 'money'}"${pct ? '' : sepAttr(cur())} autocomplete="off" placeholder="${pct ? '0' : zeroTxt(cur())}" value="${esc(v.fee || '')}" data-inp="tx-sv"><div class="seg" role="group" aria-label="Unidade da taxa"><button class="${pct ? '' : 'on'}" data-act="sv-feeu" data-u="fiat">${curSym()}</button><button class="${pct ? 'on' : ''}" data-act="sv-feeu" data-u="pct">%</button></div></div><p class="hint">Spread ou taxa do app de P2P, já descontada do valor recebido.</p></div>
     <div class="field"><label for="sv-x">Onde vendeu (opcional)</label><input class="inp" id="sv-x" name="svex" list="sv-list" autocomplete="off" placeholder="P2P, app ou nome do comprador" value="${esc(v.ex || '')}" data-inp="tx-sv"><datalist id="sv-list">${exNames().map(e => `<option value="${esc(e)}">`).join('')}</datalist><p class="hint">Em branco, fica como “Venda”.</p></div>
     <div class="calc-line" id="sv-calc" aria-live="polite"></div>`;
 }
 function txSaleVals() {
   const t = ui.form && ui.form.tx; if (!t) return null;
   const i = t.outputs.findIndex(o => o.kind === 'ext' && o.sale); if (i < 0) return null;
-  const v = t.sv || {}, fiat = Math.abs(parseNum(v.fiat)), fx = parseNum(v.fee), fee = fiat > 0 && fx > 0 ? (v.feeU === 'pct' ? (fx < 100 ? fiat * fx / (100 - fx) : 0) : fx) : 0;
+  const v = t.sv || {}, fiat = Math.abs(numC(v.fiat, cur())), fx = v.feeU === 'pct' ? parseNum(v.fee) : numC(v.fee, cur()), fee = fiat > 0 && fx > 0 ? (v.feeU === 'pct' ? (fx < 100 ? fiat * fx / (100 - fx) : 0) : fx) : 0;
   const sats = parseAmt(t.outputs[i].sats), date = /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') ? t.date : todayISO();
   return { i, fiat, fee, sats, date, ex: (v.ex || '').trim(), price: fiat > 0 && sats > 0 ? (fiat + fee) / (sats / 1e8) : NaN };
 }
@@ -5542,23 +5818,26 @@ function mapaGrafo() {
   const taxa = (x0, y0, kk) => camada.topo.push(`<path class="el tf" d="M${mapaN(x0)} ${mapaN(y0)}C${mapaN(x0 + 9)} ${mapaN(y0)} ${mapaN(x0 + 12)} ${mapaN(y0 + 6)} ${mapaN(x0 + 13)} ${mapaN(y0 + 16)}" data-a="${kk}" data-b="${kk}"/><ellipse class="el tp" cx="${mapaN(x0 + 13)}" cy="${mapaN(y0 + 18.5)}" rx="2.3" ry="2.3" data-a="${kk}" data-b="${kk}"/>`);
   const rotU = u => `UTXO de ${fmtDate(u.date)}, ${walletName(u.wallet)}${qt(u.sats)}, ${u.kyc ? 'com' : 'sem'} KYC`;
   const segs = [], atual = new Map(), segsK = new Map();
-  const fila = new Map(), deve = new Map(), pares = [], falta = new Map(), EPS = 1e-6;
-  const entra = (k, no, i, s) => {
-    const d = deve.get(k) || 0, p = Math.min(d, s); if (p > 0) deve.set(k, d - p); s -= p;
-    if (s > EPS) { if (!fila.has(k)) fila.set(k, []); fila.get(k).push({ no, c: i, s }); }
-  };
-  const sai = (k, no, i, s) => {
-    const q = fila.get(k) || [];
-    while (s > EPS && q.length) { const L = q[0], p = Math.min(L.s, s); L.s -= p; s -= p; if (L.no) pares.push([L.no, no, p, k, L.c, i]); if (L.s <= EPS) q.shift(); }
-    if (s > EPS) { deve.set(k, (deve.get(k) || 0) + s); falta.set(no, (falta.get(no) || 0) + s); }
-  };
+  const EPS = 1e-6, LT = lotes(), colAp = new Map(), colTx = new Map(), colSa = new Map();
+  cols.forEach((c, i) => { if (c.t === 'aportes') for (const a of c.aps) colAp.set(a.id, i); else if (c.t === 'tx') colTx.set(c.sp.id, i); else if (c.t === 'venda') colSa.set(c.a, i); else if (c.t === 'saque') colSa.set(c.w, i); });
+  const noLote = L => L.t === 'ap' ? (colAp.has(L.x.id) ? 'a:' + colAp.get(L.x.id) : null) : L.sp && colTx.has(L.sp.id) && cols[colTx.get(L.sp.id)].lane ? 't:' + L.sp.id : null;
+  const colLote = L => L.t === 'ap' ? colAp.get(L.x.id) : L.sp ? colTx.get(L.sp.id) : null;
+  const pares = [], falta = new Map(), modo = new Map(), estAp = new Map();
+  for (const Sd of LT.saida.values()) {
+    const c1 = colSa.get(Sd.x); if (c1 == null) continue;
+    const b = (Sd.t === 'venda' ? 'v:' : 'w:') + Sd.x.id; modo.set(b, Sd.escolha ? 'escolha' : 'fifo');
+    let alem = Sd.falta;
+    for (const pt of Sd.partes) {
+      const L = LT.lote.get(pt.id), a = L && noLote(L);
+      if (L && L.t === 'ap') { const e = estAp.get(colLote(L)) || { v: 0, w: 0, r: 0 }; e[Sd.t === 'venda' ? 'v' : 'w'] += pt.s; estAp.set(colLote(L), e); }
+      if (pt.tarde) { alem += pt.s; continue; }
+      if (a) pares.push([a, b, pt.s, Sd.k, colLote(L), c1]);
+    }
+    if (alem > EPS) falta.set(b, alem);
+  }
   cols.forEach((c, i) => {
     const dep = c.t === 'tx' && c.D > 0, ks = dep ? [...c.depOut.keys()] : c.R ? [c.k] : [];
     for (const k of ks) {
-      if (c.t === 'aportes') entra(k, 'a:' + i, i, c.A);
-      else if (dep) entra(k, c.lane ? 't:' + c.sp.id : null, i, c.depOut.get(k) - c.depIn.get(k));
-      else if (c.t === 'venda') sai(k, 'v:' + c.a.id, i, c.V);
-      else if (c.t === 'saque') sai(k, 'w:' + c.w.id, i, c.S + c.F);
       const x0 = dep && c.lane ? c.x + MAPA.NW / 2 : c.x, de = atual.get(k); if (de) { de.x1 = x0; de.d1 = c.d; }
       const sats = dep ? c.depOut.get(k) : c.exOut;
       const novo = sats > 0 ? { s: segs.length, c: i, k, x0, x1: 0, d0: c.d, d1: null, sats } : null;
@@ -5582,9 +5861,11 @@ function mapaGrafo() {
     if (!dn.has(a)) dn.set(a, []); if (!up.has(b)) up.set(b, []);
     dn.get(a).push([b, false, v]); up.get(b).push([a, false, v]);
   }
-  for (const [k, q] of fila) for (const L of q) if (L.no && L.s > EPS) {
-    dest(L.no).resto += L.s; const v = via(k, L.c, Infinity);
-    if (v.length) { if (!dn.has(L.no)) dn.set(L.no, []); dn.get(L.no).push([v[v.length - 1], false, v]); }
+  for (const q of LT.fila.values()) for (const L of q) {
+    const no = noLote(L), c0 = colLote(L); if (!no || !(L.s > EPS)) continue;
+    dest(no).resto += L.s; if (L.t === 'ap') { const e = estAp.get(c0) || { v: 0, w: 0, r: 0 }; e.r += L.s; estAp.set(c0, e); }
+    const v = via(L.k, c0, Infinity);
+    if (v.length) { if (!dn.has(no)) dn.set(no, []); dn.get(no).push([v[v.length - 1], false, v]); }
   }
   for (const g of segs) {
     const c = cols[g.c], R = rios.get(g.k), h = th(g.sats), yb = R.yB - h, kk = 'r:' + g.s;
@@ -5604,8 +5885,17 @@ function mapaGrafo() {
       const kk = 'a:' + i, h = th(c.A), ys = c.R.yB - th(c.exIn) - h, cx = c.x - 26;
       poe('rio', 'ap' + (c.R.j % 2 ? ' r2' : ''), mapaCauda(cx - MAPA.CW / 2 - 15, ys, h), kk, kk, kk);
       poe('rio', 'ap' + (c.R.j % 2 ? ' r2' : ''), mapaReta(cx, c.x + 0.3, ys, h), kk, c.seg ? 'r:' + c.seg.s : kk, kk);
-      bolha(cx, ys + h / 2, h, MAPA.CW, 'ap' + (c.R.j % 2 ? ' r2' : ''), kk, `Aporte em ${fmtDate(c.d)} na ${c.R.nome}${qt(c.A)}`);
-      nos.set(kk, { tp: 'a', c, x: cx, y: ys + h / 2 });
+      const e = estAp.get(i), cy = ys + h / 2; let extra = '', est = '';
+      if (e && c.A > 0 && (e.v > 0.5 || e.w > 0.5)) {
+        const aa = Math.max(h + 4, CAP), y0 = cy - aa / 2, x0 = cx - MAPA.CW / 2, rr = mapaN(Math.min(MAPA.CW, aa) / 2);
+        const hv = e.v > 0.5 ? Math.min(aa, Math.max(2, aa * e.v / c.A)) : 0, hw = e.w > 0.5 ? Math.min(aa - hv, Math.max(2, aa * e.w / c.A)) : 0;
+        const ret = (cl, y, hh) => `<rect class="${cl}" x="${mapaN(x0)}" y="${mapaN(y)}" width="${MAPA.CW}" height="${mapaN(hh)}"/>`;
+        extra = `<clipPath id="mp-cl${i}"><rect x="${mapaN(x0)}" y="${mapaN(y0)}" width="${MAPA.CW}" height="${mapaN(aa)}" rx="${rr}" ry="${rr}"/></clipPath><g clip-path="url(#mp-cl${i})">${hv ? ret('lv', y0, hv) : ''}${hw ? ret('lw', y0 + hv, hw) : ''}</g><rect class="ol" x="${mapaN(x0)}" y="${mapaN(y0)}" width="${MAPA.CW}" height="${mapaN(aa)}" rx="${rr}" ry="${rr}"/>`;
+        est = hide ? `, com parte ${[e.v > 0.5 ? 'vendida' : '', e.w > 0.5 ? 'sacada para a carteira' : ''].filter(Boolean).join(' e ')}`
+          : `; ${[e.v > 0.5 ? 'vendido' + qt(e.v).slice(1) : '', e.w > 0.5 ? 'sacado' + qt(e.w).slice(1) : '', e.r > 0.5 ? 'na corretora' + qt(e.r).slice(1) : ''].filter(Boolean).join('; ')}`;
+      }
+      bolha(cx, cy, h, MAPA.CW, 'ap' + (c.R.j % 2 ? ' r2' : '') + (extra ? ' dividido' : ''), kk, `Aporte em ${fmtDate(c.d)} na ${c.R.nome}${qt(c.A)}${est}`, false, extra);
+      nos.set(kk, { tp: 'a', c, x: cx, y: cy });
     } else if (c.t === 'venda' && c.R) {
       const kk = 'v:' + c.a.id, h = th(c.V), yv = c.R.yB - th(c.exOut) - h, x1 = c.x + c.Lv;
       poe('rio', 'vx', mapaFita(c.x - 0.3, yv, x1, c.R.vy, h), kk, kk, kk);
@@ -5688,7 +5978,7 @@ function mapaGrafo() {
   const svg = `<svg id="mapa-svg" width="${W}" height="${Hs}" viewBox="0 0 ${W} ${Hs}" preserveAspectRatio="none" role="group" aria-label="${esc(resumo)}">${defs}${fundo.join('')}${camada.rio.join('')}${camada.fita.join('')}${camada.banda.join('')}${camada.bolha.join('')}${camada.topo.join('')}</svg>`;
   const rots = [...rioL.map(R => ({ y: R.top + 3, t: R.nome })), ...faixas.map(f => ({ y: f.top + 3, t: walletName(f.w) })), ...(N ? [{ y: base - 2, t: 'Saiu' }] : [])];
   const ordem = [...nos.entries()].sort((p, q) => p[1].x - q[1].x).map(e => e[0]);
-  return { cols, vida, segs, nos, dn, up, ordem, W, H: Hs + MAPA.AX, Hs, k, MIN, rio, rios: rioL, faixas, base, xFim, svg, rots, eixo, bolhas, lin: { fontes, destinos, falta }, els: null, lv: null };
+  return { cols, vida, segs, nos, dn, up, ordem, W, H: Hs + MAPA.AX, Hs, k, MIN, rio, rios: rioL, faixas, base, xFim, svg, rots, eixo, bolhas, lin: { fontes, destinos, falta, modo, estAp }, els: null, lv: null };
 }
 
 
@@ -5770,14 +6060,17 @@ function mapaLinTxt(k) {
   if (fs.length) {
     const na = fs.filter(f => f.no.startsWith('a:')).length, nt = fs.length - na;
     const quem = fs.length === 1 ? (na ? 'o aporte' : 'o envio para a corretora') : [na ? qtd(na, '1 aporte', 'aportes') : '', nt ? qtd(nt, '1 envio para a corretora', 'envios para a corretora') : ''].filter(Boolean).join(' e ');
-    h += `<p>De onde veio, na ordem de chegada: ${quem}${periodo(fs.map(f => dia(f.no)))}.</p>`;
+    h += `<p>De onde veio, ${L.modo.get(k) === 'escolha' ? 'pelos aportes escolhidos' : 'na ordem de chegada'}: ${quem}${periodo(fs.map(f => dia(f.no)))}.</p>`;
   }
   if (falta >= 0.5) h += `<p class="mp-av">${AMT(falta)} passaram do saldo registrado da corretora: faltam aportes antes ${k.startsWith('v:') ? 'desta venda' : 'deste saque'}, ou o valor está maior que o real.</p>`;
   if (d) {
     const n = d.saidas.length, nw = d.saidas.filter(x => x.no.startsWith('w:')).length, nv = n - nw, resto = d.resto >= 0.5;
     const quem = n === 1 ? (nw ? 'o saque' : 'a venda') : [nw ? qtd(nw, '1 saque', 'saques') : '', nv ? qtd(nv, '1 venda', 'vendas') : ''].filter(Boolean).join(' e ');
-    if (n || resto) h += `<p>Para onde foi, na ordem de chegada: ${n ? quem + periodo(d.saidas.map(x => dia(x.no))) : ''}${resto ? (n ? `; ${AMT(d.resto)} ainda na corretora` : 'ainda está na corretora') : ''}.</p>`;
+    const como = d.saidas.some(x => L.modo.get(x.no) === 'escolha') ? '' : ', na ordem de chegada';
+    if (n || resto) h += `<p>Para onde foi${como}: ${n ? quem + periodo(d.saidas.map(x => dia(x.no))) : ''}${resto ? (n ? `; ${AMT(d.resto)} ainda na corretora` : 'ainda está na corretora') : ''}.</p>`;
   }
+  const e = k.startsWith('a:') ? L.estAp.get(+k.slice(2)) : null;
+  if (e && (e.v > 0.5 || e.w > 0.5)) h += `<p>${Cap([e.v > 0.5 ? `vendido: ${AMT(e.v)}` : '', e.w > 0.5 ? `sacado para a carteira: ${AMT(e.w)}` : '', `na corretora: ${AMT(e.r)}`].filter(Boolean).join(' · '))}.</p>`;
   return h;
 }
 function mapaPopHTML(k) {
@@ -5849,9 +6142,10 @@ function pageMapa() {
   const arg = ui.arg || '';
   if (ui.mapaArg !== arg) { ui.mapaArg = arg; ui.mapaSel = M.nos.has(arg) ? arg : null; ui.mapaPop = false; ui.mapaX = null; ui.mapaCentra = !!ui.mapaSel; }
   if (ui.mapaSel && !M.nos.has(ui.mapaSel)) { ui.mapaSel = null; ui.mapaPop = false; }
-  const mix = M.cols.some(c => c.mix);
+  const mix = M.cols.some(c => c.mix), dv = { v: false, w: false };
+  for (const e of M.lin.estAp.values()) { if (e.v > 0.5) dv.v = true; if (e.w > 0.5) dv.w = true; }
   return `${head}<div class="article mapa" data-act="mapa-fundo">
-    <div class="mapa-leg"><span><i class="lg ex"></i>Corretora</span><span><i class="lg ut"></i>Carteira</span><span><i class="lg kyc"></i>Com KYC</span>${mix ? '<span><i class="lg mix"></i>Mistura de KYC</span>' : ''}<span class="dica">Toque numa bolha: uma vez, o caminho; de novo, os detalhes. Com dois dedos, aproxime ou afaste.</span></div>
+    <div class="mapa-leg"><span><i class="lg ex"></i>Corretora</span><span><i class="lg ut"></i>Carteira</span>${dv.v ? '<span><i class="lg vd"></i>Vendido</span>' : ''}<span><i class="lg kyc"></i>Com KYC</span>${mix ? '<span><i class="lg mix"></i>Mistura de KYC</span>' : ''}${dv.v || dv.w ? `<span class="dica">Dentro de cada aporte: ${[dv.v ? 'em verde, o que foi vendido' : '', dv.w ? 'em laranja, o que foi sacado para a carteira' : ''].filter(Boolean).join('; ')}; em índigo, o que ainda está na corretora.</span>` : ''}<span class="dica">Toque numa bolha: uma vez, o caminho; de novo, os detalhes. Com dois dedos, aproxime ou afaste.</span></div>
     <div class="mapa-ctl" role="toolbar" aria-label="Zoom do mapa"><button class="btn btn-q btn-s mz" id="mapa-zm" data-act="mapa-zoom" data-d="-1" aria-label="Afastar">−</button><button class="btn btn-q btn-s mz" id="mapa-zp" data-act="mapa-zoom" data-d="1" aria-label="Aproximar">+</button><button class="btn btn-q btn-s" id="mapa-aj" data-act="mapa-ajusta">Ajustar</button><span class="zv" id="mapa-zv"></span></div>
     <div class="mapa-palco"><div class="mapa-rola" id="mapa-rola"><div class="mapa-cont" id="mapa-cont" style="width:${M.W}px"><div class="mapa-tela" id="mapa-tela"><div class="mapa-rot" id="mapa-rot" aria-hidden="true"></div>${M.svg}<div class="mapa-eixo" id="mapa-eixo" aria-hidden="true"></div></div></div></div><div class="mapa-pop" id="mapa-pop" data-act="mapa-pop" role="dialog" aria-label="Detalhes" hidden></div></div>
     <p class="sr" id="mapa-voz" aria-live="polite"></p></div>`;
@@ -6008,6 +6302,17 @@ function mapaTecla(e) {
   const L = M.ordem, i = L.indexOf(a.dataset.k), j = e.key === 'Home' ? 0 : e.key === 'End' ? L.length - 1 : Math.max(0, Math.min(L.length - 1, i + (e.key === 'ArrowLeft' ? -1 : 1)));
   const b = mapaAncora(L[j]); if (!b) return;
   mapaTab(L[j]); b.focus({ preventScroll: true }); mapaCentra(L[j], false); mapaVoz(b.getAttribute('aria-label') || '');
+}
+
+function origemLotesHTML(u) {
+  if (!S().utxo) return '';
+  const R = lotes(), x = lotesCusto(R).utxo(u); if (!x.ap.size && !(x.c > 0)) return '';
+  const itens = [...x.ap.entries()].map(([id, s]) => ({ a: byId(state.aportes, id), s })).filter(z => z.a && z.s > 0.5).sort((p, q) => p.a.date.localeCompare(q.a.date));
+  const exato = u.origin === 'saque' || u.origin === 'aporte', w = u.origin === 'saque' ? byId(state.saques, u.saqueId) : null, Sd = w && R.saida.get(w);
+  const como = u.origin === 'saque' ? (Sd && Sd.escolha ? 'os aportes escolhidos no saque' : 'o mais antigo primeiro, o padrão') : u.origin === 'aporte' ? 'o próprio aporte' : 'a parte deste UTXO nas entradas da transação';
+  const taxa = w && w.fee > 0 && itens.length ? ` A soma tem os ${S().hide ? '••••' : esc(fmtSats(w.fee))} sats da taxa de saque, que ficam no custo.` : '';
+  const linha = z => `<li><button class="io" data-act="edit-aporte" data-id="${z.a.id}"><span class="k">${fmtDate(z.a.date)} · ${esc(isDefEx(z.a.ex) ? 'Aporte' : z.a.ex)}<small>cotação ${priv(fmtV(apV(z.a).price))}</small></span><span class="v">${exato ? '' : '≈ '}${AMT(z.s)}</span></button></li>`;
+  return `<div class="orig lt-orig"><h3 class="mini">Aportes de origem</h3><p class="hint" style="margin:-2px 0 4px">Pelos lotes (${como}): custo ${MV(x.v)}${u.sats > 0 ? `, preço médio ${MV(x.v / u.sats * 1e8, 0)}` : ''}. Só para ver: o IR usa o custo médio.${taxa}</p>${itens.length ? `<ul class="orig-l">${itens.slice(0, 12).map(linha).join('')}</ul>${itens.length > 12 ? `<p class="hint">E mais ${itens.length - 12} ${itens.length - 12 === 1 ? 'aporte' : 'aportes'}.</p>` : ''}` : ''}</div>`;
 }
 
 function origemHTML(u) {
@@ -6206,9 +6511,10 @@ Object.assign(ACT, {
     const u = el.dataset.u, antes = ui.form.feeU; ui.form.feeU = u; $$('[data-act="ap-feeu"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); });
     const fe = $('#f-afee');
     if (fe) {
-      const n = antes === 'sats' ? parseIntSafe(fe.value) : parseNum(fe.value), dig = parseIntSafe(fe.value);
-      fe.dataset.num = u === 'pct' ? 'dec' : u === 'sats' ? 'int' : 'money'; fe.inputMode = u === 'sats' ? 'numeric' : 'decimal'; fe.placeholder = u === 'fiat' ? '0,00' : '0';
-      if (fe.value.trim() && isFinite(n)) fe.value = u === 'sats' ? (dig > 0 ? fmtSats(dig) : '') : u === 'pct' ? String(round2(n)).replace('.', ',') : fmtInput(n);
+      const n = antes === 'sats' ? parseIntSafe(fe.value) : numDe(fe), dig = parseIntSafe(fe.value);
+      fe.dataset.num = u === 'pct' ? 'dec' : u === 'sats' ? 'int' : 'money'; fe.inputMode = u === 'sats' ? 'numeric' : 'decimal'; fe.placeholder = u === 'fiat' ? zeroTxt(apFc()) : '0';
+      sepPoe(fe, u === 'fiat' ? apFc() : '');
+      if (fe.value.trim() && isFinite(n)) fe.value = u === 'sats' ? (dig > 0 ? fmtSats(dig) : '') : u === 'pct' ? String(round2(n)).replace('.', ',') : fmtInput(n, 2, apFc());
       fe.dataset.prev = fe.value;
     }
     const h = $('#fee-hint'); if (h) h.textContent = apFeeDica(ui.form.type === 'venda', u);
@@ -6247,7 +6553,7 @@ Object.assign(ACT, {
   'sv-feeu': el => {
     txRead(); const t = ui.form && ui.form.tx; if (!t) return; const u = el.dataset.u === 'pct' ? 'pct' : 'fiat', v = t.sv || (t.sv = txSvVazio()); if (v.feeU === u) return;
     v.feeU = u; $$('[data-act="sv-feeu"]').forEach(b => b.classList.toggle('on', b === el));
-    const fe = $('#sv-t'); if (fe) { const n = parseNum(fe.value); fe.dataset.num = u === 'pct' ? 'dec' : 'money'; fe.placeholder = u === 'pct' ? '0' : '0,00'; if (fe.value.trim() && isFinite(n)) fe.value = u === 'pct' ? String(round2(n)).replace('.', ',') : fmtInput(n); fe.dataset.prev = fe.value; v.fee = fe.value; }
+    const fe = $('#sv-t'); if (fe) { const n = numDe(fe); fe.dataset.num = u === 'pct' ? 'dec' : 'money'; fe.placeholder = u === 'pct' ? '0' : zeroTxt(cur()); sepPoe(fe, u === 'pct' ? '' : cur()); if (fe.value.trim() && isFinite(n)) fe.value = u === 'pct' ? String(round2(n)).replace('.', ',') : fmtInput(n, 2, cur()); fe.dataset.prev = fe.value; v.fee = fe.value; }
     txSaleRefresh();
   },
   'tx-venda': el => { closeSheet(true); txEdit(el.dataset.id, { venda: +el.dataset.i }); },
@@ -6931,7 +7237,7 @@ function xiReviewHTML() {
 
 const XI_ORIGEM_DICA = qual => `Para não contar duas vezes, diga de onde veio ${qual}. <b>Da corretora</b>: um saque seu, de sats que já estão nos seus aportes; o saldo da corretora diminui e a pilha não muda. <b>De terceiros</b>: compra P2P, presente ou pagamento recebido; sats novos, que somam à pilha. Se você pagou por eles, informe o valor no fim da lista. O app já sugere: da corretora quando, na data da entrada, o saldo registrado na corretora a cobria; confira cada uma.`;
 
-const xiCostHTML = r => `<div class="field xi-cost"><label for="xi-f">Valor pago pelo que veio de terceiros (${curSym()}, opcional)</label><input class="inp" id="xi-f" name="xfiat" inputmode="decimal" data-num="money" data-inp="xi-fiat" placeholder="0,00" autocomplete="off" value="${esc(r.fiat || '')}"><p class="hint">Quanto você pagou pelos bitcoins que vieram de terceiros (numa compra P2P, por exemplo). O valor entra no total aportado, dividido entre essas entradas pelo tamanho de cada uma, com o mesmo preço médio: cada uma vira um aporte direto na carteira, na data em que chegou. O que veio da corretora já está nos seus aportes e fica de fora.</p></div>`;
+const xiCostHTML = r => `<div class="field xi-cost"><label for="xi-f">Valor pago pelo que veio de terceiros (${curSym()}, opcional)</label><input class="inp" id="xi-f" name="xfiat" inputmode="decimal" data-num="money"${sepAttr(cur())} data-inp="xi-fiat" placeholder="${zeroTxt(cur())}" autocomplete="off" value="${esc(r.fiat || '')}"><p class="hint">Quanto você pagou pelos bitcoins que vieram de terceiros (numa compra P2P, por exemplo). O valor entra no total aportado, dividido entre essas entradas pelo tamanho de cada uma, com o mesmo preço médio: cada uma vira um aporte direto na carteira, na data em que chegou. O que veio da corretora já está nos seus aportes e fica de fora.</p></div>`;
 function xiExtList() {
   const f = ui.form, r = f.res; if (!r) return [];
   if (xiHistOn()) return r.hist.recv.filter(u => (fv(`xr_${u.j}`) || u.origin) !== 'saque');
@@ -6954,7 +7260,7 @@ function xiPreview() {
   else for (const x of f.res.rows) for (const u of x.utxos) if (!u.match) { inn += u.sats; conta(u, fv(`xo_${u.k}`) || u.origin); }
   const ex = c.ex - sq, neg = ex >= 0 ? xiNegativaEm(saques) : null, q = (n, um, v) => `${n} ${n === 1 ? um : v}`, nome = H ? ['entrada', 'entradas'] : ['UTXO', 'UTXOs'];
   const quebra = `<b>Da corretora</b>: ${saques.length ? `${q(saques.length, ...nome)} · ${AMT(sq)} saem do saldo da corretora (${AMT(Math.max(0, c.ex))} → ${AMT(Math.max(0, ex))}).` : 'nenhum, e a corretora não muda.'}<br><b>De terceiros</b>: ${terc.length ? `${q(terc.length, ...nome)} · ${AMT(ts)} entram novos na pilha, sem mexer na corretora.` : 'nenhum.'}<br>`;
-  const F = parseNum(fv('xfiat')), ext = F > 0 ? xiExtList() : [], es = ext.reduce((t, u) => t + u.sats, 0);
+  const F = fvn('xfiat'), ext = F > 0 ? xiExtList() : [], es = ext.reduce((t, u) => t + u.sats, 0);
   const cl = !(F > 0) ? '' : ext.length ? `<br>Total aportado: <b>+${priv(fmtMoney(F, cur()))}</b> em ${ext.length} ${ext.length === 1 ? 'entrada de terceiros' : 'entradas de terceiros'} (${AMT(es)}), a ${priv(fmtMoney(F / (es / 1e8), cur()))} por bitcoin` : '<br><span class="neg">Nenhuma entrada de terceiros para receber o valor pago: marque como de terceiros o que você comprou fora do app.</span>';
   el.innerHTML = `${quebra}Depois de importar: corretora <b>${AMT(Math.max(0, ex))}</b> · autocustódia <b>${AMT(c.self + inn)}</b>${ex < 0 ? `<br><span class="neg">A corretora ficaria ${AMT(ex)} negativa: marque ${H ? 'algumas' : 'alguns'} como de terceiros.</span>` : ''}${neg ? `<br><span class="warn">Em ${esc(fmtDate(neg))} a corretora ficaria negativa: nessa data, os seus aportes na corretora não cobriam o que está marcado como da corretora. Confira as datas dos aportes ou marque como de terceiros.</span>` : ''}${cl}`;
 }
@@ -6974,7 +7280,7 @@ function xiApply() {
   let sq = 0;
   if (H) { for (const u of hs.recv) if (og(u) === 'saque') sq += u.sats; } else for (const x of rows) for (const u of x.utxos) if (!u.match && og(u) === 'saque') sq += u.sats;
   if (calc().ex - sq < 0) return formErr(`A corretora ficaria com saldo negativo. Marque como de terceiros ${H ? 'as entradas' : 'os UTXOs'} que não vieram da corretora.`);
-  const fTxt = (fv('xfiat') || '').trim(), F = fTxt ? parseNum(fTxt) : 0, ext = F > 0 ? xiExtList() : [];
+  const fTxt = (fv('xfiat') || '').trim(), F = fTxt ? fvn('xfiat') : 0, ext = F > 0 ? xiExtList() : [];
   if (fTxt && !(F >= 0)) return formErr('Confira o valor pago: use só números, como 1.500,00. Ou deixe o campo vazio.');
   if (F > 0 && !ext.length) return formErr('Nenhuma entrada de terceiros para receber o valor pago. Marque como de terceiros o que você comprou fora do app, ou deixe o campo vazio.');
   const custo = xiSplit(ext, F);
@@ -7344,7 +7650,7 @@ const fxDV = (v, o) => apFc() === 'USD' ? o / v : v / o;
 
 function apFxIni(a, date) { const moeda = !!a && a.moeda === vcur(); return a && a.dolar > 0 ? { ord: [], how: 'rec', d: a.dolar, moeda } : { ord: [], how: 'auto', d: fxAt(date).r, moeda }; }
 function apFxHTML(d) {
-  return `<div class="two fx-par"><div class="field"><label for="f-alt">Valor em ${curSym(apOc())}</label><input class="inp" id="f-alt" name="falt" inputmode="decimal" autocomplete="off" data-num="money" placeholder="0,00" value="${esc(d.falt || '')}" data-inp="ap-o"></div>
+  return `<div class="two fx-par"><div class="field"><label for="f-alt">Valor em ${curSym(apOc())}</label><input class="inp" id="f-alt" name="falt" inputmode="decimal" autocomplete="off" data-num="money"${sepAttr(apOc())} placeholder="${zeroTxt(apOc())}" value="${esc(d.falt || '')}" data-inp="ap-o"></div>
     <div class="field"><label for="f-dol">Dólar (R$ por US$)</label><input class="inp" id="f-dol" name="dolar" inputmode="decimal" autocomplete="off" data-num="dec" data-dec="4" value="${esc(d.dolar || '')}" data-inp="ap-d"></div></div>
     <p class="hint fx-dica" id="dol-hint">${apFxDica()}</p>`;
 }
@@ -7360,7 +7666,7 @@ function apFxDica() {
   if (x.how === 'auto') return esc(orig);
   const volta = Math.abs(au.r - x.d) >= 5e-5 ? ` ${esc(`${Cap(nome)} é ${fmtFx(au.r, 4)}.`)} <button class="link-btn small" data-act="ap-fx-auto">${esc('Usar ' + nome)}</button>` : '';
   if (x.how === 'val') {
-    const V = Math.abs(parseNum(fv('fiat'))), O = parseNum(fv('falt')), br = apFc() === 'BRL';
+    const V = Math.abs(fvn('fiat')), O = fvn('falt'), br = apFc() === 'BRL';
     return esc(`Ajustado pelos valores: ${fmtMoney(br ? V : O, 'BRL')} ÷ ${fmtMoney(br ? O : V, 'USD')}.`) + volta;
   }
   if (x.how === 'dig') return esc('Dólar informado por você.') + volta;
@@ -7370,11 +7676,11 @@ function apFxDica() {
 function apFxPut(name, v, dec = 2) {
   const el = $(`#sheet-body [name="${name}"]`); if (!el || el === document.activeElement) return;
   const neg = name === 'fiat' && /^\s*-/.test(el.value);
-  el.value = isFinite(v) && v > 0 ? (neg ? '-' : '') + fmtInput(v, dec) : ''; el.dataset.prev = el.value;
+  el.value = isFinite(v) && v > 0 ? (neg ? '-' : '') + fmtInEl(el, v, dec) : ''; el.dataset.prev = el.value;
 }
 function apFxCalc() {
   const x = ui.form.fx; if (!x) return;
-  const top = x.ord.slice(0, 2), V = Math.abs(parseNum(fv('fiat'))), O = parseNum(fv('falt')), tv = top.includes('v'), to = top.includes('o');
+  const top = x.ord.slice(0, 2), V = Math.abs(fvn('fiat')), O = fvn('falt'), tv = top.includes('v'), to = top.includes('o');
   if (tv && to) { if (V > 0 && O > 0) { x.d = fxDV(V, O); x.how = 'val'; apFxPut('dolar', x.d, 4); } }
   else if (tv || (!to && apBaseV())) apFxPut('falt', V > 0 ? round2(fxFO(V, x.d)) : NaN);
   else apFxPut('fiat', O > 0 ? round2(fxOF(O, x.d)) : NaN);
@@ -7404,12 +7710,12 @@ function apFxData() {
 
 function apFxTroca(fc0, fc1) {
   const f = ui.form, x = f.fx; if (!x || fc0 === fc1) return;
-  const conv = t => { const n = parseNum(t); return n > 0 ? (fc1 === 'BRL' ? n * x.d : n / x.d) : NaN; }, d = f.d, m = f.fxMemo, antes = { price: d.price, afee: d.afee };
+  const conv = t => { const n = numC(t, fc0); return n > 0 ? (fc1 === 'BRL' ? n * x.d : n / x.d) : NaN; }, d = f.d, m = f.fxMemo, antes = { price: d.price, afee: d.afee };
   [d.fiat, d.falt] = [String(d.falt || ''), String(d.fiat || '').replace(/^\s*-/, '')];
   if (m && m.para === fc0 && m.prod.price === d.price && m.prod.afee === d.afee) Object.assign(d, m.antes);
   else {
-    const p = conv(d.price); if (isFinite(p)) d.price = fmtInput(round2(p));
-    if (f.feeU === 'fiat') { const t = conv(d.afee); if (isFinite(t)) d.afee = fmtInput(round2(t)); }
+    const p = conv(d.price); if (isFinite(p)) d.price = fmtInput(round2(p), 2, fc1);
+    if (f.feeU === 'fiat') { const t = conv(d.afee); if (isFinite(t)) d.afee = fmtInput(round2(t), 2, fc1); }
   }
   f.fxMemo = { para: fc1, antes, prod: { price: d.price, afee: d.afee } };
   x.ord = x.ord.map(c => c === 'v' ? 'o' : c === 'o' ? 'v' : c);
@@ -7418,7 +7724,7 @@ function apFxTroca(fc0, fc1) {
 function apFxFinal(V, sale) {
   const x = ui.form.fx, dt = (fv('dolar') || '').trim();
   if (!(parseNum(dt) > 0)) apFxAuto();
-  const Vr = round2(V); let O = round2(parseNum(fv('falt')));
+  const Vr = round2(V); let O = round2(fvn('falt'));
   if (!(O > 0)) O = round2(fxFO(Vr, x.d));
   const d0 = fxDV(Vr, O), br = apFc() === 'BRL';
   if (!(d0 >= 1 && d0 <= 20)) return { err: x.how === 'val' ? `Confira os valores: com ${fmtMoney(br ? Vr : O, 'BRL')} e ${fmtMoney(br ? O : Vr, 'USD')}, o dólar ficaria em ${fmtFx(d0, 4)}.` : `Confira o dólar: quanto custava US$ 1 em reais no dia da ${sale ? 'venda' : 'compra'} (exemplo: 4,97).` };
