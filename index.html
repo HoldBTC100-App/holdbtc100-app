@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0Vb5u8kGsJCY9cl7XkUFlEfohblx2iUkJysAtEGLPfk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kGXeIM5fbVGKfwr0uFITMUzu13OPqVKLCujO/ptrUZw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -264,7 +264,17 @@ select.inp{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 5
 .tag{font-size:11.5px;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--surface-2);color:var(--muted);letter-spacing:.01em}
 .tag.k{background:var(--warn-bg);color:var(--warn)}
 .tag.f{background:var(--ink);color:var(--bg)}
-.range{width:100%;accent-color:var(--orange);height:32px}
+.rede{display:flex;align-items:center;gap:10px;margin:-4px 0 8px}
+.rede-t{flex:1;min-width:0;margin:0;font-size:13.5px;line-height:1.4}
+.rede-t .dot{vertical-align:.02em}
+.rede-de{display:block;font-size:12.5px;color:var(--muted)}
+.rede-fonte{white-space:nowrap}
+.rede-t .link-btn{font-size:inherit;padding:2px 0}
+.mp-btn.ic{width:40px;padding:0}
+.tx-redes{margin:0 0 12px}
+.tx-redes .chips{gap:6px}
+.tx-redes .chip-btn{padding:6px 10px;font-size:13.5px}
+p.tx-redes{margin:-2px 0 12px}
 .selbar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--ink);color:var(--bg);border-radius:16px;padding:10px 12px 12px;margin:12px 0}
 .selbar .sb-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;margin:0 0 8px}
 .selbar .sb-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -647,7 +657,22 @@ button.io:active{background:var(--surface-2)}
 .sheet.still{animation:none}
 .ov.still{animation:none}
 a.set-row{color:inherit;text-decoration:none}
-.ob-x{margin:14px 2px 0}
+.ob-passo{margin:6px 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ob-h:focus{outline:none}
+.ob-pin>.lbl,.ob-imp{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 6px}
+.ob-pin .ob-t{margin:0;font-size:15px}
+.ob-pin .note{margin:12px 0 16px}
+.ob-pin .btn+.btn{margin-top:10px}
+.ob-ok{display:flex;align-items:flex-start;gap:8px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--pos-bg);color:var(--pos-ink);font-size:14.5px;font-weight:600}
+.ob-ok svg{flex:none;width:18px;height:18px;margin-top:1px}
+.ob-prefs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 14px;margin:0 0 20px}
+.ob-prefs>.lbl{font-size:15px;font-weight:600;color:var(--ink)}
+.ob-prefs .seg button{padding:0 6px}
+.ob-prefs .hint{grid-column:1/-1;margin:-2px 0 0}
+.ob-imp+.btn+.hint{margin-bottom:20px}
+@media (max-width:340px){#ov .ob-imp+.btn{padding:0 10px}}
+.btn,.set-row,.switch .t,.sheet h2,.tool b{text-wrap:balance}
+.switch .t{display:block}.switch .t+br{display:none}
 .ptx-coin{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 2px;text-align:left;font-size:15px;color:var(--ink)}
 .ptx-coin .ck{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--muted);display:grid;place-items:center;box-sizing:border-box}
 .ptx-coin.on .ck{background:var(--orange);border-color:var(--orange)}
@@ -904,7 +929,7 @@ const LESSONS = [
       { list: ['Não acompanhe o preço todo dia. Olhe no dia do aporte.', 'Não use dinheiro que você vai precisar em breve.', 'Não pegue empréstimo para comprar.', 'Lembre por que você começou: horizonte de anos.'] },
       { tip: 'No app, a aba Início mostra seus meses de aporte. A sequência importa mais do que o preço de um mês específico.' }
     ],
-    quiz: { q: 'Qual é a atitude do holder diante de uma queda forte?', o: ['Vender tudo para evitar mais perda', 'Manter o plano e seguir aportando', 'Pegar empréstimo para comprar mais'], a: 1, why: 'O método funciona justamente por não depender de acertar o momento. Seguir o plano é a decisão.' }
+    quiz: { q: 'Qual é a atitude de quem faz hold diante de uma queda forte?', o: ['Vender tudo para evitar mais perda', 'Manter o plano e seguir aportando', 'Pegar empréstimo para comprar mais'], a: 1, why: 'O método funciona justamente por não depender de acertar o momento. Seguir o plano é a decisão.' }
   },
   {
     id: 'comprar', title: 'Como comprar com segurança', sum: 'Compare o custo total e desconfie de quem procura você.',
@@ -923,7 +948,7 @@ const LESSONS = [
     id: 'chaves', title: 'Sem chaves, sem bitcoin', sum: 'Na corretora você tem uma promessa. Na sua carteira você tem o bitcoin.',
     body: [
       { p: 'Quando o bitcoin fica na corretora, quem controla as chaves é a empresa. Você tem um saldo na tela, que depende dela continuar funcionando e honrando os saques.' },
-      { p: 'A Mt. Gox (2014) e a FTX (2022) quebraram. Os clientes esperaram anos para reaver parte do que tinham. Por isso a frase: <i>not your keys, not your coins</i>.' },
+      { p: 'A Mt. Gox (2014) e a FTX (2022) quebraram. Quem era cliente esperou anos para reaver parte do que tinha. Por isso a frase: <i>not your keys, not your coins</i>.' },
       { p: 'Na <b>autocustódia</b>, você guarda as próprias chaves. Ninguém pode congelar ou perder seus bitcoins por você. Em troca, a responsabilidade pela segurança passa a ser sua.' },
       { h: 'Uma estratégia comum' },
       { p: 'Acumular alguns aportes na corretora e sacar de tempos em tempos para a sua carteira, quando a taxa de saque fica pequena em relação ao valor. A aba Carteira calcula esse ponto para você.' }
@@ -946,7 +971,7 @@ const LESSONS = [
     body: [
       { p: 'A seed é uma lista de 12 ou 24 palavras (padrão BIP-39) que recria a sua carteira em qualquer dispositivo compatível. Se o celular quebrar ou a hardware wallet sumir, é a seed que recupera tudo.' },
       { h: 'Nunca' },
-      { list: ['Tirar foto ou print.', 'Guardar na nuvem, no e-mail ou em notas do celular.', 'Digitar em sites, apps ou formulários.', 'Mostrar para "suporte". Ninguém legítimo pede a sua seed, nem este app.'] },
+      { list: ['Tirar foto ou print.', 'Guardar na nuvem, no e-mail ou em notas do celular.', 'Digitar em sites, apps ou formulários.', 'Mostrar para "suporte". Nenhum suporte de verdade pede a sua seed, nem este app.'] },
       { h: 'Sempre' },
       { list: ['Backup físico, offline, em local protegido.', 'Material resistente: papel queima e molha; placas de aço resistem a fogo e água.', 'Teste a recuperação com uma quantia pequena antes de guardar valores maiores.'] },
       { p: 'A <b>passphrase</b> (a "25ª palavra") cria uma carteira diferente a partir da mesma seed. É uma camada extra de proteção, mas se você esquecer a passphrase perde o acesso.' },
@@ -960,7 +985,7 @@ const LESSONS = [
       { p: 'Bitcoin não funciona como saldo de banco. Cada vez que você recebe bitcoin, nasce uma "moeda" separada, chamada <b>UTXO</b> (saída de transação não gasta). O saldo da carteira é a soma dos seus UTXOs.' },
       { p: 'Pense em notas na carteira. Para pagar R$ 30 com uma nota de R$ 50, você entrega a nota inteira e recebe troco. No bitcoin é igual: o UTXO é gasto inteiro e o troco volta para você como um <b>novo UTXO</b>.' },
       { p: 'Cada saque da corretora para a sua carteira cria um UTXO. Muitos saques pequenos geram muitos UTXOs pequenos, e isso vai custar caro na hora de gastar ou consolidar.' },
-      { tip: 'A gestão de UTXOs é opcional no app. Ative na aba Carteira se quiser acompanhar cada moeda, etiquetar a origem e simular taxas.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+      { tip: 'A gestão de UTXOs é opcional no app. Ative na aba Carteira se quiser acompanhar cada moeda, etiquetar a origem e ver quanto custa gastar cada uma pela taxa da rede.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
     ],
     quiz: { q: 'Você tem um UTXO de 100.000 sats e envia 30.000. O que acontece?', o: ['O UTXO passa a ter 70.000 sats', 'O UTXO inteiro é gasto e o troco volta como um novo UTXO, menos a taxa', 'Nada muda até a próxima transação'], a: 1, why: 'UTXOs não são "descontados": são consumidos inteiros. A diferença volta como troco, num UTXO novo.' }
   },
@@ -1005,9 +1030,9 @@ const LESSONS = [
     id: 'poeira', title: 'Poeira e consolidação', sum: 'UTXO pequeno demais pode custar mais para gastar do que vale.',
     body: [
       { p: 'Quando a taxa para gastar um UTXO se aproxima do próprio valor dele, ele vira <b>poeira</b> (dust). Com taxas altas, até UTXOs de alguns milhares de sats ficam presos.' },
-      { p: '<b>Consolidar</b> é juntar vários UTXOs em um só, numa transação para você mesmo. Faça isso quando as taxas estiverem baixas: você paga uma vez agora e economiza no futuro.' },
+      { p: '<b>Consolidar</b> é juntar vários UTXOs em um só, numa transação para a sua própria carteira. Faça isso quando as taxas estiverem baixas: você paga uma vez agora e economiza no futuro.' },
       { h: 'O lado da privacidade' },
-      { p: 'Consolidar mostra na blockchain que aqueles UTXOs têm o mesmo dono. Evite misturar UTXOs de origens diferentes, como os comprados com cadastro (KYC) e os sem cadastro.' },
+      { p: 'Consolidar mostra na blockchain que aqueles UTXOs são da mesma pessoa. Evite misturar UTXOs de origens diferentes, como os comprados com cadastro (KYC) e os sem cadastro.' },
       { tip: 'A melhor consolidação é a que você não precisa fazer: sacar menos vezes e valores maiores já cria menos UTXOs desde o início.' }
     ],
     quiz: { q: 'Qual é o melhor momento para consolidar UTXOs?', o: ['Quando as taxas estão baixas', 'Quando as taxas estão altas', 'Tanto faz'], a: 0, why: 'O custo da consolidação é proporcional à taxa por vbyte. Com taxa baixa, a mesma operação sai muito mais barata.' }
@@ -1027,8 +1052,8 @@ const LESSONS = [
     body: [
       { list: ['Falso suporte pedindo a seed, código ou acesso remoto ao seu celular.', '"Dobre seus bitcoins": envie 0,01 e receba 0,02.', 'Airdrops, brindes e sorteios que pedem para conectar a carteira.', 'Apps e extensões falsas com nome e ícone parecidos com os oficiais.', 'Investimento com rendimento fixo, robôs de trade, pirâmides.', 'Golpe do romance: a pessoa conquista a sua confiança e depois pede dinheiro.'] },
       { h: 'Envenenamento de endereço' },
-      { p: 'O golpista manda um valor mínimo de um endereço parecido com o seu, para ele aparecer no seu histórico. Se você copiar dali, envia para ele. Sempre gere o endereço na carteira de destino e confira o começo e o fim.' },
-      { tip: 'Regra de ouro: ninguém legítimo pede a sua seed. Nem a corretora, nem a fabricante da carteira, nem este app.' }
+      { p: 'Quem aplica o golpe manda um valor mínimo de um endereço parecido com o seu, para ele aparecer no seu histórico. Se você copiar dali, envia para o endereço falso. Sempre gere o endereço na carteira de destino e confira o começo e o fim.' },
+      { tip: 'Regra de ouro: nenhum serviço legítimo pede a sua seed. Nem a corretora, nem a fabricante da carteira, nem este app.' }
     ],
     quiz: { q: 'Um "suporte" pede a sua seed para "validar a carteira". Você…', o: ['Envia só metade das palavras', 'Recusa: é golpe', 'Envia, se for urgente'], a: 1, why: 'Nenhum serviço legítimo precisa da sua seed. Nem metade dela: com parte das palavras, o resto pode ser descoberto.' }
   },
@@ -1051,7 +1076,7 @@ const LESSONS = [
       { h: 'Quando há venda' },
       { list: ['Em plataformas nacionais, se o total vendido no mês for de até R$ 35 mil, o ganho é isento.', 'Acima disso, o ganho é tributado de 15% a 22,5%, com DARF até o último dia útil do mês seguinte: código 1897 para vendas desde maio de 2026 (antes, 4600).', 'Em plataformas no exterior (Lei 14.754/2023), o ganho é tributado a 15% na declaração anual, sem a isenção de R$ 35 mil.', 'Trocar bitcoin por outra criptomoeda também conta como venda, e pagar uma compra com bitcoin também: pelo valor do que você comprou.'] },
       { p: 'A MP 1.303/2025, que propunha alíquota única de 17,5%, perdeu a validade em outubro de 2025; as regras acima seguem valendo. A DeCripto é uma obrigação de informar operações, não um imposto novo: desde julho de 2026, quem vende direto da própria carteira (P2P) ou usa corretora no exterior a entrega pelo e-CAC nos meses em que essas operações passam de R$ 35 mil.' },
-      { tip: 'O app monta um resumo do custo de aquisição em 31/12 de cada ano. Não é aconselhamento tributário: confirme com um contador.', act: 'open-ir', actLabel: 'Abrir relatório para o IR' }
+      { tip: 'O app monta um resumo do custo de aquisição em 31/12 de cada ano. Não é aconselhamento tributário: confirme com um serviço de contabilidade.', act: 'open-ir', actLabel: 'Abrir relatório para o IR' }
     ],
     quiz: { v: 2, antes: { 1: 1 }, q: 'Na ficha Bens e Direitos, o que vai nos campos “Situação em 31/12”?', o: ['O valor de mercado do bitcoin em cada 31/12', 'O custo de aquisição do bitcoin que você tinha em cada 31/12', 'A soma de tudo o que você comprou, mesmo o que já vendeu'], a: 1, why: 'Os dois campos, do ano anterior e do ano da declaração, levam o custo, com as taxas, do bitcoin que você tinha em cada data, nunca a cotação. A quantidade e onde ele está guardado vão na Discriminação. O valor de mercado só entra na conta quando você vende: o ganho é o valor recebido menos o custo.' }
   },
@@ -1077,13 +1102,13 @@ const GLOSSARY = [
   ['Chave privada', 'Segredo que autoriza gastar bitcoins. É derivada da seed.'],
   ['Confirmação', 'Cada bloco minerado depois do bloco que incluiu a sua transação.'],
   ['Consolidação', 'Transação que junta vários UTXOs seus em um só.'],
-  ['Corretora', 'Empresa que compra e vende bitcoin e guarda os fundos dos clientes enquanto estão lá.'],
+  ['Corretora', 'Empresa que compra e vende bitcoin e guarda os fundos da clientela enquanto estão lá.'],
   ['DCA (preço médio)', 'Investir um valor fixo em intervalos regulares, sem tentar acertar o momento.'],
   ['Endereço', 'Onde você recebe bitcoin: bc1q…, bc1p…, 3… ou 1….'],
   ['Halving', 'Corte pela metade da emissão de novos bitcoins, a cada 210 mil blocos.'],
   ['Hardware wallet', 'Dispositivo dedicado que guarda as chaves e assina transações.'],
   ['HODL', 'Manter no longo prazo. Surgiu de um erro de digitação de "hold" num fórum, em 2013.'],
-  ['KYC', '"Conheça seu cliente": o cadastro com documentos exigido pelas corretoras.'],
+  ['KYC', 'Sigla de "Know Your Customer": o cadastro com documentos exigido pelas corretoras.'],
   ['Lightning', 'Rede de pagamentos rápidos e baratos construída sobre o bitcoin.'],
   ['Mempool', 'A fila de transações esperando para entrar num bloco.'],
   ['Multisig', 'Carteira que exige mais de uma chave para gastar, por exemplo 2 de 3.'],
@@ -1133,7 +1158,8 @@ const COMMUNITY = [
   ['Telegram', 'Grupo @HoldBTC100 para trocar experiências', 'https://t.me/HoldBTC100'],
   ['Instagram', '@holdbtc100', 'https://www.instagram.com/holdbtc100'],
   ['Pílula laranja', 'Links selecionados pelo projeto', 'https://docs.google.com/spreadsheets/d/1_xIm_z5HMALLRcg_satIbwxjUvj7EtcryyrwDk2-cFQ/edit'],
-  ['Contato', 'Telegram @nicolasmaia42', 'https://t.me/nicolasmaia42']
+  ['Contato', 'Telegram @nicolasmaia42', 'https://t.me/nicolasmaia42'],
+  ['Contato', 'WhatsApp (48) 99830-8857', 'https://wa.me/5548998308857']
 ];
 
 const FALE = {
@@ -1168,7 +1194,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.12';
+const APP_VERSION = '0.9.16';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -1291,7 +1317,7 @@ function curSym(c = cur()) { return c === 'BRL' ? 'R$' : c === 'USD' ? 'US$' : '
 function defaultState() {
   return {
     v: 2, createdAt: Date.now(), updatedAt: 0, demo: false,
-    settings: { offline: false, currency: 'BRL', monthly: 100, day: 10, goalSats: 1000000, unit: 'sats', theme: 'auto', hide: false, utxo: false, feeRate: 5, wdFee: 0, wdPct: 1, wdNotif: false, exchange: '', onboarded: false, pin: null, bio: null, lockMin: 5, gridAll: false, viewCur: null, bkAt: 0, bkSig: '', bkAdiar: 0, bkLembrar: true, grafModo: 'valor'  , trilhaTudo: false  , apGraf: false  , irExOutro: {}   },
+    settings: { offline: false  , currency: 'BRL', monthly: 100, day: 10, goalSats: 1000000, unit: 'sats', theme: 'auto', hide: false, utxo: false, feeRate: 2  , wdFee: 0, wdPct: 1, wdNotif: false, exchange: '', onboarded: false, pin: null, bio: null, lockMin: 5, gridAll: false, viewCur: null, bkAt: 0, bkSig: '', bkAdiar: 0, bkLembrar: true, grafModo: 'valor'  , trilhaTudo: false  , apGraf: false  , irExOutro: {}   },
     aportes: [], saques: [], utxos: [], wallets: [], addresses: [], spends: [],
     corretoras: [],
     vinculos: [],
@@ -1429,12 +1455,13 @@ function migrateLearn(o) {
     if (k === quizCerta(l, o.learn.qv[l.id] || 1)) o.learn.nivel[l.id] = 1;
   }
 }
-const NET = () => S().onboarded && !S().offline;
+
+const NET = () => S().onboarded && S().offline === false;
 let netTimer = null, cloudTried = false;
 function netStart() {
   if (!NET()) return;
   initCloud();
-  if (!IN_CLAUDE) { refreshPrice(); refreshFees(); fxSync(); if (!netTimer) netTimer = setInterval(() => { if (NET() && !document.hidden) { if (Date.now() - state.price.at > 10 * 60000) refreshPrice(); fxSync(); } }, 60000); }
+  if (!IN_CLAUDE) { refreshPrice(); if (S().utxo) refreshFees(); fxSync(); if (!netTimer) netTimer = setInterval(() => { if (NET() && !document.hidden) { if (Date.now() - state.price.at > 10 * 60000) refreshPrice(); fxSync(); taxaAuto(); } }, 60000); }
 }
 function setSwOffline(on) {
   if (IN_CLAUDE || !('caches' in window)) return;
@@ -1494,7 +1521,7 @@ let storeOk = true;
 function storeWarn(ok) {
   const r = $('#warn-root'); if (!r || (ok === storeOk && (ok || r.firstChild))) return;
   storeOk = ok;
-  r.innerHTML = ok ? '' : `<div class="warn-bar" role="alert"><p><b>Seus dados não estão sendo guardados neste aparelho.</b> O navegador recusou a gravação (armazenamento cheio ou modo restrito). Exporte um backup agora para não perder nada; o app tenta gravar de novo a cada mudança.</p><button class="btn btn-p btn-s" data-act="export">Exportar backup agora</button></div>`;
+  r.innerHTML = ok ? '' : `<div class="warn-bar" role="alert"><p><b>Seus dados não estão sendo guardados neste aparelho.</b> O navegador recusou a gravação (armazenamento cheio ou modo restrito). Exporte o backup do app agora para não perder nada; o app tenta gravar de novo a cada mudança.</p><button class="btn btn-p btn-s" data-act="export">Exportar backup do app agora</button></div>`;
 }
 function save() {
   state.updatedAt = Date.now(); lotesMemo = null;
@@ -1550,8 +1577,8 @@ async function initCloud() {
 async function fetchT(url, ms = 8000) { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms); try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r; } finally { clearTimeout(t); } }
 let priceBusy = false;
 async function refreshPrice(manual = false) {
-  if (S().offline) { if (manual) toast('Modo offline: informe a cotação manualmente.'); return; }
-  if (priceBusy || !S().onboarded) return; priceBusy = true;
+  if (!NET()) { if (manual) toast(S().offline ? 'Modo offline: informe a cotação manualmente.' : 'Escolha a conexão em Configurações › Conexão para o app buscar a cotação.'); return; }
+  if (priceBusy) return; priceBusy = true;
   const got = {}; let src = '';
   try { const j = await (await fetchT('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl,usd,eur')).json(); const b = j && j.bitcoin; if (b && b.brl) { got.BRL = b.brl; got.USD = b.usd; got.EUR = b.eur; src = 'CoinGecko'; } } catch (e) { }
   if (!got.BRL) { try { const j = await (await fetchT('https://api.binance.com/api/v3/ticker/price?symbol=BTCBRL')).json(); if (j && +j.price > 0) { got.BRL = +j.price; src = src || 'Binance'; } } catch (e) { } }
@@ -1564,10 +1591,6 @@ async function refreshPrice(manual = false) {
     state.price.at = Date.now(); state.price.src = src; save(); render(); refreshSheet(); if (manual) toast('Cotação atualizada');
   }
   else if (manual) toast(IN_CLAUDE ? 'Nesta prévia a cotação ao vivo é bloqueada. Informe a cotação manualmente.' : 'Sem conexão com as fontes de cotação. Usando a última salva.');
-}
-async function refreshFees() {
-  if (IN_CLAUDE || !NET()) return;
-  try { const j = await (await fetchT('https://mempool.space/api/v1/fees/recommended')).json(); if (j && j.fastestFee) { state.fees = { ...j, at: Date.now() }; persist(); if (ui.tab === 'carteira' && !ui.page) render(); } } catch (e) { }
 }
 function priceAge() {
   const p = state.price;
@@ -2365,7 +2388,7 @@ function openPlus(tab = 'aporte') {
 }
 
 const PTX_KINDS = [['minha', 'Para mim'], ['corretora', 'Corretora'], ['venda', 'Venda'], ['terceiros', 'Envio']];
-const ptxHint = k => k === 'corretora' ? 'Para a sua conta numa corretora. Não é venda: não há imposto, e a pilha só paga a taxa da rede. Os sats voltam para o saldo da corretora.' : k === 'venda' ? 'Para o comprador, sem passar pela corretora (P2P). No passo seguinte você informa quanto foi para ele e quanto recebeu: o app calcula o lucro.' : k === 'terceiros' ? 'Pagamento, presente ou doação para outra pessoa. Os sats saem da pilha.' : 'Para outra carteira ou endereço seu: transferência ou consolidação. A pilha não muda.';
+const ptxHint = k => k === 'corretora' ? 'Para a sua conta numa corretora. Não é venda: não há imposto, e a pilha só paga a taxa da rede. Os sats voltam para o saldo da corretora.' : k === 'venda' ? 'Para quem comprou, sem passar pela corretora (P2P). No passo seguinte você informa quantos sats foram e quanto recebeu: o app calcula o lucro.' : k === 'terceiros' ? 'Pagamento, presente ou doação para outra pessoa. Os sats saem da pilha.' : 'Para outra carteira ou endereço seu: transferência ou consolidação. A pilha não muda.';
 function plusTxHTML() {
   const p = ui.ptx, live = state.utxos.filter(u => !u.spent && !u.frozen), ws = state.wallets.filter(w => live.some(u => u.wallet === w.id));
   const head = '<h2>Registrar transação</h2><p class="sub">Registre uma transação que você já fez na sua carteira. O app não envia bitcoin: só anota, para manter saldo, UTXOs, custo médio e lucro certos.</p>';
@@ -2457,7 +2480,7 @@ async function sacarNotifica() {
 }
 function withdrawLine(c) {
   const set = S(), thr = wdLimite(); if (!thr) return '';
-  return c.ex >= thr ? `<p class="note" style="margin-top:12px"><b>Pronto para sacar.</b> A taxa de saque já fica abaixo de ${esc(String(set.wdPct).replace('.', ','))}% do saldo da corretora.</p>` : '';
+  return c.ex >= thr ? `<p class="note" style="margin-top:12px"><b>Hora de sacar.</b> A taxa de saque já fica abaixo de ${esc(String(set.wdPct).replace('.', ','))}% do saldo da corretora.</p>` : '';
 }
 
 
@@ -2591,9 +2614,9 @@ function viewAprender() {
   const feitas = LESSONS.filter(l => state.learn.done[l.id]), lista = S().trilhaTudo ? LESSONS : LESSONS.filter(l => !state.learn.done[l.id]);
   const trilha = lista.length ? lista.map(l => lessonRow(l)).join('') : `<div class="trilha-fim"><b>Trilha concluída</b><p class="small muted">Você concluiu as ${LESSONS.length} lições. Elas ficam em Lições concluídas, para rever quando quiser.</p><button class="btn btn-q btn-s" data-act="page" data-page="licoes">Ver as lições concluídas</button></div>`;
   const more = (arr, key, n) => { const open = ui[key]; const list = open ? arr : arr.slice(0, n); return `<div class="links">${list.map(([t, u]) => extLink(u, `<b>${esc(t)}</b><span class="ext">${I.ext}</span>`)).join('')}</div>${arr.length > n ? `<p><button class="link-btn" data-act="toggle-ui" data-k="${key}">${open ? 'Mostrar menos' : `Ver todos (${arr.length})`}</button></p>` : ''}`; };
-  return `${mempoolHTML()}<section class="sec"><div class="progress"><svg class="ring" viewBox="0 0 64 64" role="img" aria-label="${done} de ${LESSONS.length} lições concluídas"><circle class="bgc" cx="32" cy="32" r="27"/>${done ? `<circle class="fgc" cx="32" cy="32" r="27" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/>` : ''}<text x="32" y="38" text-anchor="middle">${done}</text></svg><div><h1 class="sec-t" style="font-size:28px;margin:0">Aprender</h1><p class="muted small" style="margin:0">${done} de ${LESSONS.length} lições da trilha do holder</p></div></div></section>
+  return `${mempoolHTML()}<section class="sec"><div class="progress"><svg class="ring" viewBox="0 0 64 64" role="img" aria-label="${done} de ${LESSONS.length} lições concluídas"><circle class="bgc" cx="32" cy="32" r="27"/>${done ? `<circle class="fgc" cx="32" cy="32" r="27" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/>` : ''}<text x="32" y="38" text-anchor="middle">${done}</text></svg><div><h1 class="sec-t" style="font-size:28px;margin:0">Aprender</h1><p class="muted small" style="margin:0">${done} de ${LESSONS.length} lições da trilha do hold</p></div></div></section>
   ${faleCard()}
-  <section class="sec"><div class="sec-head"><h2 class="sec-t">Trilha do holder</h2>${feitas.length ? `<button class="link-btn" data-act="page" data-page="licoes">Concluídas (${feitas.length})</button>` : ''}</div>${trilha}</section>
+  <section class="sec"><div class="sec-head"><h2 class="sec-t">Trilha do hold</h2>${feitas.length ? `<button class="link-btn" data-act="page" data-page="licoes">Concluídas (${feitas.length})</button>` : ''}</div>${trilha}</section>
   <section class="sec"><h2 class="sec-t">Ferramentas</h2>
     <button class="tool" data-act="page" data-page="sim"><b>Se eu tivesse começado antes</b><span>Aporte mensal desde 2015, com preços históricos</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="tool" data-act="ir-menu"><b>Relatório para o IR</b><span>Custo de aquisição e quantidade em 31/12</span><span class="chev" aria-hidden="true">›</span></button>
@@ -2703,7 +2726,7 @@ function proxLicao(l) {
 function pageLicoes() {
   const feitas = LESSONS.filter(l => state.learn.done[l.id]), resp = feitas.filter(l => quizResp(l) != null).length, tudo = !!S().trilhaTudo;
   return `${pageHead('Lições concluídas')}<section class="sec">
-    <p class="muted" style="margin:0 0 6px">${feitas.length} de ${LESSONS.length} lições da trilha do holder.${feitas.length ? ' Toque numa delas para rever.' : ''}</p>
+    <p class="muted" style="margin:0 0 6px">${feitas.length} de ${LESSONS.length} lições da trilha do hold.${feitas.length ? ' Toque numa delas para rever.' : ''}</p>
     ${feitas.length ? feitas.map(l => lessonRow(l, 'lesson-rev')).join('') : '<p class="note">Nenhuma lição concluída ainda. Elas aparecem aqui quando você conclui cada uma.</p>'}
     <div class="switch"><span><span class="t">Mostrar também na trilha</span><br><span class="d">As concluídas voltam para a lista do Aprender, com o ✓.</span></span><button class="tog ${tudo ? 'on' : ''}" data-act="trilha-tudo" aria-pressed="${tudo}" aria-label="Mostrar as lições concluídas também na trilha"></button></div>
     ${resp ? `<p class="refazer-testes"><span class="small muted">${resp === 1 ? '1 teste já respondido.' : `${resp} testes já respondidos.`}</span><button class="link-btn" data-act="quiz-refazer-todos">Refazer os testes</button></p>` : ''}
@@ -2775,7 +2798,7 @@ function irMenuHTML() {
   const f = ui.form, y = f.y, p = irParte(y), utxo = S().utxo;
   const linhaU = u => { const fora = f.fora.has(u.id), a = addrById(u.address); return `<button class="ptx-coin ir-coin ${fora ? '' : 'on'}" data-act="ir-pick" data-id="${u.id}" aria-pressed="${!fora}"><span class="ck" aria-hidden="true"></span><span class="a">${esc(u.label || (a || {}).label || 'UTXO')}<small>${esc(walletName(u.wallet))} · ${fmtDate(u.date)}${u.kyc ? ' · <span class="tag k">KYC</span>' : ''}</small></span><b>${AMT(u.sats)}</b></button>`; };
   return `<h2>O que é seu em 31/12/${y}?</h2>
-    <p class="sub">O relatório vai para a sua declaração. Se você acompanha no app o bitcoin de amigos ou familiares, desmarque o que é deles: isso não entra no seu Imposto de Renda, e sim no de quem é dono. Todo bitcoin que é seu entra, com ou sem KYC.</p>
+    <p class="sub">O relatório vai para a sua declaração. Se você acompanha no app o bitcoin de outras pessoas, como família ou amizades, desmarque o que não é seu: isso entra no Imposto de Renda de quem é titular, não no seu. Todo bitcoin que é seu entra, com ou sem KYC.</p>
     <div class="field"><label for="ir-ex">${utxo ? 'Seu saldo na corretora' : 'Seu bitcoin'} em 31/12/${y} (${unitName()})</label><input class="inp" id="ir-ex" name="irex" ${amtAttrs()} autocomplete="off" value="${esc(f.ex)}" data-inp="ir-ex"><p class="hint">Registrado no app: ${AMT(p.ex)}. Se uma parte é de outra pessoa, deixe só a sua.</p></div>
     ${utxo ? `<div class="field"><span class="lbl">UTXOs em 31/12/${y}</span>${p.us.length ? p.us.map(linhaU).join('') + `<p class="hint">Marcados: seus. O selo KYC é só informação; o que decide é de quem é o bitcoin.</p>` : '<p class="hint">Nenhum UTXO nessa data.</p>'}</div>` : ''}
     <p class="calc-line" id="ir-sum" aria-live="polite"></p>
@@ -2862,7 +2885,7 @@ function pageIR() {
   const dcMeses = [];
   for (let m = 1; m <= 12; m++) { const k = `${y}-${pad2(m)}`; if (k > nowYM()) break; const o = opsCarteiraMes(k), v = (byM[k] || {}).p || 0, tot = v + o.envios + o.depositos, lim = decriptoLim(k); if (tot > lim.v) dcMeses.push({ k, v, o, tot, lim }); }
   const dcParte = (v, t) => v > 0 ? `${t} ${S().hide ? '••••' : esc(fmtMoney(v, 'BRL', 0))}` : '';
-  const dc = dcMeses.length ? `<h3>Informe mensal da Receita</h3><p class="small" style="margin:0 0 8px">Nestes meses, as operações sem corretora no Brasil passaram do limite: você mesmo informa à Receita, pelo e-CAC, até o último dia útil do mês seguinte. É obrigação de informar, não imposto.</p>${dcMeses.map(d => `<div class="io"><span class="k">${Cap(fmtYM(d.k))} · ${d.lim.nome === 'a DeCripto' ? 'DeCripto' : 'declaração mensal da IN 1.888'}<small>${[dcParte(d.v, 'vendas da carteira'), dcParte(d.o.envios, 'envios para terceiros'), dcParte(d.o.depositos, 'envios para corretora no exterior')].filter(Boolean).join(' · ')}</small></span><span class="v warn">${M(d.tot)}</span></div>`).join('')}<p class="hint">Envios e depósitos entram pela cotação média do mês. Transferências entre carteiras suas ficam fora da soma: a IN RFB 2.291/2025 não as exclui de forma expressa; na dúvida, confirme com um contador.</p>` : '';
+  const dc = dcMeses.length ? `<h3>Informe mensal da Receita</h3><p class="small" style="margin:0 0 8px">Nestes meses, as operações sem corretora no Brasil passaram do limite: é você quem informa à Receita, pelo e-CAC, até o último dia útil do mês seguinte. É obrigação de informar, não imposto.</p>${dcMeses.map(d => `<div class="io"><span class="k">${Cap(fmtYM(d.k))} · ${d.lim.nome === 'a DeCripto' ? 'DeCripto' : 'declaração mensal da IN 1.888'}<small>${[dcParte(d.v, 'vendas da carteira'), dcParte(d.o.envios, 'envios para terceiros'), dcParte(d.o.depositos, 'envios para corretora no exterior')].filter(Boolean).join(' · ')}</small></span><span class="v warn">${M(d.tot)}</span></div>`).join('')}<p class="hint">Envios e depósitos entram pela cotação média do mês. Transferências entre carteiras suas ficam fora da soma: a IN RFB 2.291/2025 não as exclui de forma expressa; na dúvida, confirme com um serviço de contabilidade.</p>` : '';
   const yrs = []; for (let k = fy; k <= cy; k++) yrs.push(k);
   return `${pageHead('Relatório para o IR')}<div class="article">
     ${fxOn() ? '<p class="note" style="margin:0 0 14px">O relatório do IR fica sempre em reais, como pede a Receita, mesmo com os valores do app em dólar.</p>' : ''}
@@ -2881,10 +2904,10 @@ function pageIR() {
     ${Ly.pend > 0 ? `<p class="note warn" style="margin:8px 0 0">Em 31/12/${y}, ${esc(amtTxt(Ly.pend))} tinham saído da carteira sem aportes registrados antes que os cobrissem. Registre os aportes que faltam ou confira as datas.</p>` : ''}
     <p class="small ${custoY >= 5000 ? 'warn' : 'muted'}" style="margin:8px 0 0;font-weight:600">${custoY >= 5000 ? 'Item obrigatório na declaração: o custo de aquisição chegou a R$ 5 mil.' : 'Custo abaixo de R$ 5 mil: informar este item na declaração é opcional.'}</p></div>
     ${disc ? `<div class="field" style="margin-top:16px"><label for="ir-d">Discriminação sugerida</label><textarea class="inp" id="ir-d" rows="6" readonly>${esc(disc)}</textarea></div><button class="btn btn-q btn-s" data-act="copy-ir">Copiar discriminação</button>` : ''}
-    ${sales ? `<h3>Vendas em ${y}</h3>${sales}<p class="hint">Custo pelo custo médio: a Receita não define o método para criptoativos, e o custo médio ponderado é o usado no mercado e neste relatório. A linha “pelos lotes” usa os aportes de onde cada venda saiu (os escolhidos ou, sem escolha, os mais antigos): é controle seu e não muda o ganho, a isenção nem o DARF. Vendas de até R$ 35 mil no mês em plataformas no Brasil têm o ganho isento. Acima disso, o ganho paga de 15% a 22,5%, com DARF até o último dia útil do mês seguinte (código 1897 para vendas desde maio de 2026; antes, 4600). No exterior não há isenção: 15% na declaração anual.${temP2P ? ' Venda direta da carteira (P2P), sem corretora no Brasil: quando as operações assim passam de R$ 35 mil no mês, você mesmo informa a Receita na DeCripto, pelo e-CAC (desde julho de 2026; antes, a IN 1.888 pedia acima de R$ 30 mil). É obrigação de informar, não imposto.' : ''}</p>` : ''}
+    ${sales ? `<h3>Vendas em ${y}</h3>${sales}<p class="hint">Custo pelo custo médio: a Receita não define o método para criptoativos, e o custo médio ponderado é o usado no mercado e neste relatório. A linha “pelos lotes” usa os aportes de onde cada venda saiu (os escolhidos ou, sem escolha, os mais antigos): é controle seu e não muda o ganho, a isenção nem o DARF. Vendas de até R$ 35 mil no mês em plataformas no Brasil têm o ganho isento. Acima disso, o ganho paga de 15% a 22,5%, com DARF até o último dia útil do mês seguinte (código 1897 para vendas desde maio de 2026; antes, 4600). No exterior não há isenção: 15% na declaração anual.${temP2P ? ' Venda direta da carteira (P2P), sem corretora no Brasil: quando as operações assim passam de R$ 35 mil no mês, é você quem informa a Receita na DeCripto, pelo e-CAC (desde julho de 2026; antes, a IN 1.888 pedia acima de R$ 30 mil). É obrigação de informar, não imposto.' : ''}</p>` : ''}
     ${dc}
     ${envY.length || taxY ? `<p class="hint">Envio sem venda (presente, doação) sai pelo custo médio, sem ganho: é a doação pelo valor da sua declaração; por um valor maior, a diferença é ganho de capital. Pagamento com bitcoin é venda: marque a saída como Venda. As taxas de saque e de rede, pagas em bitcoin, tiram sats e ficam no custo de aquisição do que sobrou.</p>` : ''}
-    <div class="tip">Informe sempre o <b>custo de aquisição</b>, não o valor de mercado. Ele já inclui as taxas informadas nos aportes; nas vendas, o valor recebido é líquido da taxa. O app calcula o custo das vendas pelo custo médio. Trocas por outra criptomoeda e gastos também contam como venda. Isto não é aconselhamento tributário: confirme com um contador.</div>
+    <div class="tip">Informe sempre o <b>custo de aquisição</b>, não o valor de mercado. Ele já inclui as taxas informadas nos aportes; nas vendas, o valor recebido é líquido da taxa. O app calcula o custo das vendas pelo custo médio. Trocas por outra criptomoeda e gastos também contam como venda. Isto não é aconselhamento tributário: confirme com um serviço de contabilidade.</div>
     <button class="link-btn" data-act="lesson" data-id="ir">Ler a lição sobre Imposto de Renda</button></div>`;
 }
 function pageGlossary() {
@@ -2964,9 +2987,9 @@ function backupFeito(ts = Date.now()) { const s = S(); s.bkAt = ts; s.bkSig = re
 function avisoBackup() {
   const d = backupDevido(); if (!d) return '';
   const txt = d.dias == null ? 'Se ele quebrar ou sumir, ou se o navegador apagar os dados, é o backup que traz tudo de volta.' : `O último foi em ${fmtDate(isoDeTs(S().bkAt))}, há ${d.dias} dias, e os registros mudaram desde então.`;
-  return `<section class="bk-card" aria-label="Lembrete de backup"><h2>Hora do backup</h2><p>Seus registros só existem neste aparelho. ${esc(txt)}</p><div class="btn-row"><button class="btn btn-p btn-s" data-act="export">Fazer backup</button><button class="btn btn-q btn-s" data-act="bk-adiar">Lembrar em 7 dias</button></div></section>`;
+  return `<section class="bk-card" aria-label="Lembrete de backup do app"><h2>Hora do backup do app</h2><p>Seus registros só existem neste aparelho. ${esc(txt)}</p><div class="btn-row"><button class="btn btn-p btn-s" data-act="export">Fazer backup do app</button><button class="btn btn-q btn-s" data-act="bk-adiar">Lembrar em 7 dias</button></div></section>`;
 }
-const toastRegistro = msg => backupDevido() ? toast(`${msg}. Hora de fazer o backup.`, { act: 'export', label: 'Fazer backup' }) : toast(msg);
+const toastRegistro = msg => backupDevido() ? toast(`${msg}. Hora de fazer o backup do app.`, { act: 'export', label: 'Fazer backup do app' }) : toast(msg);
 
 const hist = { leaving: 0, q: false };
 const histDepth = () => { try { const s = history.state; return s && s.hb100 ? s.d || 1 : 0; } catch (e) { return 0; } };
@@ -2974,7 +2997,7 @@ function backLevels() {
   if (ui.locked) return 0;
   let n = ui.tab !== 'home' ? 1 : 0;
   if (ui.page) n += 1 + ui.stack.length + (ui.page === 'mapa' && ui.mapaPop ? 1 : 0);
-  if (ui.sheet && $('#ov .sheet-x')) n += ui.sheet.back ? 2 : 1;
+  if (ui.sheet && $('#ov .sheet-x')) n += (ui.sheet.back ? 2 : 1) + obExtra();
   return n;
 }
 function histSync() {
@@ -2987,7 +3010,7 @@ function histSync() {
 }
 function histQueue() { if (hist.q) return; hist.q = true; queueMicrotask(() => { hist.q = false; histSync(); }); }
 function goBack() {
-  if (ui.sheet) { const x = $('#ov .sheet-x'), fn = x && ACT[x.dataset.act]; if (fn) fn(x); return; }
+  if (ui.sheet) { if (ui.sheet.kind === 'onboarding' && obExtra()) { obVai(1); return; } const x = $('#ov .sheet-x'), fn = x && ACT[x.dataset.act]; if (fn) fn(x); return; }
   if (ui.page === 'mapa' && ui.mapaPop) { mapaPopFecha(); return; }
   if (ui.page) { ACT.back(); return; }
   if (ui.tab !== 'home') { ACT.tab({ dataset: { tab: 'home' } }); window.scrollTo(0, ui.tabTop.home || 0); }
@@ -3015,8 +3038,8 @@ function sheetAporte(id, presetDate, presetAddr, presetType, presetSrc) {
   if (fx) fxSync(false, true);
 }
 const exLembrada = () => S().exchange || [...new Set(state.aportes.filter(x => !(isSale(x) && x.src === 'self')).map(x => x.ex).filter(x => x && !isDefEx(x)))].slice(-1)[0] || '';
-const srcHint = s => s === 'self' ? 'Venda direta (P2P): os sats saem da sua carteira para a do comprador, sem passar pela corretora. Mais abaixo, escolha a carteira e os UTXOs: o app registra a transação junto com a venda.' : `Venda na corretora: os sats saem do saldo da corretora${S().utxo ? ` (${amtTxt(Math.max(0, calc().ex))} registrados hoje)` : ''}.`;
-const exPlaceholder = s => s === 'self' ? 'P2P, app ou nome do comprador' : 'Corretora, app ou P2P';
+const srcHint = s => s === 'self' ? 'Venda direta (P2P): os sats saem da sua carteira para a carteira de quem comprou, sem passar pela corretora. Mais abaixo, escolha a carteira e os UTXOs: o app registra a transação junto com a venda.' : `Venda na corretora: os sats saem do saldo da corretora${S().utxo ? ` (${amtTxt(Math.max(0, calc().ex))} registrados hoje)` : ''}.`;
+const exPlaceholder = s => s === 'self' ? 'P2P, app ou quem comprou' : 'Corretora, app ou P2P';
 function apFeeDica(sale, u) {
   if (u === 'sats') return sale ? 'Taxa cobrada em sats: sai junto com os sats vendidos, e o valor recebido vem do resto.' : 'Taxa cobrada em sats: os sats recebidos já vêm sem ela. O valor pago inteiro entra no custo de aquisição.';
   return sale ? 'Corretagem, spread ou taxa do P2P, já descontada do valor recebido.' : 'Corretagem, spread ou taxa do P2P, já incluída no valor pago. Ela entra no custo de aquisição.';
@@ -3065,11 +3088,11 @@ function saleSelfHTML() {
   const ws = state.wallets.filter(w => state.utxos.some(u => u.wallet === w.id && !u.spent));
   if (!ws.length) return `<p class="note" style="margin:0 0 14px">Nenhuma carteira com UTXOs disponíveis. Registre os UTXOs na aba Carteira para vender direto dela.</p>`;
   if (!f.sw || !ws.some(w => w.id === f.sw)) { f.sw = ws[0].id; f.pick = new Set(); f.pickTouched = false; }
-  const free = unusedChange(f.sw);
+  const free = unusedChange(f.sw); setTimeout(taxaAuto, 0);
   return `<div class="field"><label for="s-w">Carteira</label><select class="inp" id="s-w" name="sw" data-inp="sale-w">${ws.map(w => `<option value="${w.id}" ${w.id === f.sw ? 'selected' : ''}>${esc(w.name)}</option>`).join('')}</select></div>
     <div class="field"><span class="lbl">UTXOs usados na venda</span><div id="sale-utxos">${saleUtxoRows()}</div><div id="sale-mix"></div><p class="hint"><button class="link-btn small" data-act="sale-auto">Escolher automaticamente</button> · a menor moeda que cobre sozinha a venda e a taxa; se nenhuma cobre, as maiores, sem misturar moedas com e sem KYC quando der.</p></div>
-    <div class="field"><label for="s-x">Para quem foi (opcional)</label><input class="inp" id="s-x" name="sx" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bc1q… do comprador ou descrição" value="${esc(f.sx || '')}" data-inp="sale-tx"></div>
-    <div class="two"><div class="field"><label for="s-r">Taxa (sat/vB)</label><input class="inp" id="s-r" name="srate" inputmode="decimal" data-num="dec" autocomplete="off" value="${esc(f.srate || String(S().feeRate))}" data-inp="sale-rate"></div><div class="field"><label for="s-f">Taxa total (sats)</label><input class="inp" id="s-f" name="sfee" inputmode="numeric" data-num="int" autocomplete="off" value="${esc(f.sfee || '')}" data-inp="sale-fee"></div></div>
+    <div class="field"><label for="s-x">Para quem foi (opcional)</label><input class="inp" id="s-x" name="sx" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bc1q… ou descrição" value="${esc(f.sx || '')}" data-inp="sale-tx"></div>
+    ${taxaChipsHTML('sale-taxa', f.srate || fmtRate(taxaRede().rate))}<div class="two"><div class="field"><label for="s-r">Taxa (sat/vB)</label><input class="inp" id="s-r" name="srate" inputmode="decimal" data-num="dec" autocomplete="off" value="${esc(f.srate || fmtRate(taxaRede().rate))}" data-inp="sale-rate"></div><div class="field"><label for="s-f">Taxa total (sats)</label><input class="inp" id="s-f" name="sfee" inputmode="numeric" data-num="int" autocomplete="off" value="${esc(f.sfee || '')}" data-inp="sale-fee"></div></div>
     <div class="out rem"><p class="calc-line" id="sale-change" style="margin:0 0 12px"></p><div id="sale-ch-box">${addrPicker('sc_', f.sw, free ? free.id : '__new', { addrLabel: 'Endereço do troco', prefer: 'troco', fixedWallet: true })}<p class="hint" style="margin:-6px 0 12px">Se você não escolher um, o app cria o endereço de troco ao registrar.</p></div></div>
     <div class="field" style="margin-top:12px"><label for="s-t">TXID (opcional)</label><input class="inp mono" id="s-t" name="stxid" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(f.stxid || '')}"></div>`;
 }
@@ -3090,7 +3113,7 @@ function saleTxCalc(sats, ins, p = saleTxParams()) {
 
 function saleAutoPick(sats) {
   const f = ui.form, us = state.utxos.filter(u => u.wallet === f.sw && !u.spent && !u.frozen), p = saleTxParams();
-  if (p.modo === 'rate' && !(p.rate > 0)) p.rate = S().feeRate;
+  if (p.modo === 'rate' && !(p.rate > 0)) p.rate = taxaRede().rate;
   if (p.modo === 'sats' && !(p.fee >= 0)) p.fee = 0;
   const cobre = ins => { const n = saleTxCalc(sats, ins, p); return isFinite(n.fee) && n.change >= 0; };
   const maiores = lista => { const pick = []; for (const u of [...lista].sort((x, y) => y.sats - x.sats)) { pick.push(u); if (cobre(pick)) return pick; } return null; };
@@ -3114,6 +3137,7 @@ function updateSaleTx() {
   else if (n.change < 0) ch.innerHTML = `<span class="neg">Os UTXOs escolhidos não cobrem a venda e a taxa: faltam ${A(-n.change)}.</span>`;
   else ch.innerHTML = `Entradas ${A(n.tot)} − vendido ${A(sats)} − taxa ${F(n.fee - n.toFee)} sats = <b>${n.change > 0 ? 'troco ' + A(n.change) : 'sem troco'}</b>${n.toFee > 0 ? `<br><span class="warn">Sobram ${F(n.toFee)} sats, ${esc(sobraTxt(n))}: vão para a taxa.</span>` : ''}<br><span class="small">${esc(fmtRate(n.rate))} sat/vB · ${F(n.vsize)} vB estimado</span>${taxaAltaAviso(n)}`;
   if (box) box.hidden = !(n.change > 0);
+  taxaChipsMarca();
 }
 function apSwitch(type, over = {}) {
   const f = ui.form; apCapture();
@@ -3226,7 +3250,7 @@ function opsCarteiraMes(ym, exclTx) {
 }
 function decriptoAviso(ym, tot) {
   const L = decriptoLim(ym);
-  return tot > L.v ? `<br><span class="warn">Operações da carteira em ${esc(fmtYM(ym))}: ${esc(fmtMoney(tot, 'BRL'))}. Acima de ${esc(fmtMoney(L.v, 'BRL', 0))} no mês, as operações sem corretora no Brasil (vendas da carteira, envios para terceiros e para corretora no exterior) vão para ${L.nome}, que você mesmo entrega à Receita pelo e-CAC. Não é imposto.</span>` : '';
+  return tot > L.v ? `<br><span class="warn">Operações da carteira em ${esc(fmtYM(ym))}: ${esc(fmtMoney(tot, 'BRL'))}. Acima de ${esc(fmtMoney(L.v, 'BRL', 0))} no mês, as operações sem corretora no Brasil (vendas da carteira, envios para terceiros e para corretora no exterior) vão para ${L.nome}, que cabe a você entregar à Receita pelo e-CAC. Não é imposto.</span>` : '';
 }
 function decriptoLinha(date, fiat, excludeId) {
   if (cur() !== 'BRL' || !(fiat > 0)) return '';
@@ -3380,8 +3404,8 @@ function saveAporte() {
       if (n.change < 0) return formErr(`Os UTXOs escolhidos não cobrem a venda e a taxa: faltam ${amtTxt(-n.change)}.`);
       if (ap.sats < (DUST[n.extT] || 294)) return formErr('O valor vendido fica abaixo do limite de poeira da rede.');
       const maxIn = n.ins.reduce((m, u) => u.date > m ? u.date : m, ''); if (ap.date < maxIn) return formErr(`A data da venda não pode ser antes do recebimento dos UTXOs usados (${fmtDate(maxIn)}).`);
-      if (looksAddr(sx) && !validAddr(sx)) return formErr('O endereço do comprador não é válido.');
-      if (sx && findAddrByString(sx)) return formErr('Esse endereço é de uma carteira sua. Numa venda, os sats vão para o comprador.');
+      if (looksAddr(sx) && !validAddr(sx)) return formErr('O endereço de quem comprou não é válido.');
+      if (sx && findAddrByString(sx)) return formErr('Esse endereço é de uma carteira sua. Numa venda, os sats vão para quem compra.');
       if (!validTxid(txid)) return formErr('O TXID tem 64 caracteres (0-9 e a-f).');
       if (n.toFee > 0 && !f.dustOk) { f.dustOk = true; return formErr(`Sobram ${fmtSats(n.toFee)} sats, ${sobraTxt(n)}. Esse valor vai para a taxa. Toque de novo em salvar para confirmar.`); }
       if (taxaAltaPede(f, n)) return false;
@@ -3474,7 +3498,8 @@ function sheetMonth(k) {
 function sheetPrice() {
   openSheet('price', () => `<h2>Cotação do bitcoin</h2><p class="sub">${esc(priceAge())}</p>
     <ul class="receipt">${['BRL', 'USD', 'EUR'].map(c => `<li><span class="k">${c === 'BRL' ? 'Real' : c === 'USD' ? 'Dólar' : 'Euro'}</span><span class="dots"></span><span class="v">${esc(fmtMoney(priceNow(c), c, 0))}</span></li>`).join('')}${fxOn() ? (t => `<li><span class="k">US$ 1 em reais</span><span class="dots"></span><span class="v">${esc(fmtFx(t.r, 4))}<small>${esc(fxLabel(t))}</small></span></li>`)(fxToday()) : ''}</ul>
-    ${S().offline ? `<p class="note" style="margin:12px 0">Modo 100% offline: o app não busca a cotação na internet. Informe abaixo a cotação atual do bitcoin.</p>` : IN_CLAUDE ? `<p class="note" style="margin:12px 0">Nesta prévia a cotação ao vivo é bloqueada. No app instalado ela atualiza sozinha (CoinGecko, com Binance e mempool.space como reserva).</p>` : `<button class="btn btn-q block" style="margin:12px 0" data-act="refresh-price">Atualizar agora</button>`}
+    ${S().offline == null ? `<p class="note" style="margin:12px 0 10px">Conexão ainda não escolhida: o app não busca a cotação na internet. Escolha abaixo ou informe a cotação à mão.</p>${redeEscolha()}`
+    : S().offline ? `<p class="note" style="margin:12px 0">Modo 100% offline: o app não busca a cotação na internet. Informe abaixo a cotação atual do bitcoin.</p>` : IN_CLAUDE ? `<p class="note" style="margin:12px 0">Nesta prévia a cotação ao vivo é bloqueada. No app instalado ela atualiza sozinha (CoinGecko, com Binance e mempool.space como reserva).</p>` : `<button class="btn btn-q block" style="margin:12px 0" data-act="refresh-price">Atualizar agora</button>`}
     <div class="field"><label for="f-mp">${S().offline ? 'Cotação atual' : 'Definir cotação manual'} (${curSym()})</label><input class="inp" id="f-mp" name="mprice" inputmode="decimal" autocomplete="off" data-num="int"${sepAttr(cur())} ${S().offline ? `value="${fmtInput(priceNow(), 0, cur())}"` : `placeholder="${fmtInput(priceNow(), 0, cur())}"`}></div>
     ${fxManField()}
     <p class="err form" hidden></p><button class="btn btn-p block" data-act="save-mprice">Usar esta cotação</button>`, { label: 'Cotação' });
@@ -3498,13 +3523,16 @@ function saveManualPrice() {
 const PRIV_URL = IN_CLAUDE ? 'https://holdbtc100-app.github.io/holdbtc100-app/privacidade.html' : 'privacidade.html';
 
 const SET_SECS = [['exib', 'Exibição'], ['cart', 'Carteira'], ['seg', 'Segurança'], ['con', 'Conexão'], ['dados', 'Dados'], ['sobre', 'Sobre']];
+
+const redeEscolha = () => `<div class="seg" role="group" aria-label="Conexão com a internet"><button data-act="net-escolhe" data-v="on" aria-pressed="false">Online</button><button data-act="net-escolhe" data-v="off" aria-pressed="false">100% offline</button></div>
+      <p class="hint" style="margin-bottom:14px">Online, o app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space). No modo 100% offline, ele não se conecta à internet e você informa a cotação.</p>`;
 function setResumo(k) {
   const s = S();
   if (k === 'exib') return `${fxPairOk() ? `Valores em ${curSym(vcur())} · ` : ''}${unitName()} · tema ${s.theme === 'light' ? 'claro' : s.theme === 'dark' ? 'escuro' : 'automático'}${s.hide ? ' · valores ocultos' : ''}`;
   if (k === 'cart') return `Gestão de UTXOs ${s.utxo ? 'ligada' : 'desligada'}`;
   if (k === 'seg') return !s.pin ? 'Sem PIN' : `PIN ativo · ${cifrado() ? 'dados criptografados' : 'só trava a tela'}${s.bio ? ' · biometria' : ''}`;
-  if (k === 'con') return s.offline ? 'Modo 100% offline: nenhuma conexão' : 'Online: cotação e taxas automáticas';
-  if (k === 'dados') return s.bkAt ? `Último backup em ${fmtDate(isoDeTs(s.bkAt))}` : 'Nenhum backup registrado';
+  if (k === 'con') return s.offline == null ? 'Ainda não escolhida: nenhuma conexão' : s.offline ? 'Modo 100% offline: nenhuma conexão' : 'Online: cotação e taxas automáticas';
+  if (k === 'dados') return s.bkAt ? `Último backup do app em ${fmtDate(isoDeTs(s.bkAt))}` : 'Nenhum backup do app registrado';
   return `${versaoTxt()} · contato e privacidade`;
 }
 function setCorpo(k, s, seg) {
@@ -3522,20 +3550,23 @@ function setCorpo(k, s, seg) {
       ${bio.ok ? `<div class="switch"><span><span class="t">Desbloquear com biometria</span><br><span class="d">${!s.bio ? 'Digital ou rosto do aparelho; o PIN continua valendo.' : !cifrado() || (cofre.chaves && cofre.chaves.bio) ? 'Ativa: abre o app com a digital ou o rosto; o PIN continua valendo.' : 'Só destrava o app já aberto: a biometria deste aparelho não foi liberada para os dados criptografados. Desligue e ligue para tentar de novo, ou desligue a criptografia acima.'}</span></span><button class="tog ${s.bio ? 'on' : ''}" data-act="toggle-bio" aria-pressed="${!!s.bio}" aria-label="Biometria"></button></div>` : ''}`
       : `<button class="set-row" data-act="pin-set">Criar PIN de acesso<span class="v">desligado</span></button>`}
       <p class="hint">${!s.pin ? 'Com um PIN, seus registros ficam criptografados neste aparelho. ' : IN_CLAUDE && cifrado() ? 'Nesta prévia, a cópia na sua conta do Claude fica pausada enquanto a criptografia estiver ligada. ' : ''}Os registros não incluem chaves nem seed.</p>`;
-  if (k === 'con') return `
+  if (k === 'con') return s.offline == null ? `
+      <p class="note" style="margin:0 0 12px">Você ainda não escolheu a conexão: até escolher, o app não usa a internet.</p>
+      ${redeEscolha()}` : `
       <div class="switch"><span><span class="t">Modo 100% offline</span><br><span class="d">${s.offline ? 'Ligado: o app não se conecta à internet e a cotação é informada por você.' : 'Desligado: o app busca a cotação e as taxas da rede sozinho.'}</span></span><button class="tog ${s.offline ? 'on' : ''}" data-act="toggle-offline" aria-pressed="${!!s.offline}" aria-label="Modo 100% offline"></button></div>
       ${s.offline ? `<button class="set-row" data-act="price-sheet">Atualizar a cotação<span class="v">${esc(fmtV(priceNow(vcur()), 0))} · ${esc(priceAge())}</span></button>` : ''}`;
   if (k === 'dados') return `
-      <button class="set-row" data-act="export">Exportar (CSV ou backup)</button>
-      <button class="set-row" data-act="import">Importar (planilha, CSV ou backup)</button>
-      <div class="switch"><span><span class="t">Lembrar de fazer backup</span><br><span class="d">${s.bkAt ? `Último backup em ${fmtDate(isoDeTs(s.bkAt))}.` : 'Nenhum backup registrado neste aparelho.'} O Início avisa quando o backup tem 30 dias e os registros mudaram.</span></span><button class="tog ${s.bkLembrar !== false ? 'on' : ''}" data-act="bk-lembrar" aria-pressed="${s.bkLembrar !== false}" aria-label="Lembrar de fazer backup"></button></div>
+      <button class="set-row" data-act="export">Exportar (CSV ou backup do app)</button>
+      <button class="set-row" data-act="import">Importar (planilha, CSV ou backup do app)</button>
+      <div class="switch"><span><span class="t">Lembrar de fazer o backup do app</span><br><span class="d">${s.bkAt ? `Último backup do app em ${fmtDate(isoDeTs(s.bkAt))}.` : 'Nenhum backup do app registrado neste aparelho.'} O Início avisa quando o backup tem 30 dias e os registros mudaram.</span></span><button class="tog ${s.bkLembrar !== false ? 'on' : ''}" data-act="bk-lembrar" aria-pressed="${s.bkLembrar !== false}" aria-label="Lembrar de fazer o backup do app"></button></div>
       <button class="set-row" data-act="price-sheet">Cotação<span class="v">${esc(fmtV(priceNow(vcur()), 0))}</span></button>
       <button class="set-row" data-act="poeira">Verificar poeira<span class="v">frações e sobras</span></button>
       ${deferredInstall ? `<button class="set-row" data-act="install">Instalar o app neste aparelho</button>` : ''}
       <button class="set-row" data-act="wipe" style="color:var(--neg)">Apagar todos os dados</button>`;
   return `<p class="small muted">App do Projeto Hold BTC 100: R$ 100 em bitcoin todo mês, registrado e guardado no longo prazo. Funciona offline e sem cadastro. Preços históricos: CoinLore (BTC/USD) e Banco Central (PTAX). Cotação ao vivo: CoinGecko, Binance e mempool.space. Dólar do dia, só com os valores na outra moeda: Banco Central (PTAX), com o BCE de reserva. No modo 100% offline, o app não faz nenhuma conexão. Não é recomendação de investimento.</p>
       ${extLink('https://t.me/nicolasmaia42', 'Contato<span class="v">Telegram @nicolasmaia42</span>', 'set-row')}
-      ${extLink('https://t.me/HoldBTC100', 'Grupo do projeto<span class="v">Telegram @HoldBTC100</span>', 'set-row')}
+      ${extLink('https://wa.me/5548998308857', 'Contato<span class="v">WhatsApp (48) 99830-8857</span>', 'set-row')}
+      ${extLink('https://t.me/HoldBTC100', 'Grupo<span class="v">Telegram @HoldBTC100</span>', 'set-row')}
       ${extLink(PRIV_URL, `Política de privacidade<span class="v">${I.ext}</span>`, 'set-row')}`;
 }
 
@@ -3606,7 +3637,7 @@ function sheetSettings() {
     }).join('');
     return `<h2>Configurações</h2><p class="sub">${versaoTxt()} · dados guardados ${cloud.on && !s.offline ? 'neste aparelho e no seu espaço privado do Claude' : `neste aparelho (${storageMode})`}${s.offline ? ' · modo 100% offline' : ''}</p>
     <div class="set-group"><h3>Aporte</h3>
-      <div class="field"><span class="lbl">Moeda dos aportes</span>${locked ? `<p class="small muted" style="margin:0">${s.currency} · para trocar, exporte um backup e comece um registro novo.${fxPairOk() ? ` Para só ver os valores em ${s.currency === 'USD' ? 'R$' : 'US$'}, use Exibição › Moeda dos valores.` : ''}</p>` : seg('currency', [['BRL', 'R$'], ['USD', 'US$'], ['EUR', '€']])}</div>
+      <div class="field"><span class="lbl">Moeda dos aportes</span>${locked ? `<p class="small muted" style="margin:0">${s.currency} · para trocar, exporte o backup do app e comece um registro novo.${fxPairOk() ? ` Para só ver os valores em ${s.currency === 'USD' ? 'R$' : 'US$'}, use Exibição › Moeda dos valores.` : ''}</p>` : seg('currency', [['BRL', 'R$'], ['USD', 'US$'], ['EUR', '€']])}</div>
       <div class="two"><div class="field"><label for="s-m">Valor mensal (${curSym()})</label><input placeholder="${zeroTxt(cur())}" class="inp" id="s-m" inputmode="decimal" data-num="money"${sepAttr(cur())} value="${fmtInput(s.monthly, 2, cur())}" data-chg="monthly"></div>
       <div class="field"><label for="s-d">Dia do aporte</label><select class="inp" id="s-d" data-chg="day">${Array.from({ length: 28 }, (_, i) => `<option ${i + 1 === s.day ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></div></div>
       <div class="btn-row"><button class="btn btn-q btn-s" data-act="calendar">Lembrete no Google Agenda</button>${!caps.downloads && !IN_CLAUDE ? '<button class="btn btn-q btn-s" data-act="ics">Baixar lembrete .ics</button>' : ''}</div></div>
@@ -3682,9 +3713,10 @@ function lembreteICS() {
 function downloadICS() { saveFile('lembrete-aporte-holdbtc100.ics', lembreteICS(), 'text/calendar'); }
 
 function sheetUtxoSettings() {
-  openSheet('utxo-set', () => { const s = S(); return `<h2>Ajustes da carteira</h2><p class="sub">Usados no cálculo de quando sacar.</p>
+  openSheet('utxo-set', () => { const s = S(); return `<h2>Ajustes da carteira</h2><p class="sub">Usados no cálculo de quando sacar e nas estimativas de taxa sem internet.</p>
     <div class="field"><label for="u-wf">Taxa de saque da sua corretora (sats)</label><input class="inp" id="u-wf" name="wdFee" inputmode="numeric" data-num="int" value="${s.wdFee ? fmtSats(s.wdFee) : ''}" placeholder="Ex.: 2.000"><p class="hint">Confira na corretora. Exemplo: 0,0001 BTC = 10.000 sats.</p></div>
     <div class="field"><span class="lbl">Taxa máxima aceitável sobre o saque</span><div class="chips">${[0.5, 1, 2, 3].map(v => `<button class="chip-btn ${s.wdPct === v ? 'on' : ''}" data-act="wd-pct" data-v="${v}">${String(v).replace('.', ',')}%</button>`).join('')}</div></div>
+    <div class="field"><label for="u-fr">Taxa de referência sem internet (sat/vB)</label><input class="inp" id="u-fr" name="feeRate" inputmode="decimal" data-num="dec" autocomplete="off" value="${esc(fmtRate(s.feeRate > 0 ? s.feeRate : 2))}" placeholder="Ex.: 2"><p class="hint">Online, o app usa sozinho a taxa de 30 min da mempool.space. Esta vale no modo offline, na prévia, enquanto a conexão não é escolhida e enquanto a rede não responde.</p></div>
     <div class="switch"><span><span class="t">Avisar também com notificação do celular</span><br><span class="d">Quando um aporte levar a corretora à hora de sacar. A notificação não mostra valores.</span></span><button class="tog ${s.wdNotif ? 'on' : ''}" data-act="wd-notif" aria-pressed="${!!s.wdNotif}" aria-label="Notificação do celular"></button></div>
     <p class="err form" hidden></p><button class="btn btn-p block" data-act="save-utxo-set">Salvar</button>
     <button class="btn btn-q block" style="margin-top:10px" data-act="toggle-utxo">Desativar gestão de UTXOs</button><p class="hint">Ao desativar, nada é apagado: só fica oculto.</p>`; }, { label: 'Ajustes da carteira' });
@@ -3811,7 +3843,7 @@ function bkForca(v) {
   const pool = (/[0-9]/.test(v) ? 10 : 0) + (/[a-z]/.test(v) ? 26 : 0) + (/[A-Z]/.test(v) ? 26 : 0) + (/[^0-9a-zA-Z]/.test(v) ? 33 : 0);
   const bits = v ? v.length * Math.log2(Math.max(pool, 2)) : 0, n = !v ? 0 : bits < 36 ? 1 : bits < 47 ? 2 : 3;
   box.className = 'pin-forca n' + n;
-  box.querySelector('span').textContent = ['Digite o PIN para ver a força dele.', 'Fraco: afasta curiosos, mas quem tiver o arquivo e placas de vídeo acha este PIN em minutos ou horas.', 'Razoável: dá trabalho até com placas de vídeo. Para guardar na nuvem ou no e-mail, use mais caracteres, com letras.', 'Forte: bom até para guardar na nuvem ou no e-mail.'][n];
+  box.querySelector('span').textContent = ['Digite o PIN para ver a força dele.', 'Fraco: afasta olhares curiosos, mas quem tiver o arquivo e placas de vídeo acha este PIN em minutos ou horas.', 'Razoável: dá trabalho até com placas de vídeo. Para guardar na nuvem ou no e-mail, use mais caracteres, com letras.', 'Forte: bom até para guardar na nuvem ou no e-mail.'][n];
 }
 async function exportBackup(copy) {
   const f = ui.form || {}, comPin = f.kind === 'export' && !!f.bkPin;
@@ -3828,38 +3860,38 @@ async function exportBackup(copy) {
   try { txt = await backupJSON(pin); } catch (e) { return formErr('Não deu para gerar o backup neste navegador.'); } finally { bkBusy = false; }
   const aviso = 'Guarde o PIN: sem ele, o backup não abre.';
   const nota = feito => { const b = $('#sheet-body'); if (!b || ui.form.kind !== 'export') return; let p = $('#bk-nota'); if (!p) { p = document.createElement('p'); p.id = 'bk-nota'; p.className = 'note restore-warn'; p.setAttribute('role', 'alert'); const e = b.querySelector('.err.form'); b.insertBefore(p, e || null); } p.innerHTML = `<b>${esc(feito)}</b> ${esc(aviso)}`; };
-  if (copy) { if (!(await copyText(txt))) return; backupFeito(); if (comPin) { toast(`Backup com PIN copiado. ${aviso}`, { ms: 5000 }); nota('Backup com PIN copiado.'); } return; }
+  if (copy) { if (!(await copyText(txt))) return; backupFeito(); if (comPin) { toast(`Backup do app com PIN copiado. ${aviso}`, { ms: 5000 }); nota('Backup do app com PIN copiado.'); } return; }
   if (!(await saveFile(`holdbtc100-backup-${todayISO()}${comPin ? '-pin' : ''}.json`, txt, 'application/json'))) return;
   backupFeito();
-  if (comPin) { toast(`Backup com PIN baixado. ${aviso}`, { ms: 5000 }); nota('Backup com PIN baixado.'); }
+  if (comPin) { toast(`Backup do app com PIN baixado. ${aviso}`, { ms: 5000 }); nota('Backup do app com PIN baixado.'); }
 }
 function sheetExport() {
   ui.form = { kind: 'export', bkPin: false };
   openSheet('export', () => `<h2>Exportar</h2><p class="sub">Os arquivos têm só os seus registros: nada de chaves ou seed.</p>
     <button class="tool" data-act="exp-csv"><b>Planilha das movimentações (.csv)</b><span>${movimentos().length ? 'Para ver e filtrar no Excel e no Google Planilhas: aportes, vendas, saques e transações, com a coluna tipo. Não restaura a carteira' : 'Ainda sem movimentações. A planilha traz o que está registrado no app (aportes, vendas, saques, entradas e transações). Endereços importados sem saldo só viram movimentação se você importar também o histórico, opção da revisão na importação pela chave pública'}</span><span class="chev" aria-hidden="true">›</span></button>
-    <div class="switch bk-sw"><span><span class="t">Proteger o backup com PIN</span><br><span class="d">${subtleOk() ? `Criptografa o backup: sem o PIN, ninguém lê nem altera o arquivo. Se você esquecer o PIN, o backup não abre.${cifrado() ? ' Seus registros estão criptografados neste aparelho, mas o backup só sai criptografado com esta opção.' : ''}` : 'Este navegador não permite criptografar o backup.'}</span></span><button class="tog${ui.form.bkPin ? ' on' : ''}" data-act="bk-pin-tog" aria-pressed="${!!ui.form.bkPin}" aria-label="Proteger o backup com PIN"${subtleOk() ? '' : ' disabled'}></button></div>
-    <div id="bk-pin-f"${ui.form.bkPin ? '' : ' hidden'}><div class="two"><div class="field"><label for="bk-p1">PIN do backup</label><input class="inp" id="bk-p1" name="bkpin" data-inp="bk-forca" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="field"><label for="bk-p2">Repita o PIN</label><input class="inp" id="bk-p2" name="bkpin2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+    <div class="switch bk-sw"><span><span class="t">Proteger o backup do app com PIN</span><br><span class="d">${subtleOk() ? `Criptografa o backup: sem o PIN, ninguém lê nem altera o arquivo. Se você esquecer o PIN, o backup não abre.${cifrado() ? ' Seus registros estão criptografados neste aparelho, mas o backup só sai criptografado com esta opção.' : ''}` : 'Este navegador não permite criptografar o backup.'}</span></span><button class="tog${ui.form.bkPin ? ' on' : ''}" data-act="bk-pin-tog" aria-pressed="${!!ui.form.bkPin}" aria-label="Proteger o backup do app com PIN"${subtleOk() ? '' : ' disabled'}></button></div>
+    <div id="bk-pin-f"${ui.form.bkPin ? '' : ' hidden'}><div class="two"><div class="field"><label for="bk-p1">PIN do backup do app</label><input class="inp" id="bk-p1" name="bkpin" data-inp="bk-forca" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="field"><label for="bk-p2">Repita o PIN</label><input class="inp" id="bk-p2" name="bkpin2" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
       <div class="pin-forca" id="bk-forca" aria-live="polite"><i></i><i></i><i></i><span>Digite o PIN para ver a força dele.</span></div>
       <p class="hint">Pelo menos ${BK_PIN_MIN} caracteres, números ou letras. O PIN não fica guardado no app.</p></div>
     <p class="err form" hidden></p>
-    <button class="tool" data-act="exp-json"><b>Backup completo (.json)</b><span>Tudo o que está no app, menos o PIN de bloqueio: aportes, carteiras, UTXOs, transações, lições e ajustes. É ele que traz tudo de volta, aqui ou em outro aparelho</span><span class="chev" aria-hidden="true">›</span></button>
-    <button class="tool" data-act="exp-copy"><b>Copiar backup</b><span>Para colar num e-mail ou nota, se o download não funcionar</span><span class="chev" aria-hidden="true">›</span></button>
-    <p class="hint">Todo backup sai com a conferência SHA-256: ao importar, o app avisa se o arquivo foi cortado ou editado.</p>
-    <p class="hint">${cloud.on && !S().offline ? 'Nesta prévia, os registros ficam neste aparelho e na sua conta do Claude.' : 'Os registros ficam só neste aparelho, no armazenamento do navegador.'} Limpar só o histórico de navegação não apaga nada. Limpar os dados dos sites no navegador ou desinstalar o app pode apagar tudo: guarde um backup fora do celular.</p>`, { label: 'Exportar' });
+    <button class="tool" data-act="exp-json"><b>Backup do app (.json)</b><span>Tudo o que está no app, menos o PIN de bloqueio: aportes, carteiras, UTXOs, transações, lições e ajustes. É ele que traz tudo de volta, aqui ou em outro aparelho</span><span class="chev" aria-hidden="true">›</span></button>
+    <button class="tool" data-act="exp-copy"><b>Copiar backup do app</b><span>Para colar num e-mail ou nota, se o download não funcionar</span><span class="chev" aria-hidden="true">›</span></button>
+    <p class="hint">Todo backup do app sai com a conferência SHA-256: ao importar, o app avisa se o arquivo foi cortado ou editado.</p>
+    <p class="hint">${cloud.on && !S().offline ? 'Nesta prévia, os registros ficam neste aparelho e na sua conta do Claude.' : 'Os registros ficam só neste aparelho, no armazenamento do navegador.'} Limpar só o histórico de navegação não apaga nada. Limpar os dados dos sites no navegador ou desinstalar o app pode apagar tudo: guarde o backup do app fora do celular.</p>`, { label: 'Exportar' });
 }
 function sheetImport() {
   ui.form = { kind: 'import' };
-  openSheet('import', () => `<h2>Importar</h2><p class="sub">Planilhas trazem aportes e vendas. Para trazer tudo, inclusive a carteira, use o backup (.json).</p>
+  openSheet('import', () => `<h2>Importar</h2><p class="sub">Planilhas trazem aportes e vendas. Para trazer tudo, inclusive a carteira, use o backup do app (.json).</p>
     <button class="tool" data-act="pick-file" data-accept=".xlsx"><b>Planilha do Hold BTC 100 (.xlsx)</b><span>No Google Planilhas: Arquivo › Fazer download › Microsoft Excel</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="tool" data-act="pick-file" data-accept=".csv,text/csv"><b>Arquivo CSV</b><span>Aportes e vendas: colunas data, valor e cotação (ou sats). Saques e transações ficam de fora</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="tool" data-act="pick-file" data-accept=".json,application/json"><b>Backup do app (.json)</b><span>Traz tudo, inclusive a carteira. Substitui os dados atuais</span><span class="chev" aria-hidden="true">›</span></button>
-    <div class="field" style="margin-top:6px"><label for="imp-paste">Ou cole aqui um backup copiado</label><textarea class="inp" id="imp-paste" name="paste" rows="3" spellcheck="false"></textarea></div>
+    <div class="field" style="margin-top:6px"><label for="imp-paste">Ou cole aqui um backup do app copiado</label><textarea class="inp" id="imp-paste" name="paste" rows="3" spellcheck="false"></textarea></div>
     <p class="err form" hidden></p><button class="btn btn-q block" data-act="import-paste">Importar texto colado</button>
     <input type="file" id="file-in" hidden data-file="1">`, { label: 'Importar' });
 }
 async function handleFile(file) {
   try {
-    if (file.size > IMPORT_MAX) return formErr(`Este arquivo tem ${mbTxt(file.size)}, acima do limite de 20 MB da importação. Um backup ou uma planilha de aportes costuma ter bem menos de 1 MB.`);
+    if (file.size > IMPORT_MAX) return formErr(`Este arquivo tem ${mbTxt(file.size)}, acima do limite de 20 MB da importação. Um backup do app ou uma planilha de aportes costuma ter bem menos de 1 MB.`);
     const name = (file.name || '').toLowerCase();
     if (name.endsWith('.xlsx')) { const sheets = await readXlsx(await file.arrayBuffer()); return previewXlsx(sheets); }
     const text = await file.text();
@@ -3877,8 +3909,8 @@ function previewXlsx(sheets) {
 }
 function previewList(r, currency, from) {
   const list = r.list || [], skipped = r.skipped || 0, wallet = r.wallet || 0;
-  if (!list.length) return formErr(wallet ? 'Este arquivo só tem movimentações da carteira (saques e transações). Pela planilha entram só aportes e vendas; para trazer a carteira, use o backup (.json).' : 'Não encontrei linhas válidas (data, valor e cotação ou sats).');
-  if (state.aportes.length && !state.demo && currency !== cur()) return formErr(`Os registros do arquivo estão em ${currency} e os seus em ${cur()}. Exporte um backup e comece um registro novo para outra moeda.`);
+  if (!list.length) return formErr(wallet ? 'Este arquivo só tem movimentações da carteira (saques e transações). Pela planilha entram só aportes e vendas; para trazer a carteira, use o backup do app (.json).' : 'Não encontrei linhas válidas (data, valor e cotação ou sats).');
+  if (state.aportes.length && !state.demo && currency !== cur()) return formErr(`Os registros do arquivo estão em ${currency} e os seus em ${cur()}. Exporte o backup do app e comece um registro novo para outra moeda.`);
   const key = a => a.date + '|' + a.fiat + '|' + Math.round(a.price) + '|' + (a.type || 'compra');
   const base = state.demo ? [] : state.aportes, keys = new Set(base.map(key));
   const fresh = list.filter(a => !keys.has(key(a))), buys = fresh.filter(a => !isSale(a)), sales = fresh.filter(isSale);
@@ -3890,8 +3922,8 @@ function previewList(r, currency, from) {
     <ul class="receipt"><li><span class="k">${buys.length} ${buys.length === 1 ? 'compra' : 'compras'}</span><span class="dots"></span><span class="v">${money(buys.reduce((t, a) => t + a.fiat, 0))}<small>${esc(amtTxt(buys.reduce((t, a) => t + a.sats, 0)))}</small></span></li>
     ${sales.length ? `<li><span class="k">${sales.length} ${sales.length === 1 ? 'venda' : 'vendas'}</span><span class="dots"></span><span class="v">${money(sales.reduce((t, a) => t + a.fiat, 0))}<small>${esc(amtTxt(-sales.reduce((t, a) => t + a.sats, 0)))}</small></span></li>` : ''}
     ${list.length - fresh.length ? `<li><span class="k">Já registrados (ignorados)</span><span class="dots"></span><span class="v">${list.length - fresh.length}</span></li>` : ''}${skipped ? `<li><span class="k">Linhas incompletas (ignoradas)</span><span class="dots"></span><span class="v">${skipped}</span></li>` : ''}${wallet ? `<li><span class="k">Saques e transações (ficam de fora)</span><span class="dots"></span><span class="v">${wallet}</span></li>` : ''}</ul>
-    ${wallet || nw ? `<p class="note" style="margin-top:12px">Pela planilha entram só aportes e vendas${nw ? ` (${nw === 1 ? 'o feito na carteira entra' : `os ${nw} feitos na carteira entram`} como da corretora)` : ''}. Saques, UTXOs e transações só voltam pelo backup (.json), que traz tudo e substitui os dados atuais.</p>
-    <button class="btn btn-q block" style="margin-top:10px" data-act="pick-file" data-accept=".json,application/json">Escolher backup (.json)</button><input type="file" id="file-in" hidden data-file="1">` : ''}
+    ${wallet || nw ? `<p class="note" style="margin-top:12px">Pela planilha entram só aportes e vendas${nw ? ` (${nw === 1 ? 'o feito na carteira entra' : `os ${nw} feitos na carteira entram`} como da corretora)` : ''}. Saques, UTXOs e transações só voltam pelo backup do app (.json), que traz tudo e substitui os dados atuais.</p>
+    <button class="btn btn-q block" style="margin-top:10px" data-act="pick-file" data-accept=".json,application/json">Escolher backup do app (.json)</button><input type="file" id="file-in" hidden data-file="1">` : ''}
     ${r.datas === 'mdy' && !r.forcado ? '<p class="note" style="margin-top:12px">As datas estão no formato mês/dia (o americano): algumas passam de 12 no segundo número.</p>' : ''}${r.ambigua || r.forcado ? `<p class="note" style="margin-top:12px">${r.forcado ? 'Datas lidas como mês/dia (o formato americano), como você pediu.' : 'As datas foram lidas como dia/mês, o formato do Brasil. Se a planilha usa mês/dia (o formato americano), leia de novo.'}</p><button class="btn btn-q block" style="margin-top:10px" data-act="csv-${r.forcado ? 'dmy' : 'mdy'}">${r.forcado ? 'Ler como dia/mês' : 'Ler como mês/dia'}</button>` : ''}
     ${eI ? `<p class="err" style="margin-top:12px">${esc(ledgerErrText(eI))}</p>` : ''}
     ${state.demo ? '<p class="note" style="margin-top:12px">Os dados de exemplo serão apagados.</p>' : ''}${!state.aportes.length && currency !== cur() ? `<p class="note" style="margin-top:12px">A moeda do app passa a ser ${currency}.</p>` : ''}
@@ -3899,10 +3931,11 @@ function previewList(r, currency, from) {
 }
 function applyImport() {
   const p = ui.form.pending; if (!p) return;
+  const doOb = !S().onboarded;
   if (state.demo) clearDemo(true);
   if (!state.aportes.length) S().currency = p.currency;
   for (const a of p.list) state.aportes.push({ id: uid(), date: a.date, fiat: a.fiat, price: a.price, sats: a.sats, fee: a.fee || 0, ex: exGrava(a.ex), note: a.note || '', type: a.type || 'compra', ...(isSale(a) ? { src: 'ex' } : { dest: 'ex' }) });
-  S().onboarded = true; save(); closeSheet(false, false); ui.tab = 'aportes'; ui.page = null; render(); toast(`${p.list.length} ${p.list.length === 1 ? 'registro importado' : 'registros importados'}`); fxSync();
+  S().onboarded = true; save(); closeSheet(false, false); ui.tab = doOb ? 'home' : 'aportes'; ui.page = null; render(); toast(`${p.list.length} ${p.list.length === 1 ? 'registro importado' : 'registros importados'}`); if (doOb) obImportou(); fxSync();
 }
 
 async function importBackupText(text) {
@@ -3942,10 +3975,10 @@ const bkOrigem = i => i.at ? `Exportado em ${pad2(i.at.getDate())}/${pad2(i.at.g
 function bkAskPin(obj, info) {
   if (!subtleOk()) return formErr('Este navegador não abre backups com PIN.');
   ui.form = { kind: 'import', bk: { obj, info } };
-  $('#sheet-body').innerHTML = `<h2>Backup protegido por PIN</h2><p class="sub">${bkOrigem(info)}Digite o PIN escolhido na exportação.</p>
+  $('#sheet-body').innerHTML = `<h2>Backup do app protegido por PIN</h2><p class="sub">${bkOrigem(info)}Digite o PIN escolhido na exportação.</p>
     ${info.sig === 'ok' ? '' : `<p class="note restore-warn"><b>${info.sig === 'falhou' ? 'A conferência SHA-256 não bateu.' : 'A assinatura do arquivo foi apagada ou está incompleta.'}</b> O arquivo mudou depois de exportado. O PIN ainda mostra se o conteúdo é o original.</p>`}
-    <div class="field"><label for="bk-pin">PIN do backup</label><input class="inp" id="bk-pin" name="bkpin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-    <p class="err form" hidden></p><button class="btn btn-p block" data-act="bk-open" data-enter="1">Abrir backup</button>`;
+    <div class="field"><label for="bk-pin">PIN do backup do app</label><input class="inp" id="bk-pin" name="bkpin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <p class="err form" hidden></p><button class="btn btn-p block" data-act="bk-open" data-enter="1">Abrir backup do app</button>`;
   setTimeout(() => { const i = $('#bk-pin'); if (i) i.focus(); }, 30);
 }
 async function bkOpen() {
@@ -3956,14 +3989,14 @@ async function bkOpen() {
   try { st = await bkDecrypt(b.obj, pin); }
   catch (e) { erro = e.code === 'pin' ? (b.info.sig === 'ok' ? 'PIN incorreto.' : 'PIN incorreto ou arquivo alterado.') : e.code === 'sem-cripto' ? 'Este navegador não abre backups com PIN.' : 'O backup está fora do formato do app e não pode ser aberto.'; }
   f.busy = false; if (ui.form !== f) return;
-  if (btn) { btn.disabled = false; btn.textContent = 'Abrir backup'; }
+  if (btn) { btn.disabled = false; btn.textContent = 'Abrir backup do app'; }
   if (!erro && (!st || typeof st !== 'object' || Array.isArray(st))) erro = 'O backup está fora do formato do app e não pode ser aberto.';
   if (erro) { const i = $('#bk-pin'); if (i) { i.value = ''; i.focus(); } return formErr(erro); }
   restoreBackupState(st, { ...b.info, sig: 'pin' });
 }
 function bkAltered(st, info) {
   ui.form = { kind: 'import', bkForce: { st, info } };
-  $('#sheet-body').innerHTML = `<h2>Backup alterado</h2><p class="sub">${bkOrigem(info)}${info.sig === 'ausente' ? 'A assinatura do arquivo foi apagada ou está incompleta.' : info.sig === 'rebaixado' ? `O arquivo diz ter sido exportado ${info.ver ? `na versão ${esc(info.ver)}` : 'numa versão'}, que exporta com assinatura, mas chegou no formato antigo, sem ela.` : 'A conferência SHA-256 não bateu: o arquivo mudou depois de exportado.'} Ele pode ter sido cortado ao copiar, editado ou montado por outra pessoa.</p>
+  $('#sheet-body').innerHTML = `<h2>Backup do app alterado</h2><p class="sub">${bkOrigem(info)}${info.sig === 'ausente' ? 'A assinatura do arquivo foi apagada ou está incompleta.' : info.sig === 'rebaixado' ? `O arquivo diz ter sido exportado ${info.ver ? `na versão ${esc(info.ver)}` : 'numa versão'}, que exporta com assinatura, mas chegou no formato antigo, sem ela.` : 'A conferência SHA-256 não bateu: o arquivo mudou depois de exportado.'} Ele pode ter sido cortado ao copiar, editado ou montado por outra pessoa.</p>
     <p class="note restore-warn">Restaure só se foi você quem editou o arquivo. Mesmo assim, cada campo passa pela validação do app antes de entrar.</p>
     <p class="err form" hidden></p><button class="btn btn-d block" data-act="bk-force">Restaurar mesmo assim</button><button class="btn btn-q block" style="margin-top:10px" data-act="close-sheet">Cancelar</button>`;
 }
@@ -3977,10 +4010,12 @@ function restoreBackupState(st, info) {
     srv ? `Este backup usa o servidor <b>${esc(srv)}</b> na importação pela chave pública. Confira se ele é seu.` : '',
     fora.length ? `<b>O backup traz ${fora.length} ${fora.length === 1 ? 'campo que esta versão do app não conhece' : 'campos que esta versão do app não conhece'}</b> (${fora.slice(0, 5).map(esc).join(', ')}${fora.length > 5 ? '…' : ''}). Eles ficam como vieram e não mudam nada no app. Restaure só backups feitos por você.` : ''
   ].filter(Boolean);
-  confirmSheet('Restaurar backup?', `${bkOrigem(info)}O backup tem ${n} ${n === 1 ? 'aporte' : 'aportes'} e ${m.utxos.length} UTXOs. Ele substitui tudo o que está no app agora.`, 'Restaurar backup', () => {
+  confirmSheet('Restaurar backup do app?', `${bkOrigem(info)}O backup tem ${n} ${n === 1 ? 'aporte' : 'aportes'} e ${m.utxos.length} UTXOs. Ele substitui tudo o que está no app agora.`, 'Restaurar backup do app', () => {
+    const doOb = !S().onboarded, rede = S().offline;
     const keep = { pin: S().pin, bio: S().bio }; state = m; state.settings.pin = keep.pin; state.settings.bio = keep.bio; state.settings.onboarded = true; state.demo = false;
+    if (doOb) state.settings.offline = rede;
     const em = info.at ? Math.min(info.at.getTime(), Date.now()) : 0; Object.assign(state.settings, { bkAt: em, bkSig: em ? resumoDados() : '', bkAdiar: 0 });
-    save(); closeSheet(false, false); ui.page = null; ui.tab = 'home'; render(); toast('Backup restaurado');
+    save(); closeSheet(false, false); ui.page = null; ui.tab = 'home'; render(); toast(doOb && rede == null ? 'Backup do app restaurado. Para o app usar a internet, escolha a conexão em Configurações › Conexão.' : 'Backup do app restaurado'); if (doOb) obImportou();
   }, true, (sig ? `<p class="note restore-${sig[0]}">${sig[1]}</p>` : '') + avisos.map(t => `<p class="note restore-warn">${t}</p>`).join(''));
 }
 function parseCSV(text) {
@@ -4242,7 +4277,7 @@ function sheetPin(mode) {
   const aberto = !cifrado();
   const sub = mode === 'remove' ? (aberto ? 'Confirme o PIN atual.' : 'Confirme o PIN atual. Sem PIN, seus registros voltam a ficar guardados sem criptografia neste aparelho.')
     : mode === 'change' ? (aberto ? 'Só números, quantos você quiser.' : 'Só números, quantos você quiser. Seus registros continuam criptografados, agora com o PIN novo.')
-    : `Com o PIN, seus registros ficam criptografados neste aparelho: sem ele, ninguém os abre, nem o app. Se esquecer o PIN, só dá para apagar os dados e restaurar um backup.${IN_CLAUDE ? ' Nesta prévia, a cópia dos dados na sua conta do Claude é apagada enquanto houver PIN.' : ''}`;
+    : `Com o PIN, seus registros ficam criptografados neste aparelho: sem ele, ninguém os abre, nem o app. Se esquecer o PIN, só dá para apagar os dados e restaurar um backup do app.${IN_CLAUDE ? ' Nesta prévia, a cópia dos dados na sua conta do Claude é apagada enquanto houver PIN.' : ''}`;
   openSheet('pin', () => `<h2>${mode === 'set' ? 'Criar PIN' : mode === 'change' ? 'Alterar PIN' : 'Remover PIN'}</h2><p class="sub">${sub}</p>
     ${needOld ? `<div class="field"><label for="p-o">PIN atual</label><input class="inp" id="p-o" name="old" type="password" inputmode="numeric" maxlength="${PIN_MAX}" autocomplete="off"></div>` : ''}
     ${mode !== 'remove' ? `<div class="field"><label for="p-n">Novo PIN</label><input class="inp" id="p-n" name="pin" type="password" inputmode="numeric" maxlength="${PIN_MAX}" autocomplete="off" data-inp="pin-forca"><p class="hint" id="pin-forca" aria-live="polite">${pinForcaHTML(0)}</p></div><div class="field"><label for="p-c">Repita o PIN</label><input class="inp" id="p-c" name="pin2" type="password" inputmode="numeric" maxlength="${PIN_MAX}" autocomplete="off"></div><p class="hint">Cada número a mais deixa o PIN 10 vezes mais difícil de adivinhar.</p>` : ''}
@@ -4324,7 +4359,7 @@ function syncInert() {
 }
 const pinLegado = () => !!(S().pin && S().pin.hash && !S().pin.aberto);
 const pinAviso = () => cofre.erro === 'novo' ? 'Seus dados foram gravados por uma versão mais nova do app e não abrem nesta. Atualize o app para abri-los.'
-  : cofre.erro ? 'Os dados guardados neste aparelho estão danificados e não abrem, nem com o PIN certo. Para voltar a usar o app, apague e recomece; depois, restaure um backup (.json), se tiver um.'
+  : cofre.erro ? 'Os dados guardados neste aparelho estão danificados e não abrem, nem com o PIN certo. Para voltar a usar o app, apague e recomece; depois, restaure um backup do app (.json), se tiver um.'
   : pinLegado() ? 'Digite o PIN para criptografar seus dados neste aparelho.' : '';
 const comBio = () => !!(S().bio && bio.ok && !cofre.erro && !pinLegado() && (!cofre.selado || cofre.selado.chaves.bio));
 function lock() {
@@ -4348,7 +4383,7 @@ function lockForgot() {
   clearInterval(pinTimer); pinBuf = '';
   const dano = cofre.erro === 'danificado', titulo = dano ? 'Apagar e recomeçar?' : 'Esqueceu o PIN?', fechados = !!(cofre.selado || cofre.raw);
   $('#lock-root').innerHTML = `<div class="lock lock-forgot" role="dialog" aria-modal="true" aria-label="${titulo}"><img src="${LOGO}" alt="Hold BTC 100"><h2>${titulo}</h2>
-    <p class="lock-txt">${dano ? 'Os dados deste aparelho estão danificados e não abrem. A única saída é apagá-los.' : fechados ? 'Os registros estão criptografados com o PIN: sem ele, ninguém consegue abri-los, nem o app. A única saída é apagar os dados deste aparelho.' : 'Sem o PIN, a única saída é apagar os dados deste aparelho.'} Depois, você recupera tudo restaurando um backup (.json), se tiver um. Sem backup, os registros se perdem.</p>
+    <p class="lock-txt">${dano ? 'Os dados deste aparelho estão danificados e não abrem. A única saída é apagá-los.' : fechados ? 'Os registros estão criptografados com o PIN: sem ele, ninguém consegue abri-los, nem o app. A única saída é apagar os dados deste aparelho.' : 'Sem o PIN, a única saída é apagar os dados deste aparelho.'} Depois, você recupera tudo restaurando um backup do app (.json), se tiver um. Sem ele, os registros se perdem.</p>
     <div class="field"><label for="lk-apagar">Para confirmar, digite APAGAR</label><input class="inp" id="lk-apagar" data-inp="lk-apagar" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done"></div>
     <button class="btn btn-wipe block" data-act="pin-wipe" disabled aria-disabled="true">Apagar dados e recomeçar</button>
     <button class="btn btn-back block" data-act="pin-back">${dano ? 'Voltar' : 'Voltar ao PIN'}</button></div>`;
@@ -4360,7 +4395,7 @@ function pinWipe() {
   if (!ui.locked || !apagarOk()) return;
   cofreLimpa(); state = defaultState(); state.updatedAt = Date.now(); persist(); pinStore({ n: 0, ate: 0, nivel: 0 });
   if (cofre.depois) desbloqueado(); else { render(); unlock(); }
-  toast('Dados apagados. Para recuperar seus registros, restaure um backup.');
+  toast('Dados apagados. Para recuperar seus registros, restaure um backup do app.');
 }
 function pinWaitMsg() {
   clearInterval(pinTimer);
@@ -4378,7 +4413,7 @@ async function tryBio() {
   if (ok) return desbloqueado();
   if (cofre.erro) lockPad();
 }
-function unlock() { ui.locked = false; clearInterval(pinTimer); $('#lock-root').innerHTML = ''; pinStore({ n: 0, ate: 0, nivel: 0 }); syncInert(); if (!S().onboarded) sheetOnboarding(); }
+function unlock() { ui.locked = false; clearInterval(pinTimer); $('#lock-root').innerHTML = ''; pinStore({ n: 0, ate: 0, nivel: 0 }); syncInert(); if (!S().onboarded) obAbre(); }
 function desbloqueado() {
   if (!cofre.depois) return unlock();
   cofre.depois = false; render(); if (storageMode === 'memória') storeWarn(false); unlock(); iniciarResto();
@@ -4402,28 +4437,66 @@ async function pinKey(k) {
   else { pinStore({ ...pinErr, n }); if (m) m.textContent = n >= 3 ? `PIN incorreto. Mais ${5 - n} ${5 - n === 1 ? 'erro' : 'erros'} e o app pede uma pausa.` : 'PIN incorreto.'; }
 }
 
+
+const ob = { passo: 1, pin: false, tela1: true };
+function obAbre() {
+  ob.passo = 1; ob.pin = false; S().offline = null; sheetOnboarding();
+}
 function sheetOnboarding() {
-  openSheet('onboarding', () => { const s = S(); return `<img src="${LOGO}" alt="" width="64" style="display:block;margin:6px 0 10px"><h2>Bem-vindo ao Hold BTC 100</h2>
+  ob.tela1 = subtleOk();
+  if (!ob.tela1 || (ob.pin && S().pin)) ob.passo = 2;
+  ob.pin = false;
+  openSheet('onboarding', obTela, { label: 'Boas-vindas', noClose: true, reopen: sheetOnboarding, x: { act: 'ob-go', v: 'explorar', label: 'Fechar e explorar o app' } });
+}
+const obTela = () => ob.passo === 2 ? obTela2() : obTela1();
+const obPasso = n => ob.tela1 ? `<p class="ob-passo">Passo ${n} de 2</p>` : '';
+const obPinOk = () => `<p class="ob-ok">${I.ok}<span>PIN criado. Seus registros ficam criptografados neste aparelho.</span></p>`;
+function obTela1() {
+  return `${obPasso(1)}<img src="${LOGO}" alt="" width="64" style="display:block;margin:2px 0 10px"><h2 class="ob-h" tabindex="-1">Boas-vindas ao Hold&nbsp;BTC&nbsp;100</h2>
     <p class="sub">Um valor fixo em bitcoin todo mês, registrado aqui e guardado no longo prazo. Seus dados ficam neste aparelho, sem cadastro.</p>
-    <div class="field"><span class="lbl">Moeda dos aportes</span><div class="seg">${[['BRL', 'R$'], ['USD', 'US$'], ['EUR', '€']].map(([v, l]) => `<button class="${s.currency === v ? 'on' : ''}" data-act="ob-cur" data-v="${v}">${l}</button>`).join('')}</div></div>
-    <div class="field"><span class="lbl">Conexão com a internet</span><div class="seg"><button class="${s.offline ? '' : 'on'}" data-act="ob-net" data-v="on">Online</button><button class="${s.offline ? 'on' : ''}" data-act="ob-net" data-v="off">100% offline</button></div><p class="hint" id="ob-net-h">${netHint(s.offline)}</p></div>
-    <div class="field" id="ob-price" ${s.offline ? '' : 'hidden'}><label for="o-p">Cotação atual do bitcoin (${curSym()})</label><input class="inp" id="o-p" name="obprice" inputmode="decimal" data-num="int"${sepAttr(cur())} value="${fmtInput(priceNow(), 0, cur())}"><p class="hint">Sem internet, o app usa esta cotação até você atualizar.</p></div>
-    <div class="two"><div class="field"><label for="o-m">Aporte mensal (${curSym()})</label><input placeholder="${zeroTxt(cur())}" class="inp" id="o-m" name="monthly" inputmode="decimal" data-num="money"${sepAttr(cur())} value="${fmtInput(s.monthly, 2, cur())}"></div>
-    <div class="field"><label for="o-d">Dia do aporte</label><select class="inp" id="o-d" name="day">${Array.from({ length: 28 }, (_, i) => `<option ${i + 1 === s.day ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></div></div>
-    ${subtleOk() ? `<div class="field ob-pin"><span class="lbl">Proteção com PIN (recomendado)</span>${s.pin ? '<p class="hint">PIN criado. Seus registros ficam criptografados neste aparelho.</p>' : '<button class="btn btn-q block" data-act="ob-pin">Criar um PIN</button><p class="hint">Com PIN, seus registros ficam criptografados neste aparelho. Só números, quantos você quiser: quanto mais dígitos, mais difícil descobrir.</p>'}</div>` : ''}
-    <p class="lbl" style="font-size:13.5px;font-weight:600;color:var(--muted);margin:6px 0 8px">Como você quer começar?</p>
-    <button class="btn btn-p block" data-act="ob-go" data-v="aporte">Registrar meu primeiro aporte</button>
-    <button class="btn btn-o block" style="margin-top:10px" data-act="ob-go" data-v="import">Importar minha planilha</button>
-    <button class="btn btn-q block" style="margin-top:10px" data-act="ob-go" data-v="demo">Explorar com dados de exemplo</button>
-    <p class="hint ob-x">Prefere conhecer o app primeiro? Toque no X, no alto, para fechar esta janela e explorar sem nenhum aporte. Quando quiser registrar, use o botão + da barra de baixo.</p>`; },
-    { label: 'Boas-vindas', noClose: true, reopen: sheetOnboarding, x: { act: 'ob-go', v: 'explorar', label: 'Fechar e explorar o app sem aportes' } });
+    <div class="ob-pin"><span class="lbl">Proteção com PIN (recomendado)</span>${S().pin ? `${obPinOk()}<button class="btn btn-p block" data-act="ob-passo" data-v="2">Continuar</button>`
+    : `<p class="ob-t">Com o PIN, seus registros ficam criptografados neste aparelho: sem ele, ninguém os abre, nem o app. Só números, quantos você quiser: quanto mais dígitos, mais difícil descobrir.</p>
+      <p class="note">Se você esquecer o PIN, só dá para apagar os dados e restaurar um backup do app.</p>
+      <button class="btn btn-p block" data-act="ob-pin">Criar um PIN</button>
+      <button class="btn btn-q block" data-act="ob-passo" data-v="2">Continuar sem PIN</button>
+      <p class="hint">É opcional: dá para criar depois, em Configurações › Segurança.</p>`}</div>`;
 }
-function netHint(off) { return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `O app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`; }
-function obGuarda() {
-  const s = S(), m = fvn('monthly'); if (m > 0) s.monthly = round2(m); s.day = +fv('day') || s.day;
-  if (s.offline) { const p = fvn('obprice'); if (p > 0) setManualPrice(p); }
+function obTela2() {
+  const s = S(), net = s.offline == null ? '' : s.offline ? 'off' : 'on';
+  const seg = (k, v, ops) => `<div class="seg seg-s" role="group" aria-labelledby="ob-l-${k}">${ops.map(([x, l]) => `<button class="${v === x ? 'on' : ''}" data-act="ob-${k}" data-v="${x}" aria-pressed="${v === x}">${l}</button>`).join('')}</div>`;
+  return `${obPasso(2)}${ob.tela1 ? '' : `<img src="${LOGO}" alt="" width="64" style="display:block;margin:2px 0 10px">`}<h2 class="ob-h" tabindex="-1">${ob.tela1 ? 'Preferências' : 'Boas-vindas ao Hold&nbsp;BTC&nbsp;100'}</h2>
+    <p class="sub">Como ver os valores e se o app usa a internet. Tudo muda depois, em Configurações.</p>
+    ${s.pin ? obPinOk() : ''}
+    <div class="ob-prefs">
+      <span class="lbl" id="ob-l-cur">Moeda</span>${seg('cur', s.currency, [['BRL', 'R$'], ['USD', 'US$']])}
+      <span class="lbl" id="ob-l-unit">Unidade</span>${seg('unit', s.unit, [['sats', 'sats'], ['btc', 'BTC']])}
+      <span class="lbl" id="ob-l-net">Conexão</span>${seg('net', net, [['on', 'Online'], ['off', '100% offline']])}
+      <p class="hint" id="ob-net-h" aria-live="polite">${netHint(s.offline)}</p>
+    </div>
+    <span class="lbl ob-imp">Já tem registros?</span>
+    <button class="btn btn-o block" data-act="ob-import">Importar planilha ou backup do app</button>
+    <p class="hint">Planilha do Hold BTC 100 (.xlsx), arquivo CSV ou cópia dos registros do app (.json).</p>
+    <button class="btn btn-p block ob-explorar" data-act="ob-go" data-v="explorar">Começar a explorar o aplicativo</button>`;
 }
-function obCommit() { const s = S(); obGuarda(); s.onboarded = true; save(); setSwOffline(s.offline); netStart(); }
+function netHint(off) {
+  if (off == null) return 'Escolha uma. Até você escolher, o app não usa a internet; dá para decidir depois, em Configurações › Conexão.';
+  return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `O app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`;
+}
+function obVai(n) {
+  if (!ui.sheet || ui.sheet.kind !== 'onboarding') return;
+  ob.passo = ob.tela1 ? n : 2; const b = $('#sheet-body'), sh = $('#ov .sheet'); if (b) b.innerHTML = obTela();
+  if (sh) sh.scrollTop = 0; const h = b && b.querySelector('.ob-h'); if (h) h.focus({ preventScroll: true });
+  histQueue();
+}
+const obExtra = () => ob.passo === 2 && ob.tela1 && !!ui.sheet && (ui.sheet.kind === 'onboarding' || !!(ui.sheet.back && ui.sheet.back.open === sheetOnboarding)) ? 1 : 0;
+function obMarca(el) { for (const b of el.parentNode.children) { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', String(b === el)); } }
+
+async function obConclui() {
+  const s = S(); s.onboarded = true;
+  if (IN_CLAUDE && s.offline === false && !cloudTried && await initCloud()) { netStart(); return true; }
+  save(); setSwOffline(s.offline === true); netStart(); return false;
+}
+function obImportou() { setSwOffline(S().offline === true); netStart(); }
 let deferredInstall = null;
 function irSecao(sel) {
   const ir = () => { const s = $(sel); if (!s) return; const hd = $('.top'), off = hd ? hd.getBoundingClientRect().height + 8 : 0; window.scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' }); };
@@ -4480,7 +4553,7 @@ const ACT = {
   },
   'toggle-hide': () => { S().hide = !S().hide; save(); render(); refreshSheet(); },
   'bk-adiar': () => { S().bkAdiar = Date.now() + 7 * DIA; save(); render(); toast('Combinado: lembro de novo em 7 dias.'); },
-  'bk-lembrar': () => { S().bkLembrar = S().bkLembrar === false; S().bkAdiar = 0; save(); render(); refreshSheet(); toast(S().bkLembrar ? 'Lembrete de backup ligado' : 'Lembrete de backup desligado'); },
+  'bk-lembrar': () => { S().bkLembrar = S().bkLembrar === false; S().bkAdiar = 0; save(); render(); refreshSheet(); toast(S().bkLembrar ? 'Lembrete do backup do app ligado' : 'Lembrete do backup do app desligado'); },
   'open-settings': () => { ui.setSec = null; sheetSettings(); },
   'meta-festa': () => metaFesta(), 'meta-dobra': () => metaDobra(),
   'set-sec': el => setSecToggle(el.dataset.sec),
@@ -4507,7 +4580,7 @@ const ACT = {
   'pick-file': el => { const i = $('#file-in'); i.accept = el.dataset.accept; i.value = ''; i.click(); },
   'xlsx-pick': el => { const f = ui.form.xlsx[+el.dataset.i]; previewList(f, f.cur, `Da aba ${f.name}`); },
   'import-apply': applyImport,
-  'import-paste': () => { const t = fv('paste').trim(); if (!t) return formErr('Cole o texto do backup ou de um CSV.'); if (t.length > IMPORT_MAX) return formErr(`Este texto tem ${mbTxt(t.length)}, acima do limite de 20 MB da importação.`); if (t.startsWith('{')) importBackupText(t); else { ui.form.csv = { text: t, from: 'Do texto colado' }; previewList(parseCSVAportes(t), cur(), 'Do texto colado'); } },
+  'import-paste': () => { const t = fv('paste').trim(); if (!t) return formErr('Cole o texto do backup do app ou de um CSV.'); if (t.length > IMPORT_MAX) return formErr(`Este texto tem ${mbTxt(t.length)}, acima do limite de 20 MB da importação.`); if (t.startsWith('{')) importBackupText(t); else { ui.form.csv = { text: t, from: 'Do texto colado' }; previewList(parseCSVAportes(t), cur(), 'Do texto colado'); } },
   'exp-csv': () => { if (!movimentos().length) return toast('Nenhuma movimentação para exportar.'); saveFile(`holdbtc100-movimentacoes-${todayISO()}.csv`, movimentosCSV(), 'text/csv'); },
   'exp-json': () => exportBackup(false),
   'exp-copy': () => exportBackup(true),
@@ -4515,7 +4588,7 @@ const ACT = {
   'bk-open': () => bkOpen(),
   'bk-force': () => { const b = ui.form && ui.form.bkForce; if (b) restoreBackupState(b.st, { ...b.info, forced: true }); },
   'copy-ir': () => copyText(ui.irText || ''),
-  'wipe': () => confirmSheet('Apagar todos os dados?', 'Aportes, carteira, lições e ajustes deste aparelho serão apagados. Exporte um backup antes se quiser guardar.', 'Apagar tudo', () => { cofreLimpa(); state = defaultState(); state.updatedAt = Date.now(); persist(); cloudPush(); closeSheet(true); ui.tab = 'home'; ui.page = null; render(); sheetOnboarding(); }, true),
+  'wipe': () => confirmSheet('Apagar todos os dados?', 'Aportes, carteira, lições e ajustes deste aparelho serão apagados. Exporte o backup do app antes, se quiser guardar.', 'Apagar tudo', () => { cofreLimpa(); state = defaultState(); state.updatedAt = Date.now(); persist(); cloudPush(); closeSheet(true); ui.tab = 'home'; ui.page = null; render(); obAbre(); }, true),
   'utxo-on': () => { S().utxo = true; addDemoUtxos(); save(); render(); toast('Gestão de UTXOs ativada'); },
   'toggle-utxo': () => { S().utxo = !S().utxo; if (S().utxo) addDemoUtxos(); ui.selMode = false; ui.sel.clear(); save(); if (ui.sheet && ui.sheet.kind === 'utxo-set') closeSheet(); render(); refreshSheet(); toast(S().utxo ? 'Gestão de UTXOs ativada' : 'Gestão de UTXOs desativada'); },
   'utxo-settings': () => sheetUtxoSettings(),
@@ -4531,7 +4604,11 @@ const ACT = {
   'sacar-registrar': () => { closeSheet(true); openPlus('saque'); },
   'sacar-carteira': () => { closeSheet(false, false); ACT.tab({ dataset: { tab: 'carteira' } }); },
   'wd-pct': el => { ui.form.wdPct = +el.dataset.v; $$('[data-act="wd-pct"]').forEach(b => b.classList.toggle('on', b === el)); },
-  'save-utxo-set': () => { const v = parseIntSafe(fv('wdFee')); if (fv('wdFee').trim() && !(v >= 0)) return formErr('Informe a taxa em sats.'); S().wdFee = v || 0; if (ui.form.wdPct) S().wdPct = ui.form.wdPct; save(); closeSheet(); render(); toast('Ajustes salvos'); },
+  'save-utxo-set': () => {
+    const v = parseIntSafe(fv('wdFee')); if (fv('wdFee').trim() && !(v >= 0)) return formErr('Informe a taxa em sats.');
+    const r = parseNum(fv('feeRate')); if (fv('feeRate').trim() && !(r >= 0.1 && r <= TAXA_REF_MAX)) return formErr(`Informe a taxa de referência em sat/vB, de 0,1 a ${fmtSats(TAXA_REF_MAX)}.`);
+    S().wdFee = v || 0; S().feeRate = fv('feeRate').trim() ? Math.round(r * 100) / 100 : 2; if (ui.form.wdPct) S().wdPct = ui.form.wdPct; save(); closeSheet(); render(); toast('Ajustes salvos');
+  },
   'new-saque': () => sheetSaque(null),
   'poeira': () => sheetPoeira(),
   'poeira-limpa': () => poeiraLimpa(),
@@ -4559,7 +4636,6 @@ const ACT = {
   'new-wallet': () => sheetWallet(null),
   'edit-wallet': el => sheetWallet(el.dataset.id),
   'save-wallet': saveWallet,
-  'fee-preset': el => { S().feeRate = +el.dataset.v; save(); render(); },
   'bip329-save': () => { const t = bip329(); if (!t) return toast('Preencha TXID e vout dos UTXOs para exportar etiquetas.'); saveFile(`holdbtc100-etiquetas-bip329.${caps.downloads ? 'txt' : 'jsonl'}`, t + '\n', 'application/jsonl'); },
   'bip329-copy': () => { const t = bip329(); if (!t) return toast('Preencha TXID e vout dos UTXOs para exportar etiquetas.'); copyText(t); },
   'open-ir': () => irMenu('pilha'),
@@ -4574,24 +4650,21 @@ const ACT = {
   'pin-del': () => { pinBuf = pinBuf.slice(0, -1); $$('#pin-dots i').forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); },
   'pin-bio': tryBio,
   'pin-forgot': lockForgot, 'pin-back': () => lockPad(), 'pin-wipe': pinWipe,
-  'ob-cur': el => {
-    const im = $('#o-m'), m = im ? numDe(im) : NaN;
-    S().currency = el.dataset.v; $$('[data-act="ob-cur"]').forEach(b => b.classList.toggle('on', b === el)); const l = $('label[for="o-m"]'); if (l) l.textContent = `Aporte mensal (${curSym()})`; const lp = $('label[for="o-p"]'); if (lp) lp.textContent = `Cotação atual do bitcoin (${curSym()})`;
-    const ip = $('#o-p'); if (ip) { sepPoe(ip, cur()); ip.value = fmtInput(priceNow(), 0, cur()); ip.dataset.prev = ip.value; }
-    if (im) { sepPoe(im, cur()); im.placeholder = zeroTxt(cur()); if (im.value.trim() && m > 0) im.value = fmtInput(m, 2, cur()); im.dataset.prev = im.value; }
+  'ob-passo': el => obVai(+el.dataset.v),
+  'ob-cur': el => { if (state.aportes.length) return; S().currency = el.dataset.v; obMarca(el); },
+  'ob-unit': el => { S().unit = el.dataset.v; obMarca(el); },
+  'ob-net': el => { S().offline = el.dataset.v === 'off'; obMarca(el); const h = $('#ob-net-h'); if (h) h.textContent = netHint(S().offline); },
+  'ob-pin': () => { ob.pin = true; sheetPin('set'); },
+  'ob-import': () => sheetImport(),
+  'ob-go': async () => {
+    if (await obConclui()) return;
+    closeSheet(true); ui.tab = 'home'; ui.page = null; render();
+    toast('Explore à vontade. Para registrar o primeiro aporte, toque no + da barra de baixo.');
   },
-  'ob-net': el => { S().offline = el.dataset.v === 'off'; $$('[data-act="ob-net"]').forEach(b => b.classList.toggle('on', b === el)); const h = $('#ob-net-h'); if (h) h.textContent = netHint(S().offline); const f = $('#ob-price'); if (f) f.hidden = !S().offline; },
   'toggle-offline': () => { const s = S(); s.offline = !s.offline; save(); setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); } render(); refreshSheet(); toast(s.offline ? 'Modo 100% offline ligado: nenhuma conexão com a internet.' : 'Modo online: a cotação volta a ser buscada sozinha.'); },
-  'ob-pin': () => { obGuarda(); sheetPin('set'); },
-  'ob-go': async el => {
-    const v = el.dataset.v;
-    if (IN_CLAUDE && !S().offline && !cloudTried) {
-      const m = fvn('monthly'), d = +fv('day'); S().onboarded = true;
-      if (await initCloud()) { netStart(); return; }
-      if (ui.sheet && ui.sheet.kind === 'onboarding') { if (m > 0) S().monthly = round2(m); if (d) S().day = d; }
-    }
-    if (ui.sheet && ui.sheet.kind === 'onboarding') obCommit(); else { S().onboarded = true; save(); netStart(); }
-    closeSheet(true); if (v === 'aporte') sheetAporte(null); else if (v === 'import') sheetImport(); else if (v === 'demo') ACT.demo(); else toast('Explore à vontade. Para registrar, toque no + da barra de baixo.'); render();
+  'net-escolhe': el => {
+    const s = S(); s.offline = el.dataset.v === 'off'; save(); setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); }
+    render(); refreshSheet(); toast(s.offline ? 'Modo 100% offline: o app não se conecta à internet.' : 'Online: o app passa a buscar a cotação e as taxas da rede sozinho.');
   },
   'install': async () => { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) { } deferredInstall = null; refreshSheet(); }
 };
@@ -4617,7 +4690,6 @@ document.addEventListener('input', e => {
   else if (k === 'wd-calc') wdAtualiza();
   else if (k === 'wd-ex') { wdAbre(e.target.value); wdAtualiza(); }
   else if (k === 'wd-data') { if (wdAberto()) wdAbre(document.activeElement && document.activeElement.id === 'w-e' ? fv('ex') : ''); wdAtualiza(); }
-  else if (k === 'fee-rate') { const v = +e.target.value; S().feeRate = v; $('#fr-val').textContent = v; $('#utxo-list').innerHTML = utxoRows(v); $('#utxo-sum').innerHTML = utxoSummary(v); $$('[data-act="fee-preset"]').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); }
   else if (k === 'sim') { const amt = numDe($('#sim-amt')); ui.sim.amount = amt; ui.sim.start = `${$('#sim-y').value}-${pad2(+$('#sim-m').value)}`; $('#sim-out').innerHTML = simOut(); }
   else if (k === 'gl') { ui.gl = e.target.value; $('#gl-list').innerHTML = glList(); }
   else if (k === 'ir-year') { ui.irYear = +e.target.value; render(); }
@@ -4629,7 +4701,6 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset && t.dataset.inp === 'fee-rate') save();
   if (t.dataset && t.dataset.inp === 'sim') { const el = $('#sim-amt'), amt = numDe(el); if (amt > 0) el.value = fmtInEl(el, amt); }
   if (t.dataset && t.dataset.chg) onSettingChange(t.dataset.chg, t);
   if (t.dataset && t.dataset.file && t.files && t.files[0]) handleFile(t.files[0]);
@@ -4693,7 +4764,7 @@ async function init() {
   await fxLoad();
   render(); if (storageMode === 'memória') storeWarn(false);
   await checkBio();
-  if (ui.locked && comBio()) lock(); else if (!S().pin && !S().onboarded) sheetOnboarding();
+  if (ui.locked && comBio()) lock(); else if (!S().pin && !S().onboarded) obAbre();
   iniciarResto();
 }
 function iniciarResto() {
@@ -5173,7 +5244,9 @@ function txNew(preset) {
   if (new Set(us.map(u => u.wallet)).size > 1) return openSheet('info', () => `<h2>Carteiras diferentes</h2><p class="sub">Uma transação gasta moedas de uma carteira só, que tem as mesmas chaves. Selecione UTXOs de uma carteira e escolha o destino depois: pode ser outra carteira sua.</p><button class="btn btn-q block" data-act="close-sheet">Entendi</button>`, { label: 'Aviso' });
   const w = us[0].wallet, free = unusedChange(w), ext = preset === 'send' || preset === 'sale', dep = preset === 'dep';
   const first = dep ? { key: uid(), kind: 'ex', ex: exLembrada(), fora: false, depAddr: '', sats: '' } : ext ? { key: uid(), kind: 'ext', sale: preset === 'sale', extAddr: '', sats: '' } : { key: uid(), kind: 'own', wallet: w, address: '__new', newLabel: '', newAddr: '', newWallet: '', sats: '' };
-  ui.form = { kind: 'tx', tx: { mode: 'new', preset, simple: !ext && !dep, inputs: us.map(u => u.id), outputs: [first], change: { key: uid(), utxo: null, address: free ? free.id : '__new', newLabel: '', newAddr: '' }, feeMode: 'rate', rate: String(S().feeRate), fee: '', vsizeReal: null, date: todayISO(), txid: '', note: '', sv: txSvVazio() } };
+  const T = taxaRede();
+  ui.form = { kind: 'tx', taxaK: T.src === 'rede' ? 'halfHourFee' : null, tx: { mode: 'new', preset, simple: !ext && !dep, inputs: us.map(u => u.id), outputs: [first], change: { key: uid(), utxo: null, address: free ? free.id : '__new', newLabel: '', newAddr: '' }, feeMode: 'rate', rate: fmtRate(T.rate), fee: '', vsizeReal: null, date: todayISO(), txid: '', note: '', sv: txSvVazio() } };
+  setTimeout(taxaAuto, 0);
   openSheet('tx', ui.form.tx.simple ? consSheetHTML : txSheetHTML, { label: ui.form.tx.simple ? 'Consolidação' : preset === 'sale' ? 'Venda' : dep ? 'Para a corretora' : 'Envio', onOpen: txRefresh });
 }
 const txSvVazio = () => ({ fiat: '', fee: '', feeU: 'fiat', ex: '' });
@@ -5228,7 +5301,7 @@ function txSheetHTML() {
   const mix = ins.some(u => u.kyc) && ins.some(u => !u.kyc), frozen = ins.filter(u => u.frozen).length;
   const parte = !edit && t.parte && t.outputs.length === 1 && t.outputs[0].kind === 'own', many = ins.length > 1;
   const title = edit ? (venda ? 'Editar venda' : dep ? 'Editar envio para a corretora' : 'Editar transação') : venda ? 'Vender' : dep ? 'Para a corretora' : parte ? (many ? 'Consolidar uma parte' : 'Transferir uma parte') : 'Enviar';
-  return `<h2>${title}</h2><p class="sub">${edit ? 'As entradas ficam como estão. Ajuste valores e taxa: o troco e o que depende dele são recalculados.' : venda ? 'Venda direta (P2P): os sats saem desta carteira para a do comprador, sem passar pela corretora. Informe quanto foi para ele e quanto você recebeu. O que sobrar das entradas, depois da taxa, volta como troco.' : dep ? 'Os sats saem desta carteira para a sua conta na corretora. Não é venda: não há imposto, e a pilha só paga a taxa da rede. O que sobrar das entradas, depois da taxa, volta como troco.' : parte ? `Uma parte ${many ? 'das entradas vai, num UTXO só,' : 'do UTXO vai'} para um endereço seu: informe quanto. O que sobrar, depois da taxa, volta como troco para a carteira de origem. <button class="link-btn small" data-act="tx-tudo">${many ? 'Consolidar tudo' : 'Transferir tudo'}</button>` : 'Pague alguém ou mande uma parte para outra carteira sua: informe o valor exato de cada saída. O que sobrar das entradas, depois da taxa, volta como troco.'}</p>
+  return `<h2>${title}</h2><p class="sub">${edit ? 'As entradas ficam como estão. Ajuste valores e taxa: o troco e o que depende dele são recalculados.' : venda ? 'Venda direta (P2P): os sats saem desta carteira para a carteira de quem comprou, sem passar pela corretora. Informe quantos sats foram e quanto você recebeu. O que sobrar das entradas, depois da taxa, volta como troco.' : dep ? 'Os sats saem desta carteira para a sua conta na corretora. Não é venda: não há imposto, e a pilha só paga a taxa da rede. O que sobrar das entradas, depois da taxa, volta como troco.' : parte ? `Uma parte ${many ? 'das entradas vai, num UTXO só,' : 'do UTXO vai'} para um endereço seu: informe quanto. O que sobrar, depois da taxa, volta como troco para a carteira de origem. <button class="link-btn small" data-act="tx-tudo">${many ? 'Consolidar tudo' : 'Transferir tudo'}</button>` : 'Pague alguém ou mande uma parte para outra carteira sua: informe o valor exato de cada saída. O que sobrar das entradas, depois da taxa, volta como troco.'}</p>
     ${mix ? `<p class="note warn" style="margin-bottom:12px">${MIX_KYC}</p>` : ''}
     ${dep && ins.some(u => !u.kyc) ? `<p class="note warn" style="margin-bottom:12px">${DEP_KYC}</p>` : ''}
     ${frozen && !edit ? `<p class="note" style="margin-bottom:12px">${frozen === 1 ? 'Um UTXO selecionado está congelado.' : `${frozen} UTXOs selecionados estão congelados.`}</p>` : ''}
@@ -5238,6 +5311,7 @@ function txSheetHTML() {
     ${t.outputs.map((o, i) => txOutBlock(o, i, t.outputs.length)).join('')}
     <button class="btn btn-q btn-s" style="margin:0 0 6px" data-act="tx-add">+ Adicionar saída</button>
     <h3 class="mini">Taxa da rede</h3><p class="hint" style="margin:-4px 0 10px">Preencha a taxa, em sat/vB ou em sats, ou o troco, mais abaixo: o último que você digitar manda, e os outros são calculados pelo tamanho da transação.</p>
+    ${edit ? '' : taxaChipsHTML('tx-taxa', t.rate)}
     <div class="two"><div class="field"><label for="tx-rate">Taxa (sat/vB)</label><input class="inp" id="tx-rate" name="rate" inputmode="decimal" autocomplete="off" data-num="dec" value="${esc(t.rate || '')}" data-inp="tx"></div>
     <div class="field"><label for="tx-fee">Taxa total (sats)</label><input class="inp" id="tx-fee" name="fee" inputmode="numeric" autocomplete="off" data-num="int" value="${esc(t.fee ? fmtSats(parseIntSafe(t.fee)) : '')}" data-inp="tx"></div></div>
     <div class="field"><label for="tx-vs">Tamanho real (vB, opcional)</label><input class="inp" id="tx-vs" name="vsize" inputmode="decimal" autocomplete="off" data-num="dec" value="${t.vsizeReal ? esc(fmtNum(t.vsizeReal)) : ''}" data-inp="tx"><p class="hint">Em branco, o app usa a estimativa. Se a carteira mostrar o vsize, informe para o sat/vB ficar exato.</p></div>
@@ -5262,6 +5336,7 @@ function consSheetHTML() {
     <h3 class="mini">Destino</h3>
     ${addrPicker('o0_', o.wallet, o.address, { addrLabel: 'Endereço de destino', newLabel: o.newLabel, newAddr: o.newAddr, newWallet: o.newWallet, exclude: o.utxo || '' })}<div id="o0_merge"></div>
     <h3 class="mini">Taxa da rede</h3><p class="hint" style="margin:-4px 0 10px">Preencha a taxa ou o valor que chegou ao destino: os outros campos são calculados.</p>
+    ${edit ? '' : taxaChipsHTML('tx-taxa', t.rate)}
     <div class="two"><div class="field"><label for="tx-rate">Taxa (sat/vB)</label><input class="inp" id="tx-rate" name="rate" inputmode="decimal" autocomplete="off" data-num="dec" value="${esc(t.rate || '')}" data-inp="tx"></div>
     <div class="field"><label for="tx-fee">Taxa total (sats)</label><input class="inp" id="tx-fee" name="fee" inputmode="numeric" autocomplete="off" data-num="int" value="${esc(t.fee ? fmtSats(parseIntSafe(t.fee)) : '')}" data-inp="tx"></div></div>
     <div class="field"><label for="tx-vs">Tamanho real (vB, opcional)</label><input class="inp" id="tx-vs" name="vsize" inputmode="decimal" autocomplete="off" data-num="dec" value="${t.vsizeReal ? esc(fmtNum(t.vsizeReal)) : ''}" data-inp="tx"><p class="hint">Em branco, o app usa a estimativa.</p></div>
@@ -5288,7 +5363,7 @@ function consRefresh() {
   if (!isFinite(n.fee) || n.fee <= 0) h = n.fee <= 0 && isFinite(n.fee) ? '<span class="neg">O valor do novo UTXO não pode ser igual ou maior que o total das entradas: falta a taxa.</span>' : 'Informe a taxa ou o valor que chegou ao destino.';
   else if (!(n.value >= n.dust)) h = `<span class="neg">O novo UTXO ficaria com ${A(Math.max(0, n.value))}, abaixo do limite de poeira (${F(n.dust)} sats). Diminua a taxa ou junte mais UTXOs.</span>`;
   else h = `Entradas <b>${A(n.tot)}</b> − taxa <b>${F(n.fee)} sats</b> = novo UTXO <b>${A(n.value)}</b><br>${esc(fmtRate(n.rate))} sat/vB · ${F(n.v)} vB ${t.vsizeReal ? 'informado' : 'estimado'} · ${taxaPct(n)}% do valor${n.rate < 1 ? '<br><span class="warn">Abaixo de 1 sat/vB a confirmação pode demorar.</span>' : ''}${taxaAltaAviso(n)}`;
-  $('#tx-sum').innerHTML = h;
+  $('#tx-sum').innerHTML = h; taxaChipsMarca();
   const el = $('#o0_merge'), o = t.outputs[0], inW = (n.ins[0] || {}).wallet;
   if (el) { const extra = t.mode === 'new' && o.address && o.address !== '__new' ? addrUtxos(o.address).filter(u => !u.spent && !t.inputs.includes(u.id) && u.wallet === inW) : [];
     el.innerHTML = extra.length ? `<div class="note" style="margin:-4px 0 14px">Esse endereço já tem ${extra.length === 1 ? 'um UTXO' : `${extra.length} UTXOs`} (${A(sumSats(extra))}). Para ficar com <b>um UTXO só</b>, inclua ${extra.length === 1 ? 'ele' : 'eles'} nas entradas.<br><button class="btn btn-q btn-s" style="margin-top:8px" data-act="tx-merge" data-i="0">Incluir nas entradas</button></div>` : ''; }
@@ -5308,7 +5383,7 @@ const txOutKind = o => o.kind === 'own' ? 'own' : o.kind === 'ex' ? 'dep' : o.sa
 function txKindHint(k, outra) {
   if (k === 'own') return 'Para outra carteira ou endereço seu. A pilha não muda, só paga a taxa.';
   if (k === 'dep') return 'Para a sua conta numa corretora, o caminho de volta do saque. Não é venda: não há imposto, e a pilha só paga a taxa. Os sats voltam para o saldo da corretora.';
-  if (k === 'sale') return 'Venda direta (P2P): os sats vão para o comprador, e o app registra a venda e o lucro.';
+  if (k === 'sale') return 'Venda direta (P2P): os sats vão para quem comprou, e o app registra a venda e o lucro.';
   return `Pagamento, presente ou doação: os sats saem da pilha, sem venda.${outra >= 0 ? ` A saída ${outra + 1} já é a venda desta transação (uma por transação).` : ' Pagou uma compra com bitcoin? Para a Receita, também é venda: marque Venda, com o valor da compra.'}`;
 }
 function txOutBlock(o, i, total) {
@@ -5321,7 +5396,7 @@ function txOutBlock(o, i, total) {
 }
 function txExtField(o, i) {
   const p = `o${i}_`, sale = !!o.sale;
-  return `<div class="field"><label for="${p}x">${sale ? 'Comprador: endereço ou descrição (opcional)' : 'Endereço ou descrição'}</label><input class="inp" id="${p}x" name="${p}ext" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(o.extAddr || '')}" placeholder="${sale ? 'bc1q… do comprador ou nome' : 'bc1q… ou Pagamento da loja'}" data-inp="tx-ext" data-i="${i}"><p class="hint" id="${p}xh">${extHint(o.extAddr, i)}</p></div>`;
+  return `<div class="field"><label for="${p}x">${sale ? 'Para quem foi: endereço ou descrição (opcional)' : 'Endereço ou descrição'}</label><input class="inp" id="${p}x" name="${p}ext" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(o.extAddr || '')}" placeholder="${sale ? 'bc1q… ou nome' : 'bc1q… ou Pagamento da loja'}" data-inp="tx-ext" data-i="${i}"><p class="hint" id="${p}xh">${extHint(o.extAddr, i)}</p></div>`;
 }
 
 function txDepField(o, i) {
@@ -5335,7 +5410,7 @@ function txSaleBlock() {
   const t = ui.form.tx, v = t.sv || (t.sv = txSvVazio()), pct = v.feeU === 'pct';
   return `<div class="field"><label for="sv-f">Valor recebido (${curSym()})</label><input class="inp big" id="sv-f" name="svfiat" inputmode="decimal" autocomplete="off" data-num="money"${sepAttr(cur())} placeholder="${zeroTxt(cur())}" value="${esc(v.fiat || '')}" data-inp="tx-sv"><p class="hint">O que entrou para você, já sem a taxa: Pix, dinheiro ou o valor da compra paga com bitcoin.</p></div>
     <div class="field"><label for="sv-t">Taxa da operação (opcional)</label><div class="fee-in"><input class="inp" id="sv-t" name="svfee" inputmode="decimal" data-num="${pct ? 'dec' : 'money'}"${pct ? '' : sepAttr(cur())} autocomplete="off" placeholder="${pct ? '0' : zeroTxt(cur())}" value="${esc(v.fee || '')}" data-inp="tx-sv"><div class="seg" role="group" aria-label="Unidade da taxa"><button class="${pct ? '' : 'on'}" data-act="sv-feeu" data-u="fiat">${curSym()}</button><button class="${pct ? 'on' : ''}" data-act="sv-feeu" data-u="pct">%</button></div></div><p class="hint">Spread ou taxa do app de P2P, já descontada do valor recebido.</p></div>
-    <div class="field"><label for="sv-x">Onde vendeu (opcional)</label><input class="inp" id="sv-x" name="svex" list="sv-list" autocomplete="off" placeholder="P2P, app ou nome do comprador" value="${esc(v.ex || '')}" data-inp="tx-sv"><datalist id="sv-list">${exNames().map(e => `<option value="${esc(e)}">`).join('')}</datalist><p class="hint">Em branco, fica como “Venda”.</p></div>
+    <div class="field"><label for="sv-x">Onde vendeu (opcional)</label><input class="inp" id="sv-x" name="svex" list="sv-list" autocomplete="off" placeholder="P2P, app ou quem comprou" value="${esc(v.ex || '')}" data-inp="tx-sv"><datalist id="sv-list">${exNames().map(e => `<option value="${esc(e)}">`).join('')}</datalist><p class="hint">Em branco, fica como “Venda”.</p></div>
     <div class="calc-line" id="sv-calc" aria-live="polite"></div>`;
 }
 function txSaleVals() {
@@ -5443,7 +5518,7 @@ function txRefresh() {
   else if (n.change < 0) h = `<span class="neg">Faltam ${A(-n.change)} para cobrir as saídas e a taxa.</span>`;
   else h = `Entradas <b>${A(n.tot)}</b> · saídas <b>${A(n.fixed)}</b> · troco <b>${A(n.change)}</b> · taxa <b>${F(n.fee)} sats</b><br>${esc(fmtRate(n.rate))} sat/vB · ${F(n.vsize)} vB ${t.vsizeReal ? 'informado' : 'estimado'} · ${taxaPct(n)}% do valor${n.rate < 1 ? '<br><span class="warn">Abaixo de 1 sat/vB a confirmação pode demorar.</span>' : ''}${taxaAltaAviso(n)}`;
   if (!n.bad && isFinite(n.fee)) h += txDeCripto();
-  $('#tx-sum').innerHTML = h;
+  $('#tx-sum').innerHTML = h; taxaChipsMarca();
   const inW = (n.ins[0] || {}).wallet;
   t.outputs.forEach((o, i) => {
     const el = $(`#o${i}_merge`); if (!el) return;
@@ -5487,7 +5562,7 @@ function txSave() {
   if (sv) {
     const so = t.outputs[sv.i];
     if (!(sv.fiat > 0)) return formErr('Informe o valor recebido na venda.');
-    if (looksAddr(so.extAddr) && findAddrByString(so.extAddr)) return formErr('Esse endereço é de uma carteira sua. Numa venda, os sats vão para o comprador.');
+    if (looksAddr(so.extAddr) && findAddrByString(so.extAddr)) return formErr('Esse endereço é de uma carteira sua. Numa venda, os sats vão para quem compra.');
     const est = histPrice(sv.date.slice(0, 7));
     if (est && !t.svWarned && (sv.price > est * 2.5 || sv.price < est / 2.5)) { t.svWarned = true; if (saveBtn) saveBtn.textContent = 'Salvar mesmo assim'; return formErr(`A venda dá ${fmtMoney(sv.price, cur(), 0)} por bitcoin, bem diferente da média do mês (${fmtMoney(est, cur(), 0)}). Confira o valor recebido e o valor vendido: não faltou ou sobrou um zero?`); }
   } else if (sale0 && !t.saleDelOk) {
@@ -5598,7 +5673,7 @@ function pageTx() {
   const sale = sp.saleId ? byId(state.aportes, sp.saleId) : null, sv0 = saidaVenda(sp);
   const outRow = (o, j) => {
     if (o.kind === 'ex') return `<div class="io"><span class="k">Para a corretora · ${esc(o.ex || 'Corretora')}${o.fora ? ' <span class="tag">no exterior</span>' : ''}${o.addr ? `<small class="mono">${esc(shortAddr(o.addr))}</small>` : ''}</span><span class="v">${AMT(o.sats)}</span></div>`;
-    if (o.kind === 'ext') { const v = o === sv0; return `<div class="io"><span class="k">${v ? 'Venda · para o comprador' : 'Envio para terceiros'}${o.addr ? `<small class="mono">${esc(shortAddr(o.addr))}</small>` : ''}${!sale ? `<small><button class="link-btn small" data-act="tx-venda" data-id="${sp.id}" data-i="${j}">Foi uma venda? Registrar</button></small>` : ''}${!v ? `<small><button class="link-btn small" data-act="tx-corretora" data-id="${sp.id}" data-i="${j}">Foi para a corretora? Registrar</button></small>` : ''}</span><span class="v">${AMT(o.sats)}</span></div>`; }
+    if (o.kind === 'ext') { const v = o === sv0; return `<div class="io"><span class="k">${v ? 'Venda · para quem comprou' : 'Envio para terceiros'}${o.addr ? `<small class="mono">${esc(shortAddr(o.addr))}</small>` : ''}${!sale ? `<small><button class="link-btn small" data-act="tx-venda" data-id="${sp.id}" data-i="${j}">Foi uma venda? Registrar</button></small>` : ''}${!v ? `<small><button class="link-btn small" data-act="tx-corretora" data-id="${sp.id}" data-i="${j}">Foi para a corretora? Registrar</button></small>` : ''}</span><span class="v">${AMT(o.sats)}</span></div>`; }
     const u = byId(state.utxos, o.utxo), a = u ? addrById(u.address) : null;
     return `<button class="io" data-act="open-addr" data-id="${u ? u.address : ''}" data-hl="${o.utxo}"><span class="k">${esc(a ? a.label : 'Endereço')}${o.rem ? ' · troco' : ''}${a && addrInfo(a).reused ? ' <span class="tag r">reutilizado</span>' : ''}<small>${esc(u ? walletName(u.wallet) : '')}${u && u.spent ? ` · gasto em ${fmtDate(u.spentAt)}` : ' · disponível'}</small></span><span class="v">${AMT(o.sats)}</span></button>`;
   };
@@ -6377,17 +6452,14 @@ function viewCarteira() {
     <p style="margin-top:12px"><button class="link-btn" data-act="lesson" data-id="utxo">Entender o que são UTXOs</button></p></section>
     ${xiSection()}
     <section class="sec" style="padding-top:0">${ksCard('hw')}</section>`;
-  const c = calc(), fr = set.feeRate;
+  const c = calc(), fr = taxaRede().rate;
+  setTimeout(taxaAuto, 0);
   let h = `<section class="sec"><div class="sec-head"><h1 class="sec-t" style="font-size:28px">Carteira</h1><button class="link-btn" data-act="utxo-settings">Ajustes</button></div>${splitBar(c, true)}
     ${state.aportes.length || state.utxos.length ? `<button class="tool" style="margin:16px 0 0" data-act="mapa-abre" data-page="mapa"><b>Mapa dos sats</b><span>De onde vieram e para onde foram os seus sats, da primeira compra até hoje, com o KYC de cada moeda</span><span class="chev" aria-hidden="true">›</span></button>` : ''}</section>`;
   h += `<section class="sec">${withdrawPanel(c)}</section>`;
-  const presets = state.fees ? [['Econômica', state.fees.economyFee], ['1 hora', state.fees.hourFee], ['30 min', state.fees.halfHourFee], ['Rápida', state.fees.fastestFee]] : [[null, 1], [null, 3], [null, 5], [null, 10], [null, 25], [null, 50], [null, 100]];
-  h += `<section class="sec"><div class="sec-head"><h2 class="sec-t">Taxa da rede</h2><span class="num"><b id="fr-val" style="font-family:var(--fc);font-size:24px">${fr}</b> sat/vB</span></div>
-    <input class="range" type="range" min="1" max="200" step="1" value="${fr}" data-inp="fee-rate" aria-label="Taxa da rede em sat/vB">
-    <div class="chips">${presets.map(([l, v]) => `<button class="chip-btn ${v === fr ? 'on' : ''}" data-act="fee-preset" data-v="${v}">${l ? esc(l) + ' · ' : ''}${v}</button>`).join('')}</div>
-    <p class="hint">${S().offline ? 'Modo offline: as taxas da rede não são buscadas. Ajuste para simular quanto custaria gastar cada UTXO.' : state.fees ? 'Taxas sugeridas pela mempool.space agora.' : IN_CLAUDE ? 'Nesta prévia as taxas ao vivo não carregam. No app instalado elas aparecem aqui.' : 'Ajuste para simular quanto custaria gastar cada UTXO.'}</p></section>`;
   const live = state.utxos.filter(u => !u.spent);
   h += `<section class="sec"><h2 class="sec-t">UTXOs</h2>
+    ${live.length ? taxaLinhaHTML() : ''}
     <p class="small muted" id="utxo-sum">${utxoSummary(fr)}</p>
     ${utxoTools(live)}
     <div id="utxo-list">${utxoRows(fr)}</div>
@@ -6409,13 +6481,26 @@ function withdrawPanel(c) {
   const per = set.monthly / c.Pr * 1e8, n = Math.ceil((thr - ex) / per);
   return `<div class="panel"><div class="sec-head"><b>Quando sacar</b><span class="small muted">taxa de saque ${esc(fmtSats(set.wdFee))} sats</span></div>
     <div class="meter"><i style="width:${(pct * 100).toFixed(1)}%"></i></div>
-    <p class="small" style="margin:0 0 10px">${ready ? `<b>Pronto para sacar.</b> Com ${AMT(ex)} na corretora, a taxa de saque fica em ${esc((set.wdFee / ex * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }))}% do valor.` : `Para pagar no máximo ${esc(String(set.wdPct).replace('.', ','))}% de taxa, saque a partir de ${esc(amtTxt(thr))} (${esc(fmtV(thr / 1e8 * c.P, 0))} hoje). Faltam ${AMT(thr - ex)}, cerca de ${n} ${n === 1 ? 'aporte' : 'aportes'}.`}</p>
+    <p class="small" style="margin:0 0 10px">${ready ? `<b>Hora de sacar.</b> Com ${AMT(ex)} na corretora, a taxa de saque fica em ${esc((set.wdFee / ex * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }))}% do valor.` : `Para pagar no máximo ${esc(String(set.wdPct).replace('.', ','))}% de taxa, saque a partir de ${esc(amtTxt(thr))} (${esc(fmtV(thr / 1e8 * c.P, 0))} hoje). Faltam ${AMT(thr - ex)}, cerca de ${n} ${n === 1 ? 'aporte' : 'aportes'}.`}</p>
     <button class="btn ${ready ? 'btn-p' : 'btn-q'} btn-s" data-act="new-saque">Registrar saque</button></div>`;
 }
+
+function gastarTudo(fr) {
+  const por = new Map(); let cong = 0;
+  for (const u of state.utxos) { if (u.spent) continue; if (u.frozen) { cong++; continue; } if (!por.has(u.wallet)) por.set(u.wallet, []); por.get(u.wallet).push(u); }
+  let fee = 0, base = 0, vb = 0;
+  for (const [w, ins] of por) { const n = txBalanco({ ins, chType: walletType(w), sempre: true, modo: 'rate', rate: fr }); fee += n.fee; base += n.tot; vb += n.vsize; }
+  return { fee, base, vb, nTx: por.size, cong };
+}
+
 function utxoSummary(fr) {
   const live = state.utxos.filter(u => !u.spent); if (!live.length) return 'Nenhum UTXO disponível. Cada saque para a sua carteira cria um.';
-  const tot = sumSats(live), vb = VB.ovh + live.reduce((t, u) => t + (VB.in[u.type] || 68), 0) + 31, fee = Math.ceil(vb * fr);
-  return `${live.length} ${live.length === 1 ? 'UTXO' : 'UTXOs'} · ${AMT(tot)}. Gastar tudo numa transação a ${fr} sat/vB custaria cerca de ${esc(fmtSats(fee))} sats (${esc((fee / tot * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 }))}%). Toque num UTXO para ver o endereço e o histórico.`;
+  const head = `${live.length} ${live.length === 1 ? 'UTXO' : 'UTXOs'} · ${AMT(sumSats(live))}`, g = gastarTudo(fr);
+  if (!g.nTx) return `${head} · ${live.length === 1 ? 'congelado' : 'todos congelados'}`;
+  const oc = S().hide, pct = g.fee / g.base * 100, alta = fr > TAXA_ALTA.rate || (!oc && pct >= TAXA_ALTA.pct);
+  const val = oc ? `${OCULTO} sats` : `~${esc(fmtSats(g.fee))} sats ${pct >= 100 ? '(mais do que o valor)' : `(${esc(pct.toLocaleString('pt-BR', { maximumFractionDigits: 2 }))}%)`}`;
+  const obs = [g.nTx > 1 ? 'uma transação por carteira' : '', g.cong ? 'sem os congelados' : ''].filter(Boolean).join(', ');
+  return `${head} · ${alta ? '<span class="warn">' : ''}gastar tudo: ${val}${alta ? ', taxa alta</span>' : ''}${obs ? `, ${obs}` : ''}`;
 }
 function utxoRows(fr) {
   const list = state.utxos.filter(u => ui.showSpent || !u.spent).sort((a, b) => (a.spent - b.spent) || (a.spent ? (b.spentAt || '').localeCompare(a.spentAt || '') : b.sats - a.sats));
@@ -6424,6 +6509,7 @@ function utxoRows(fr) {
     const sel = ui.sel.has(u.id), selectable = ui.selMode && !u.spent, a = addrOf(u);
     let cost;
     if (u.spent) cost = `<span class="muted">gasto em<br>${fmtDate(u.spentAt || u.date)}</span>`;
+    else if (S().hide) cost = `<span>${OCULTO}</span><br><span class="muted">${OCULTO} sats</span>`;
     else { const k = spendCost(u, fr), p = k / u.sats, cls = p >= 0.25 ? 'bad' : p >= 0.03 ? 'mid' : 'ok'; cost = `<span><span class="dot ${cls}"></span>${p >= 1 ? 'poeira' : esc((p * 100).toLocaleString('pt-BR', { maximumFractionDigits: p < 0.01 ? 2 : 1 })) + '%'}</span><br><span class="muted">${esc(fmtSats(k))} sats</span>`; }
     const tags = [u.role === 'troco' || a.role === 'troco' ? '<span class="tag">troco</span>' : '', u.kyc ? '<span class="tag k">KYC</span>' : '', u.frozen ? '<span class="tag f">congelado</span>' : '', isReuse(u) ? '<span class="tag r">reuso</span>' : ''].join('');
     const name = u.label || a.label, extra = u.label && u.label !== a.label ? ' · ' + a.label : '';
@@ -6572,7 +6658,7 @@ Object.assign(ACT, {
   'tx-corretora': el => { closeSheet(true); txEdit(el.dataset.id, { corretora: +el.dataset.i }); },
   'tx-max': () => {
     txRead(); const t = ui.form.tx; if (!t || t.outputs.length !== 1) return;
-    if (t.feeMode === 'troco') { const n0 = txCalc(); if (!n0.bad && n0.fee > 0) { t.feeMode = 'sats'; t.fee = String(n0.fee); } else { t.feeMode = 'rate'; t.rate = String(S().feeRate); const rEl = $('#tx-rate'); if (rEl) rEl.value = fmtRate(S().feeRate); } }
+    if (t.feeMode === 'troco') { const n0 = txCalc(); if (!n0.bad && n0.fee > 0) { t.feeMode = 'sats'; t.fee = String(n0.fee); } else { t.feeMode = 'rate'; t.rate = fmtRate(taxaRede().rate); const rEl = $('#tx-rate'); if (rEl) rEl.value = t.rate; taxaChipsMarca(); } }
     const n = txCalc(); if (!(n.max > 0)) return toast('Informe a taxa primeiro.');
     t.outputs[0].sats = amtIn(n.max); const el = $('#o0_s'); if (el) el.value = amtIn(n.max); t.dustOk = false; txRefresh();
   },
@@ -6652,6 +6738,97 @@ const INP = {
     hEl.innerHTML = !s ? 'Opcional. Com ele dá para abrir no mempool.space, exportar a etiqueta e reconhecer reutilização.' : !validAddr(s) ? '<span class="neg">Endereço inválido. Confira os caracteres.</span>' : esc(typeLabel(t)) + (dup ? ` · <span class="warn">já registrado como "${esc(dup.label)}"</span>` : '');
   }
 };
+
+
+const TAXA_TTL = 10 * 60000, TAXA_REF_MAX = 2000;
+const taxaSt = { p: null, tent: 0, btn: '', btnT: 0 };
+const TAXA_NIVEIS = [['economyFee', 'Econômica'], ['hourFee', '1 hora'], ['halfHourFee', '30 min'], ['fastestFee', 'Rápida']];
+const taxaVive = () => !IN_CLAUDE && NET();
+const taxaHora = ts => new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+function taxaRede() {
+  const f = state.fees, r = S().feeRate, ref = r >= 0.1 && r <= TAXA_REF_MAX ? r : 2;
+  if (taxaVive() && f && f.halfHourFee > 0) return { rate: f.halfHourFee, src: 'rede', at: f.at || 0, f };
+  return { rate: ref, src: IN_CLAUDE ? 'previa' : !NET() ? 'offline' : taxaSt.p ? 'buscando' : 'sem', f: null };
+}
+const taxaNum = v => typeof v === 'number' && isFinite(v) && v > 0 && v <= 100000;
+function taxaDaResposta(j) {
+  if (!j || typeof j !== 'object' || !taxaNum(j.halfHourFee)) return null;
+  const o = { at: Date.now() };
+  for (const k of ['fastestFee', 'halfHourFee', 'hourFee', 'economyFee', 'minimumFee']) if (taxaNum(j[k])) o[k] = j[k];
+  return o;
+}
+async function refreshFees() {
+  if (!taxaVive()) return false;
+  if (taxaSt.p) return taxaSt.p;
+  taxaSt.tent = Date.now();
+  taxaSt.p = (async () => {
+    try { const f = taxaDaResposta(await (await fetchT('https://mempool.space/api/v1/fees/recommended')).json()); if (!f) return false; state.fees = f; persist(); return true; }
+    catch (e) { return false; }
+    finally { taxaSt.p = null; }
+  })();
+  taxaPinta();
+  const ok = await taxaSt.p; taxaPinta(); return ok;
+}
+function taxaAuto() {
+  if (!taxaVive() || !S().utxo || taxaSt.p || Date.now() - taxaSt.tent < 60000) return;
+  if (ui.tab !== 'carteira' && !$('#sheet-body .tx-redes')) return;
+  const f = state.fees; if (!f || !(Date.now() - (f.at || 0) < TAXA_TTL)) refreshFees();
+}
+function taxaBtnHTML() {
+  const s = taxaSt.btn || (taxaSt.p ? 'busy' : ''), tip = s === 'busy' ? 'Buscando a taxa da rede' : s === 'ok' ? 'Taxa da rede atualizada' : s === 'err' ? 'Não deu para atualizar a taxa da rede' : 'Atualizar a taxa da rede';
+  return `<button class="mp-btn ic${s ? ' ' + s : ''}" data-act="taxa-atualizar" aria-label="${tip}" title="${tip}"${s === 'busy' ? ' aria-disabled="true" aria-busy="true"' : ''}>${s === 'ok' ? MP_IC.ok : MP_IC.spin}</button>`;
+}
+
+function taxaLinhaHTML() {
+  const T = taxaRede(), r = `<b>${esc(fmtRate(T.rate))} sat/vB</b>`, linha = (a, b, btn) => `<div class="rede" id="rede-st"><p class="rede-t">${a}<span class="rede-de">${b}</span></p>${btn ? taxaBtnHTML() : ''}</div>`;
+  if (T.src === 'rede') {
+    const nova = Date.now() - T.at < 30 * 60000, hoje = isoDeTs(T.at) === todayISO();
+    return linha(`<span class="dot" style="background:${mpColor(T.rate)}" aria-hidden="true"></span>${nova ? 'Rede agora' : hoje ? `Rede às ${taxaHora(T.at)}` : `Rede em ${fmtDate(isoDeTs(T.at))}`}: ${r}${T.rate > TAXA_ALTA.rate ? ' <span class="warn">· taxa alta: se puder, espere baixar</span>' : ''}`,
+      `confirma em ~30 min <span class="rede-fonte">(mempool.space${nova ? ', ' + taxaHora(T.at) : ''})</span>`, true);
+  }
+  const aj = '<button class="link-btn" data-act="utxo-settings">Ajustes</button>';
+  const de = T.src === 'previa' ? `prévia sem internet · ${aj}` : T.src === 'offline' ? `${S().offline ? 'modo offline' : 'conexão ainda não escolhida'}: o app não consulta a rede · ${aj}` : T.src === 'buscando' ? 'buscando a taxa da rede na mempool.space…' : `a mempool.space não respondeu · ${aj}`;
+  return linha(`Taxa de referência: ${r}`, de, T.src === 'buscando' || T.src === 'sem');
+}
+function taxaMarcado(ns, v) { const k = ui.form && ui.form.taxaK; return ns.find(n => n.k === k && n.v === v) || ns.find(n => n.k === 'halfHourFee' && n.v === v) || ns.find(n => n.v === v); }
+
+function taxaChipsHTML(act, atual) {
+  const T = taxaRede(), campo = act === 'sale-taxa' ? '#s-r' : '#tx-rate';
+  if (T.src !== 'rede') return `<p class="hint tx-redes" data-taxa="${act}" data-campo="${campo}">${T.src === 'previa' ? 'Nesta prévia a rede não é consultada' : T.src === 'offline' ? (S().offline ? 'Modo offline' : 'Conexão ainda não escolhida') : T.src === 'buscando' ? 'Buscando a taxa da rede' : 'Sem resposta da mempool.space'}: o app começa com a taxa de referência dos Ajustes (${esc(fmtRate(T.rate))} sat/vB).</p>`;
+  const ns = TAXA_NIVEIS.filter(([k]) => T.f[k] > 0).map(([k, l]) => ({ k, l, v: T.f[k] })), on = taxaMarcado(ns, parseNum(atual));
+  return `<div class="tx-redes" data-taxa="${act}" data-campo="${campo}"><div class="chips" role="group" aria-label="Taxas da rede agora, da mempool.space">${ns.map(n => `<button type="button" class="chip-btn${n === on ? ' on' : ''}" data-act="${act}" data-k="${n.k}" data-v="${n.v}" aria-pressed="${n === on}">${esc(n.l)} · ${esc(fmtRate(n.v))}</button>`).join('')}</div><p class="hint">mempool.space, ${Date.now() - T.at < 30 * 60000 ? taxaHora(T.at) : isoDeTs(T.at) === todayISO() ? 'às ' + taxaHora(T.at) : fmtDate(isoDeTs(T.at))}. Toque numa taxa ou digite a sua.</p></div>`;
+}
+function taxaChipsMarca() {
+  for (const c of $$('#sheet-body .tx-redes')) {
+    const inp = $(c.dataset.campo), v = inp ? parseNum(inp.value) : NaN, bs = [...c.querySelectorAll('.chip-btn')];
+    const on = taxaMarcado(bs.map(b => ({ k: b.dataset.k, v: +b.dataset.v, b })), v);
+    for (const b of bs) { const x = !!on && on.b === b; b.classList.toggle('on', x); b.setAttribute('aria-pressed', x); }
+  }
+}
+function taxaPinta() {
+  const el = $('#rede-st');
+  if (el) { const a = document.activeElement, foco = !!(a && a.closest && a.closest('#rede-st .mp-btn')); el.outerHTML = taxaLinhaHTML(); if (foco) { const b = $('#rede-st .mp-btn'); if (b) b.focus({ preventScroll: true }); } }
+  const fr = taxaRede().rate, sm = $('#utxo-sum'), ls = $('#utxo-list');
+  if (sm) sm.innerHTML = utxoSummary(fr);
+  if (ls) ls.innerHTML = utxoRows(fr);
+  for (const c of $$('#sheet-body .tx-redes')) { const inp = $(c.dataset.campo); c.outerHTML = taxaChipsHTML(c.dataset.taxa, inp ? inp.value : ''); }
+}
+async function taxaManual() {
+  if (taxaSt.btn === 'busy') return;
+  if (!taxaVive()) return toast(IN_CLAUDE ? 'Nesta prévia não há internet: as estimativas usam a taxa de referência dos Ajustes.' : 'Modo 100% offline: o app não consulta a rede.');
+  clearTimeout(taxaSt.btnT); taxaSt.btn = 'busy'; taxaPinta();
+  const t0 = Date.now(), ok = await refreshFees(), rest = 650 - (Date.now() - t0); if (rest > 0) await new Promise(r => setTimeout(r, rest));
+  taxaSt.btn = ok ? 'ok' : 'err'; taxaPinta();
+  const T = taxaRede();
+  toast(ok ? `Taxa da rede atualizada às ${taxaHora(T.at)}: ${fmtRate(T.rate)} sat/vB` : state.fees ? 'Não deu para atualizar a taxa da rede. A anterior continua valendo.' : 'Não deu para buscar a taxa da rede. Confira a internet e tente de novo.');
+  taxaSt.btnT = setTimeout(() => { taxaSt.btn = ''; taxaPinta(); }, ok ? 2200 : 4000);
+}
+Object.assign(ACT, {
+  'taxa-atualizar': () => taxaManual(),
+  'tx-taxa': el => { const t = ui.form && ui.form.tx, r = $('#tx-rate'); if (!t || !r) return; txRead(); ui.form.taxaK = el.dataset.k; r.value = fmtRate(+el.dataset.v); t.rate = r.value; t.feeMode = 'rate'; t.dustOk = false; t.taxaOk = null; txRefresh(); },
+  'sale-taxa': el => { const f = ui.form, r = $('#s-r'); if (!f || !r) return; f.taxaK = el.dataset.k; r.value = fmtRate(+el.dataset.v); f.srate = r.value; f.sfeeMode = 'rate'; f.dustOk = false; updateSaleTx(); }
+});
 
 function addDemoUtxos() {
   if (!state.demo || state.utxos.length) return;
@@ -6851,7 +7028,7 @@ function xiHTML() {
     ${xiResumeHTML(f)}
     <button class="btn btn-p block" data-act="xi-scan">${f.scan && f.scan.n ? 'Continuar a busca' : 'Buscar endereços e saldos'}</button>
     <p style="text-align:center;margin:12px 0 0"><button class="link-btn small" data-act="xi-derive">Ou só gerar os endereços, sem consultar</button></p>`
-    : `<p class="note" style="margin:0 0 14px">${IN_CLAUDE ? 'Nesta prévia o app não acessa a internet, então não dá para buscar os saldos.' : 'No modo 100% offline o app não consulta a rede, então não dá para buscar os saldos.'} Você ainda pode gerar os endereços aqui mesmo, sem consulta, e dar nome a eles. Os saldos entram depois, como UTXOs.</p>
+    : `<p class="note" style="margin:0 0 14px">${IN_CLAUDE ? 'Nesta prévia o app não acessa a internet, então não dá para buscar os saldos.' : S().offline ? 'No modo 100% offline o app não consulta a rede, então não dá para buscar os saldos.' : 'Com a conexão ainda não escolhida (Configurações › Conexão), o app não consulta a rede, então não dá para buscar os saldos.'} Você ainda pode gerar os endereços aqui mesmo, sem consulta, e dar nome a eles. Os saldos entram depois, como UTXOs.</p>
     <div class="field"><label for="xi-c">Quantos endereços de recebimento e de troco</label><select class="inp" id="xi-c" name="xcount">${[10, 20, 50].map(n => `<option ${f.count === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
     <p class="err form" hidden>${esc(f.err || '')}</p>
     <button class="btn btn-p block" data-act="xi-derive">Gerar os endereços</button>`}`;
@@ -7556,7 +7733,7 @@ function mpMinedHTML(t) {
 }
 function mempoolHTML() {
   const head = extra => `<div class="sec-head"><h2 class="sec-t">Status da mempool</h2>${extra || ''}</div>`;
-  if (!IN_CLAUDE && S().offline) return `<section class="sec" id="mempool">${head()}<p class="note">Modo 100% offline: o app não consulta a mempool.</p></section>`;
+  if (!IN_CLAUDE && !NET()) return `<section class="sec" id="mempool">${head()}<p class="note">${S().offline ? 'Modo 100% offline: o app não consulta a mempool.' : 'Conexão ainda não escolhida: o app não consulta a mempool. Escolha em Configurações › Conexão.'}</p></section>`;
   const d = IN_CLAUDE ? mpExample() : mp;
   if (!d.next || !d.tip) return `<section class="sec" id="mempool">${head(mpBtnHTML())}<p class="small muted">${mp.btn === 'busy' || !mp.err ? 'Carregando a mempool…' : esc(mp.err)}</p></section>`;
   const [a, b] = d.next, old = !IN_CLAUDE && Date.now() - mp.at > 120000;
@@ -7649,6 +7826,7 @@ function fxStats() {
 function fxWhy() {
   if (S().offline) return 'No modo 100% offline o app não busca o dólar do dia. Se quiser, informe o dólar no próprio aporte e, para o mês atual, na cotação.';
   if (IN_CLAUDE) return 'Nesta prévia o app não acessa a internet; no app instalado, o dólar do dia vem do Banco Central.';
+  if (S().offline == null) return 'Com a conexão ainda não escolhida (Configurações › Conexão), o app não busca o dólar do dia.';
   if (fxSt.p) return 'Buscando o dólar do dia…';
   return fxSt.err || 'O app busca o dólar do dia quando estiver online.';
 }
