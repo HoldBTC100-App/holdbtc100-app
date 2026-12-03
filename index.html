@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kGXeIM5fbVGKfwr0uFITMUzu13OPqVKLCujO/ptrUZw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e+P+LuK7/PuS4j3mXUVkSapR+xMixP3ngUe5ql7a5uU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -30,6 +30,7 @@
   --bg:#F4F4F4; --hero:#F7931A; --surface:#FFFFFF; --surface-2:#ECECEC;
   --ink:#111111; --muted:#5C5C5C; --line:#E2E2E2; --line-2:#ECECEC;
   --custodia:#4F46E5; --custodia-2:#8B90F0;
+  --cmp0:#0284C7; --cmp1:#C026D3; --cmp2:#0F766E; --cmp3:#A16207;
   --pos:#17773A; --pos-bg:rgba(23,119,58,.11); --neg:#B42318; --neg-bg:rgba(180,35,24,.10);
   --pos-line:rgba(23,119,58,.30); --neg-line:rgba(180,35,24,.28); --pos-ink:#146C33; --press:rgba(0,0,0,.06);
   --warn:#8F4D00; --warn-bg:rgba(247,147,26,.18); --focus:#000; --overlay:rgba(0,0,0,.45); --cell-miss:#E6E6E6;
@@ -43,6 +44,7 @@
   --bg:#000000; --hero:#F7931A; --surface:#141414; --surface-2:#1F1F1F; --orange-txt:#F7931A;
   --ink:#F2F2F2; --muted:#A6A6A6; --line:#2A2A2A; --line-2:#1F1F1F;
   --custodia:#818CF8; --custodia-2:#5B5FD6;
+  --cmp0:#38BDF8; --cmp1:#E879F9; --cmp2:#2DD4BF; --cmp3:#FACC15;
   --pos:#57C786; --pos-bg:rgba(87,199,134,.14); --neg:#FF8373; --neg-bg:rgba(255,131,115,.13);
   --pos-line:rgba(87,199,134,.34); --neg-line:rgba(255,131,115,.32); --pos-ink:#57C786; --press:rgba(255,255,255,.08);
   --warn:#F6B45A; --warn-bg:rgba(247,147,26,.16); --focus:#F7931A; --overlay:rgba(0,0,0,.65); --cell-miss:#2A2A2A;
@@ -53,6 +55,7 @@
   --bg:#000000; --hero:#F7931A; --surface:#141414; --surface-2:#1F1F1F; --orange-txt:#F7931A;
   --ink:#F2F2F2; --muted:#A6A6A6; --line:#2A2A2A; --line-2:#1F1F1F;
   --custodia:#818CF8; --custodia-2:#5B5FD6;
+  --cmp0:#38BDF8; --cmp1:#E879F9; --cmp2:#2DD4BF; --cmp3:#FACC15;
   --pos:#57C786; --pos-bg:rgba(87,199,134,.14); --neg:#FF8373; --neg-bg:rgba(255,131,115,.13);
   --pos-line:rgba(87,199,134,.34); --neg-line:rgba(255,131,115,.32); --pos-ink:#57C786; --press:rgba(255,255,255,.08);
   --warn:#F6B45A; --warn-bg:rgba(247,147,26,.16); --focus:#F7931A; --overlay:rgba(0,0,0,.65); --cell-miss:#2A2A2A;
@@ -670,6 +673,8 @@ a.set-row{color:inherit;text-decoration:none}
 .ob-prefs .seg button{padding:0 6px}
 .ob-prefs .hint{grid-column:1/-1;margin:-2px 0 0}
 .ob-imp+.btn+.hint{margin-bottom:20px}
+.ob-pin .ob-t+.btn{margin-top:14px}
+.note.bio-beta{background:var(--warn-bg);margin:0 0 12px}
 @media (max-width:340px){#ov .ob-imp+.btn{padding:0 10px}}
 .btn,.set-row,.switch .t,.sheet h2,.tool b{text-wrap:balance}
 .switch .t{display:block}.switch .t+br{display:none}
@@ -814,11 +819,50 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .mapa [data-k]{cursor:pointer} .mapa .an:focus{outline:none} .mapa .an:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .mapa .sep{stroke:var(--line);stroke-width:1} .mapa .hoje{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3} .mapa .ax,.mapa .tk{stroke:var(--line);stroke-width:1;fill:none}
 .mapa .bo .c,.mapa .tf,.mapa .pe.tr,.mapa .sep,.mapa .hoje,.mapa path.an.sel,.mapa .av{vector-effect:non-scaling-stroke}
-.mapa-pop{position:absolute;z-index:6;width:min(300px,calc(100% - 12px));max-height:calc(100% - 12px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.24);padding:11px 13px}
+.mapa-pop{position:absolute;z-index:6;width:min(340px,calc(100% - 12px));max-height:calc(100% - 12px);overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.24);padding:11px 13px}
 .mapa-pop[hidden]{display:none}
 .article .mapa-pop p{margin:0 0 4px;font-size:14px;line-height:1.4} .article .mapa-pop .mp-t{font:700 19px/1.25 var(--fc);margin:0 0 6px}
 .mapa-pop .mp-t .tag{vertical-align:2px;margin-left:4px} .article .mapa-pop .mp-av{color:var(--neg);font-size:13.5px} .mapa-pop .mp-bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.mapa .el{transition:none}}
+.article .mapa-pop .mp-h{font:700 15px/1.25 var(--fc);margin:12px 0 5px;color:var(--ink)}
+.mapa-pop .mp-cam{list-style:none;margin:0 0 4px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px 4px;font-size:13.5px;line-height:1.3}
+.mapa-pop .mp-cam li{background:var(--surface-2);border-radius:10px;padding:4px 8px;font-weight:600}
+.mapa-pop .mp-cam li small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.mapa-pop .mp-cam li.sep{background:none;padding:0;color:var(--muted);font-weight:700}
+.mapa-pop .mp-cam li.eu{background:var(--ink);color:var(--surface)}
+.mapa-pop .mp-cam li.mp-meio{background:none;font-weight:400;color:var(--muted)}
+.article .mapa-pop .mp-n{font-size:12.5px;color:var(--muted)}
+.mapa-pop .mp-hist{list-style:none;margin:0;padding:0}
+.mapa-pop .mp-hist .io{font-size:13.5px;padding:7px 0}
+.mapa-pop .mp-hist .io .k small{font-size:12px}
+.mapa-pop .mp-hist li.eu{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:700}
+.mapa-pop .mp-hist li.eu .k small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.mapa-pop .mp-hist li.eu .v{white-space:nowrap}
+.mapa-cmp{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:0 0 8px;font-size:13.5px}
+.mapa-cmp[hidden]{display:none}
+.mapa.cmp-on .mapa-leg .dica{display:none}
+.cmp-us{display:flex;flex-wrap:wrap;gap:5px}
+.cmp-u{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--cmp0);border-radius:999px;padding:1px 7px 1px 2px;font-size:12px;font-weight:600;white-space:nowrap}
+.cmp-u b{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:50%;background:var(--cmp0);color:#fff;font:800 11.5px/1 var(--fc)}
+.cmp-u.c1{border-color:var(--cmp1)} .cmp-u.c1 b{background:var(--cmp1)} .cmp-u.c2{border-color:var(--cmp2)} .cmp-u.c2 b{background:var(--cmp2)} .cmp-u.c3{border-color:var(--cmp3)} .cmp-u.c3 b{background:var(--cmp3)}
+.cmp-lin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+.mapa-cmp .cmp-res,.mapa-cmp .cmp-av{flex:1 1 150px;min-width:0;width:100%;border:0;background:none;padding:2px 0;text-align:left;font:600 13px/1.35 var(--f);color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+.mapa-cmp .cmp-av{color:var(--neg);text-decoration-color:currentColor;margin-top:4px}
+.article .mapa-cmp .cmp-dica{flex:1;min-width:0;margin:0;color:var(--muted);font-size:13px;line-height:1.35}
+.mapa-cmp .cmp-fim{flex:none;margin-left:auto}
+.mapa .cmp path.c0,.mapa .cmp path.c1,.mapa .cmp path.c2,.mapa .cmp path.c3,.mapa .cmp path.cc{stroke-width:1.6;vector-effect:non-scaling-stroke}
+.mapa .cmp path.c0{stroke:var(--cmp0)} .mapa .cmp path.c1{stroke:var(--cmp1)} .mapa .cmp path.c2{stroke:var(--cmp2)} .mapa .cmp path.c3{stroke:var(--cmp3)}
+.mapa .cmp path.cc{stroke:var(--ink);stroke-width:2.2}
+.mapa .cmp .bo.c0 .c{stroke:var(--cmp0);stroke-width:2.5} .mapa .cmp .bo.c1 .c{stroke:var(--cmp1);stroke-width:2.5} .mapa .cmp .bo.c2 .c{stroke:var(--cmp2);stroke-width:2.5} .mapa .cmp .bo.c3 .c{stroke:var(--cmp3);stroke-width:2.5}
+.mapa .cmp .bo.cc .c{stroke:var(--ink);stroke-width:3}
+.mapa-cmpl{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:0}
+.mapa-cmpl .cmp-r{position:absolute;box-sizing:border-box;border:2.5px solid var(--ink);border-radius:999px;box-shadow:0 0 0 2px var(--surface);animation:mpPulso 1.6s ease-in-out infinite}
+.mapa-cmpl .cmp-l{position:absolute;transform:translateY(-100%);display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--cmp0);color:#fff;font:800 11.5px/1 var(--fc);box-shadow:0 0 0 2px var(--surface)}
+.mapa-cmpl .cmp-l.c1{background:var(--cmp1)} .mapa-cmpl .cmp-l.c2{background:var(--cmp2)} .mapa-cmpl .cmp-l.c3{background:var(--cmp3)}
+@keyframes mpPulso{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.mapa-cmpl .cmp-r{animation:none}}
+.cmp-lista .cmp-u{margin-right:2px}
+.sheet .cmp-nota{background:var(--neg-bg);margin:0 0 10px}
 .orig{margin:0 0 14px} .orig-l,.orig-l ul{list-style:none;margin:0;padding:0} .orig-l ul{margin-left:8px;padding-left:12px;border-left:2px solid var(--line)}
 .orig-l .io{font-size:14.5px;padding:9px 0} .orig-l .io .v .tag{margin-left:6px;vertical-align:1px}
 .ov.festa{align-items:center;padding:16px}
@@ -1194,7 +1238,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.16';
+const APP_VERSION = '0.9.18';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -1457,6 +1501,7 @@ function migrateLearn(o) {
 }
 
 const NET = () => S().onboarded && S().offline === false;
+const semRede = () => S().offline ? 'offline' : S().offline == null ? 'escolha' : 'boasvindas';
 let netTimer = null, cloudTried = false;
 function netStart() {
   if (!NET()) return;
@@ -1577,7 +1622,7 @@ async function initCloud() {
 async function fetchT(url, ms = 8000) { const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms); try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r; } finally { clearTimeout(t); } }
 let priceBusy = false;
 async function refreshPrice(manual = false) {
-  if (!NET()) { if (manual) toast(S().offline ? 'Modo offline: informe a cotação manualmente.' : 'Escolha a conexão em Configurações › Conexão para o app buscar a cotação.'); return; }
+  if (!NET()) { if (manual) toast({ offline: 'Modo offline: informe a cotação manualmente.', escolha: 'Escolha a conexão em Configurações › Conexão para o app buscar a cotação.', boasvindas: 'O app busca a cotação depois das boas-vindas.' }[semRede()]); return; }
   if (priceBusy) return; priceBusy = true;
   const got = {}; let src = '';
   try { const j = await (await fetchT('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=brl,usd,eur')).json(); const b = j && j.bitcoin; if (b && b.brl) { got.BRL = b.brl; got.USD = b.usd; got.EUR = b.eur; src = 'CoinGecko'; } } catch (e) { }
@@ -2996,7 +3041,7 @@ const histDepth = () => { try { const s = history.state; return s && s.hb100 ? s
 function backLevels() {
   if (ui.locked) return 0;
   let n = ui.tab !== 'home' ? 1 : 0;
-  if (ui.page) n += 1 + ui.stack.length + (ui.page === 'mapa' && ui.mapaPop ? 1 : 0);
+  if (ui.page) n += 1 + ui.stack.length + (ui.page === 'mapa' && (ui.mapaPop || ui.mapaCmp) ? 1 : 0);
   if (ui.sheet && $('#ov .sheet-x')) n += (ui.sheet.back ? 2 : 1) + obExtra();
   return n;
 }
@@ -3012,6 +3057,7 @@ function histQueue() { if (hist.q) return; hist.q = true; queueMicrotask(() => {
 function goBack() {
   if (ui.sheet) { if (ui.sheet.kind === 'onboarding' && obExtra()) { obVai(1); return; } const x = $('#ov .sheet-x'), fn = x && ACT[x.dataset.act]; if (fn) fn(x); return; }
   if (ui.page === 'mapa' && ui.mapaPop) { mapaPopFecha(); return; }
+  if (ui.page === 'mapa' && ui.mapaCmp) { mapaCmpFim(); return; }
   if (ui.page) { ACT.back(); return; }
   if (ui.tab !== 'home') { ACT.tab({ dataset: { tab: 'home' } }); window.scrollTo(0, ui.tabTop.home || 0); }
 }
@@ -4438,31 +4484,81 @@ async function pinKey(k) {
 }
 
 
-const ob = { passo: 1, pin: false, tela1: true };
+const ob = { passo: 1, pin: false, tela1: true, bio: false };
+const BIO_SEM_INTERNET = false;
 function obAbre() {
-  ob.passo = 1; ob.pin = false; S().offline = null; sheetOnboarding();
+  ob.passo = 1; ob.pin = false; S().offline = false; sheetOnboarding();
 }
 function sheetOnboarding() {
   ob.tela1 = subtleOk();
-  if (!ob.tela1 || (ob.pin && S().pin)) ob.passo = 2;
+  if (!ob.tela1 || (ob.pin && S().pin && !bio.ok)) ob.passo = 2;
   ob.pin = false;
   openSheet('onboarding', obTela, { label: 'Boas-vindas', noClose: true, reopen: sheetOnboarding, x: { act: 'ob-go', v: 'explorar', label: 'Fechar e explorar o app' } });
 }
 const obTela = () => ob.passo === 2 ? obTela2() : obTela1();
 const obPasso = n => ob.tela1 ? `<p class="ob-passo">Passo ${n} de 2</p>` : '';
-const obPinOk = () => `<p class="ob-ok">${I.ok}<span>PIN criado. Seus registros ficam criptografados neste aparelho.</span></p>`;
+function obPinOk() {
+  const s = S(), soTrava = s.bio && cifrado() && !(cofre.chaves && cofre.chaves.bio);
+  return `<p class="ob-ok">${I.ok}<span>${!s.bio ? 'PIN criado. Seus registros ficam criptografados neste aparelho.'
+    : soTrava ? 'PIN e biometria ativos. Seus registros ficam criptografados neste aparelho e abrem com o PIN; aqui, a biometria só destrava o app já aberto.'
+    : 'PIN e biometria ativos. Seus registros ficam criptografados neste aparelho e abrem com a digital, o rosto ou o PIN.'}</span></p>`;
+}
+function obBioHTML() {
+  if (!bio.ok || S().bio) return `<button class="btn btn-p block" data-act="ob-passo" data-v="2">Continuar</button>`;
+  return `<span class="lbl ob-bio">Desbloqueio por biometria (opcional)</span>
+      <p class="ob-t">Abra o app com a digital ou o rosto do aparelho. O PIN continua valendo e abre o app sempre que a biometria não puder.</p>
+      <button class="btn btn-p block" data-act="ob-bio">Ativar a biometria</button>
+      <button class="btn btn-q block" data-act="ob-passo" data-v="2">Continuar sem biometria</button>
+      <p class="hint">Dá para ativar depois, em Configurações › Segurança.</p>`;
+}
 function obTela1() {
   return `${obPasso(1)}<img src="${LOGO}" alt="" width="64" style="display:block;margin:2px 0 10px"><h2 class="ob-h" tabindex="-1">Boas-vindas ao Hold&nbsp;BTC&nbsp;100</h2>
     <p class="sub">Um valor fixo em bitcoin todo mês, registrado aqui e guardado no longo prazo. Seus dados ficam neste aparelho, sem cadastro.</p>
-    <div class="ob-pin"><span class="lbl">Proteção com PIN (recomendado)</span>${S().pin ? `${obPinOk()}<button class="btn btn-p block" data-act="ob-passo" data-v="2">Continuar</button>`
+    <div class="ob-pin"><span class="lbl">Proteção com PIN (recomendado)</span>${S().pin ? obPinOk() + obBioHTML()
     : `<p class="ob-t">Com o PIN, seus registros ficam criptografados neste aparelho: sem ele, ninguém os abre, nem o app. Só números, quantos você quiser: quanto mais dígitos, mais difícil descobrir.</p>
       <p class="note">Se você esquecer o PIN, só dá para apagar os dados e restaurar um backup do app.</p>
       <button class="btn btn-p block" data-act="ob-pin">Criar um PIN</button>
       <button class="btn btn-q block" data-act="ob-passo" data-v="2">Continuar sem PIN</button>
       <p class="hint">É opcional: dá para criar depois, em Configurações › Segurança.</p>`}</div>`;
 }
+async function obBio() {
+  if (ob.bio || !S().pin || !bio.ok) return;
+  if (bioBetaPede()) return sheetBioBeta('ob1');
+  await obBioAtiva();
+}
+async function obBioAtiva() {
+  ob.bio = true; const b = $('#sheet-body [data-act="ob-bio"]'); if (b) b.disabled = true;
+  try { await bioRegister(); } finally { ob.bio = false; }
+  if (!ui.sheet || ui.sheet.kind !== 'onboarding' || ob.passo !== 1) return;
+  const c = $('#sheet-body'); if (!c) return; c.innerHTML = obTela();
+  const f = c.querySelector('.btn-p'); if (f) f.focus({ preventScroll: true });
+}
+
+const BIO_ATIVAR = new Set(['ob1', 'seg']);
+const bioBetaPede = () => !BIO_SEM_INTERNET && (S().offline === true || !navigator.onLine);
+const bioBetaSai = () => !BIO_SEM_INTERNET && !!S().bio;
+function sheetBioBeta(ctx) {
+  const ativar = BIO_ATIVAR.has(ctx), agora = ativar && !navigator.onLine ? 'Este aparelho está sem internet agora. ' : '';
+  openSheet('bio-beta', () => `<h2>Biometria sem internet</h2>
+    <p class="note bio-beta">Durante o beta, enquanto o app funciona como página da web, o desbloqueio por biometria não está disponível sem internet: sem conexão, só o PIN abre o app.</p>
+    <p class="sub">${agora}<b>Confirmar</b> deixa o app no modo 100% offline, sem a biometria; o PIN continua abrindo o app. <b>Ficar online</b> mantém a conexão Online ${ativar ? 'e ativa a biometria' : 'e a biometria ativa'}.</p>
+    <div class="btn-row"><button class="btn btn-p" data-act="bio-beta" data-v="ok" data-t="${ctx}">Confirmar</button><button class="btn btn-o" data-act="bio-beta" data-v="on" data-t="${ctx}">Ficar online</button></div>`, { label: 'Biometria sem internet' });
+}
+async function bioBeta(confirma, ctx) {
+  const s = S(), noOb = ctx === 'ob1' || ctx === 'ob2', antes = s.offline, tinhaBio = !!s.bio, volta = ui.sheet && ui.sheet.back;
+  s.offline = confirma;
+  if (confirma && tinhaBio) { s.bio = null; if (cofre.chaves) cofre.chaves = { pin: cofre.chaves.pin }; }
+  if (!noOb && s.offline !== antes) { setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); } render(); }
+  if (s.offline !== antes && !noOb || confirma && tinhaBio) save();
+  if (confirma && ctx === 'ob1') ob.passo = 2;
+  closeSheet(true);
+  if (volta) { ui.stillNext = true; volta.open(); const sh = $('#ov .sheet'); if (sh) sh.scrollTop = confirma && ctx === 'ob1' ? 0 : volta.top; }
+  if (confirma) return toast('Modo 100% offline: sem a biometria, o PIN abre o app.');
+  if (ctx === 'ob1') await obBioAtiva(); else if (ctx === 'seg') await bioRegister();
+  else if (!noOb && antes == null) toast('Online: o app passa a buscar a cotação e as taxas da rede sozinho.');
+}
 function obTela2() {
-  const s = S(), net = s.offline == null ? '' : s.offline ? 'off' : 'on';
+  const s = S(), net = s.offline ? 'off' : 'on';
   const seg = (k, v, ops) => `<div class="seg seg-s" role="group" aria-labelledby="ob-l-${k}">${ops.map(([x, l]) => `<button class="${v === x ? 'on' : ''}" data-act="ob-${k}" data-v="${x}" aria-pressed="${v === x}">${l}</button>`).join('')}</div>`;
   return `${obPasso(2)}${ob.tela1 ? '' : `<img src="${LOGO}" alt="" width="64" style="display:block;margin:2px 0 10px">`}<h2 class="ob-h" tabindex="-1">${ob.tela1 ? 'Preferências' : 'Boas-vindas ao Hold&nbsp;BTC&nbsp;100'}</h2>
     <p class="sub">Como ver os valores e se o app usa a internet. Tudo muda depois, em Configurações.</p>
@@ -4479,8 +4575,7 @@ function obTela2() {
     <button class="btn btn-p block ob-explorar" data-act="ob-go" data-v="explorar">Começar a explorar o aplicativo</button>`;
 }
 function netHint(off) {
-  if (off == null) return 'Escolha uma. Até você escolher, o app não usa a internet; dá para decidir depois, em Configurações › Conexão.';
-  return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `O app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`;
+  return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `Depois das boas-vindas, o app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`;
 }
 function obVai(n) {
   if (!ui.sheet || ui.sheet.kind !== 'onboarding') return;
@@ -4645,7 +4740,7 @@ const ACT = {
   'sim-cur': el => { ui.sim.c = el.dataset.c; render(); },
   'pin-set': () => sheetPin('set'), 'pin-change': () => sheetPin('change'), 'pin-remove': () => sheetPin('remove'), 'save-pin': savePin,
   'toggle-cifra': sheetCifra, 'save-cifra': saveCifra,
-  'toggle-bio': () => { if (S().bio) { S().bio = null; if (cofre.chaves) cofre.chaves = { pin: cofre.chaves.pin }; save(); refreshSheet(); toast('Biometria desativada'); } else bioRegister(); },
+  'toggle-bio': () => { if (S().bio) { S().bio = null; if (cofre.chaves) cofre.chaves = { pin: cofre.chaves.pin }; save(); refreshSheet(); toast('Biometria desativada'); } else if (bioBetaPede()) sheetBioBeta('seg'); else bioRegister(); },
   'pin-key': el => pinKey(el.dataset.k),
   'pin-del': () => { pinBuf = pinBuf.slice(0, -1); $$('#pin-dots i').forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); },
   'pin-bio': tryBio,
@@ -4653,16 +4748,24 @@ const ACT = {
   'ob-passo': el => obVai(+el.dataset.v),
   'ob-cur': el => { if (state.aportes.length) return; S().currency = el.dataset.v; obMarca(el); },
   'ob-unit': el => { S().unit = el.dataset.v; obMarca(el); },
-  'ob-net': el => { S().offline = el.dataset.v === 'off'; obMarca(el); const h = $('#ob-net-h'); if (h) h.textContent = netHint(S().offline); },
+  'ob-net': el => {
+    const off = el.dataset.v === 'off';
+    if (off && !S().offline && bioBetaSai()) return sheetBioBeta('ob2');
+    S().offline = off; obMarca(el); const h = $('#ob-net-h'); if (h) h.textContent = netHint(off);
+  },
   'ob-pin': () => { ob.pin = true; sheetPin('set'); },
+  'ob-bio': () => obBio(),
+  'bio-beta': el => bioBeta(el.dataset.v === 'ok', el.dataset.t),
   'ob-import': () => sheetImport(),
   'ob-go': async () => {
     if (await obConclui()) return;
     closeSheet(true); ui.tab = 'home'; ui.page = null; render();
     toast('Explore à vontade. Para registrar o primeiro aporte, toque no + da barra de baixo.');
   },
-  'toggle-offline': () => { const s = S(); s.offline = !s.offline; save(); setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); } render(); refreshSheet(); toast(s.offline ? 'Modo 100% offline ligado: nenhuma conexão com a internet.' : 'Modo online: a cotação volta a ser buscada sozinha.'); },
+  'toggle-offline': () => { const s = S(); if (!s.offline && bioBetaSai()) return sheetBioBeta('con');
+    s.offline = !s.offline; save(); setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); } render(); refreshSheet(); toast(s.offline ? 'Modo 100% offline ligado: nenhuma conexão com a internet.' : 'Modo online: a cotação volta a ser buscada sozinha.'); },
   'net-escolhe': el => {
+    if (el.dataset.v === 'off' && bioBetaSai()) return sheetBioBeta('con');
     const s = S(); s.offline = el.dataset.v === 'off'; save(); setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); }
     render(); refreshSheet(); toast(s.offline ? 'Modo 100% offline: o app não se conecta à internet.' : 'Online: o app passa a buscar a cotação e as taxas da rede sozinho.');
   },
@@ -5761,6 +5864,7 @@ function mapaGrafo() {
   const LV = exLivro(), bal = new Map(), gb = k => bal.get(k) || 0, rios = new Map();
   const rioDe = (k, i) => { let r = rios.get(k); if (!r) { r = { k, nome: LV.nome(k), cnpj: LV.cnpj(k), i0: i, cols: [], nSaq: 0, maxNo: 0, maxV: 0 }; rios.set(k, r); } if (r.cols[r.cols.length - 1] !== i) r.cols.push(i); return r; };
   cols.forEach((c, i) => {
+    c.ci = i;
     c.exIn = 0; c.exOut = 0; c.A = 0; c.V = 0; c.S = 0; c.F = 0; c.D = 0;
     const reg = c.t === 'aportes' ? c.aps[0] : c.t === 'venda' ? c.a : c.t === 'saque' ? c.w : null;
     if (reg && LV.de.has(reg)) { c.k = LV.de.get(reg); c.R = rioDe(c.k, i); c.exIn = gb(c.k); }
@@ -5898,7 +6002,7 @@ function mapaGrafo() {
   const bolhas = [];
   const bolha = (cx, cy, h, w, cls, kk, rot, exato, extra = '') => {
     const a = exato ? h : Math.max(h + 4, CAP), t = Math.max(a, 26);
-    bolhas.push({ cx, cy, a, w });
+    bolhas.push({ cx, cy, a, w, k: kk });
     camada.bolha.push(`<g class="el bo an ${cls}" data-a="${kk}" data-b="${kk}" data-act="mapa-b" data-k="${kk}" tabindex="-1" role="button" aria-label="${esc(rot)}"><rect class="alvo" x="${mapaN(cx - 13)}" y="${mapaN(cy - t / 2)}" width="26" height="${mapaN(t)}"/><rect class="c" x="${mapaN(cx - w / 2)}" y="${mapaN(cy - a / 2)}" width="${w}" height="${mapaN(a)}" rx="${mapaN(Math.min(w, a) / 2)}" ry="${mapaN(Math.min(w, a) / 2)}"/>${extra}</g>`);
   };
   const taxa = (x0, y0, kk) => camada.topo.push(`<path class="el tf" d="M${mapaN(x0)} ${mapaN(y0)}C${mapaN(x0 + 9)} ${mapaN(y0)} ${mapaN(x0 + 12)} ${mapaN(y0 + 6)} ${mapaN(x0 + 13)} ${mapaN(y0 + 16)}" data-a="${kk}" data-b="${kk}"/><ellipse class="el tp" cx="${mapaN(x0 + 13)}" cy="${mapaN(y0 + 18.5)}" rx="2.3" ry="2.3" data-a="${kk}" data-b="${kk}"/>`);
@@ -6083,9 +6187,12 @@ function mapaLinhagem(k) {
 function mapaFoco() {
   const M = ui.mapa, svg = $('#mapa-svg'); if (!M || !svg) return;
   if (!M.els) M.els = [...svg.querySelectorAll('[data-a]')].map(el => [el, el.dataset.a, el.dataset.b, el.dataset.k || '', el.classList.contains('an')]);
+  if (ui.mapaCmp && M.cmp) { mapaCmpPinta(); return; }
+  const saiCmp = svg.classList.contains('cmp'); if (saiCmp) { svg.classList.remove('cmp'); mapaCmpSobre(M.esc || { sx: 1, sy: 1 }); }
   const k = ui.mapaSel, lv = k && M.nos.has(k) ? mapaLinhagem(k) : null;
   M.lv = lv; svg.classList.toggle('foco', !!lv);
   for (const [el, a, b, kk, an] of M.els) {
+    if (saiCmp) el.classList.remove('cc', ...CMP_CLS);
     const l = lv ? Math.min(lv.get(a) || 0, lv.get(b) || 0) : 0;
     el.classList.toggle('l2', l === 2); el.classList.toggle('l1', l === 1);
     if (an) { const s = !!lv && kk === k; el.classList.toggle('sel', s); el.setAttribute('aria-pressed', String(s)); }
@@ -6120,20 +6227,35 @@ function mapaLimpa() {
   if (ui.mapaPop) mapaPopFecha();
   ui.mapaSel = null; mapaFoco(); mapaVoz('Destaque limpo.');
 }
-function mapaPopAbre() { if (!ui.mapaSel) return; ui.mapaPop = true; mapaPopMostra(); histQueue(); mapaVoz('Detalhes abertos.'); }
+function mapaPopAbre() { if (!ui.mapaSel) return; ui.mapaPop = true; mapaPopEspaco(); mapaPopMostra(); histQueue(); mapaVoz('Detalhes abertos.'); }
+
+const POP_ALT = 0.6;
+function mapaPopEspaco() {
+  const r = $('#mapa-rola'), a = mapaAncora(ui.mapaSel); if (!r || !a) return;
+  const b = a.getBoundingClientRect(), v = r.getBoundingClientRect(), vh = Math.max(0, r.clientHeight - MAPA.AX), quer = POP_ALT * vh + 26;
+  if (b.bottom < v.top || b.top > v.top + vh) return;
+  const cima = b.top - v.top, baixo = vh - (b.bottom - v.top); if (Math.max(cima, baixo) >= quer) return;
+  r.scrollTop += cima + (b.bottom - b.top) / 2 < vh / 2 ? (b.bottom - v.top) - (vh - quer) : cima - quer;
+  ui.mapaY = r.scrollTop;
+}
 function mapaPopMostra() {
   const p = $('#mapa-pop'); if (!p) return;
   const h = mapaPopHTML(ui.mapaSel); if (!h) { ui.mapaPop = false; p.hidden = true; return; }
-  p.innerHTML = h; p.hidden = false; mapaPopPos();
+  const outro = p.dataset.k !== ui.mapaSel; p.dataset.k = ui.mapaSel;
+  p.innerHTML = h; p.hidden = false; if (outro) p.scrollTop = 0;
+  mapaPopPos();
 }
-function mapaPopFecha() { ui.mapaPop = false; const p = $('#mapa-pop'); if (p) { p.hidden = true; p.innerHTML = ''; } histQueue(); }
+function mapaPopFecha() { ui.mapaPop = false; const p = $('#mapa-pop'); if (p) { p.hidden = true; p.innerHTML = ''; p.scrollTop = 0; delete p.dataset.k; } histQueue(); }
 function mapaPopPos() {
   const p = $('#mapa-pop'), palco = $('.mapa-palco'), r = $('#mapa-rola'), a = mapaAncora(ui.mapaSel); if (!p || p.hidden || !palco || !r || !a) return;
-  const b = a.getBoundingClientRect(), q = palco.getBoundingClientRect(), v = r.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+  const b = a.getBoundingClientRect(), q = palco.getBoundingClientRect(), v = r.getBoundingClientRect();
   const e = Math.max(b.left, v.left), d = Math.min(b.right, v.left + r.clientWidth), t = Math.max(b.top, v.top), u = Math.min(b.bottom, v.top + Math.max(0, r.clientHeight - MAPA.AX));
   const vis = e < d && t < u; p.style.visibility = vis ? '' : 'hidden'; if (!vis) return;
   const W = palco.clientWidth, H = palco.clientHeight, cx = (e + d) / 2 - q.left, topo = t - q.top, pe = u - q.top;
-  const x = Math.max(6, Math.min(W - w - 6, cx - w / 2)), y = Math.max(6, Math.min(H - h - 6, (topo + pe) / 2 > H / 2 ? topo - h - 10 : pe + 10));
+  const cima = topo - 16, baixo = H - pe - 16, desce = baixo >= cima;
+  p.style.maxHeight = Math.max(140, Math.floor(Math.min(POP_ALT * H, desce ? baixo : cima))) + 'px';
+  const w2 = p.offsetWidth, h2 = p.offsetHeight;
+  const x = Math.max(6, Math.min(W - w2 - 6, cx - w2 / 2)), y = Math.max(6, Math.min(H - h2 - 6, desce ? pe + 10 : topo - h2 - 10));
   p.style.left = Math.round(x) + 'px'; p.style.top = Math.round(y) + 'px';
 }
 
@@ -6168,9 +6290,10 @@ function mapaPopHTML(k) {
     const u = n.v.u, sp = u.spendId ? byId(state.spends, u.spendId) : null, dif = kycDifs().some(x => x.id === u.id), nome = u.label || (addrById(u.address) || {}).label || '';
     const gasto = !u.spent ? 'Ainda não foi gasto' : sp ? `Gasto em ${fmtDate(sp.date)} · <button class="link-btn small" data-act="open-tx" data-id="${sp.id}">${esc(sp.saleId ? 'Venda pela carteira' : txKind(sp))}</button>` : `Gasto em ${fmtDate(u.spentAt || u.date)}, sem a transação registrada`;
     const tx = u.origin === 'tx' && u.txId && byId(state.spends, u.txId) ? u.txId : sp ? sp.id : '';
+    const cmp = [...M.nos.keys()].some(x => x[0] === 'u' && x !== k);
     return `<p class="mp-t"><b>${AMT(u.sats)}</b> ${tag(u.kyc)}</p>${lin(esc(walletName(u.wallet)) + (nome ? ' · ' + esc(nome) : ''))}${lin(`Nasceu em ${fmtDate(u.date)} · ${esc(utxoSource(u).t)}`)}${lin(gasto)}
       ${dif ? '<p class="mp-av">O KYC deste UTXO não acompanhou o das entradas da transação que o criou.</p>' : ''}
-      <div class="mp-bt">${bt('edit-utxo', u.id, 'Abrir UTXO')}${tx ? bt('open-tx', tx, 'Ver transação') : ''}${dif ? bt('mapa-kyc', '', 'Corrigir o KYC', true) : ''}</div>`;
+      <div class="mp-bt">${bt('edit-utxo', u.id, 'Abrir UTXO')}${tx ? bt('open-tx', tx, 'Ver transação') : ''}${dif ? bt('mapa-kyc', '', 'Corrigir o KYC', true) : ''}${cmp ? bt('mapa-cmp', '', 'Comparar UTXOs') : ''}</div>${mapaCard(k, 'up')}`;
   }
   if (n.tp === 't') {
     const c = n.c, sp = c.sp, sv = saidaVenda(sp), own = sp.outputs.filter(o => o.kind === 'own');
@@ -6188,7 +6311,7 @@ function mapaPopHTML(k) {
   const cor = R => R ? lin(`${esc(R.nome)}${R.cnpj ? ` · CNPJ ${esc(cnpjFmt(R.cnpj))}` : ''}`) : '';
   if (n.tp === 'a') {
     const c = n.c, a = c.aps[0];
-    return `<p class="mp-t"><b>${AMT(c.A)}</b> ${tag(true)}</p>${lin(`Aporte em ${fmtDate(c.d)}${a && a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${lin(`Saldo da corretora depois dele: ${AMT(c.exOut)}`)}${mapaLinTxt(k)}${lin('A corretora tem o seu cadastro: o saldo dela tem KYC.')}${a ? `<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir aporte')}</div>` : ''}`;
+    return `<p class="mp-t"><b>${AMT(c.A)}</b> ${tag(true)}</p>${lin(`Aporte em ${fmtDate(c.d)}${a && a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${lin(`Saldo da corretora depois dele: ${AMT(c.exOut)}`)}${mapaLinTxt(k)}${lin('A corretora tem o seu cadastro: o saldo dela tem KYC.')}${a ? `<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir aporte')}</div>` : ''}${mapaCard(k, 'dn')}`;
   }
   if (n.tp === 'r') {
     const g = n.g;
@@ -6203,6 +6326,195 @@ function mapaPopHTML(k) {
     return `<p class="mp-t"><b>${AMT(a.sats)}</b></p>${lin(`Venda em ${fmtDate(a.date)}${a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${c.chute ? `<p class="mp-av">A venda não diz a corretora: ela saiu da ${esc(c.R.nome)}, a de mais saldo nessa data.</p>` : ''}${mapaLinTxt(k)}<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir venda')}</div>`;
   }
   return '';
+}
+
+function mapaCaminho(k, lado) {
+  const M = ui.mapa, adj = lado === 'up' ? M.up : M.dn, vistos = new Set([k]), fila = [k];
+  while (fila.length) { const n = fila.pop(); for (const [to, fraca] of adj.get(n) || []) if (!fraca && !vistos.has(to)) { vistos.add(to); fila.push(to); } }
+  vistos.delete(k);
+  return [...vistos].filter(n => n[0] !== 'r' && M.nos.has(n));
+}
+const MP_PLURAL = { 'Venda pela carteira': 'vendas pela carteira', 'Para a corretora': 'envios para a corretora', 'Envio': 'envios', 'Consolidação': 'consolidações', 'Consolidação para outra carteira': 'consolidações para outra carteira', 'Transferência entre carteiras': 'transferências entre carteiras', 'Movimentação entre endereços': 'movimentações entre endereços', 'Recebido de terceiros': 'recebidos de terceiros', 'Aporte direto na carteira': 'aportes diretos na carteira', 'Compra de terceiros (valor pago)': 'compras de terceiros (valor pago)' };
+function mapaOp(no, lado) {
+  const M = ui.mapa, x = M.nos.get(no); if (!x) return null;
+  const onde = x.c && x.c.R ? x.c.R.nome : '';
+  if (x.tp === 'a') return { no, ci: x.c.ci, o: 0, d: x.c.d, um: `Aporte na ${onde}`, varios: `aportes na ${onde}`, s: x.c.A, act: 'edit-aporte', id: x.c.aps[0].id };
+  if (x.tp === 'v') return { no, ci: x.c.ci, o: 1, d: x.c.d, um: `Venda na ${onde}`, varios: `vendas na ${onde}`, s: x.c.V, act: 'edit-aporte', id: x.c.a.id };
+  if (x.tp === 'w') return { no, ci: x.c.ci, o: 2, d: x.c.d, um: `Saque da ${onde}`, varios: `saques da ${onde}`, s: x.c.S, act: 'edit-saque', id: x.c.w.id };
+  if (x.tp === 't') { const sp = x.c.sp, t = sp.saleId ? 'Venda pela carteira' : txKind(sp); return { no, ci: x.c.ci, o: 4, d: x.c.d, um: t, varios: MP_PLURAL[t] || t.toLowerCase(), s: x.c.ins.reduce((z, v) => z + v.u.sats, 0), act: 'open-tx', id: sp.id }; }
+  if (x.tp === 'u') {
+    const v = x.v, u = v.u;
+    if (lado === 'up' && (M.up.get(no) || []).some(([, fraca]) => !fraca)) return null;
+    if (lado === 'dn' && u.spent) return null;
+    const src = utxoSource(u).t, t = lado === 'dn' ? `UTXO em ${walletName(u.wallet)}` : src === 'De terceiros' ? 'Recebido de terceiros' : src;
+    return { no, ci: v.b + 0.5, o: 3, d: u.date, um: t, varios: lado === 'dn' ? `UTXOs em ${walletName(u.wallet)}` : MP_PLURAL[t] || t.toLowerCase(), s: u.sats, act: 'edit-utxo', id: u.id };
+  }
+  return null;
+}
+const mapaOps = (k, lado) => mapaCaminho(k, lado).map(n => mapaOp(n, lado)).filter(Boolean).sort((p, q) => p.ci - q.ci || p.o - q.o);
+const mapaPer = (d0, d1) => d0 === d1 ? fmtDate(d0) : `${fmtDate(d0)} a ${fmtDate(d1)}`;
+function mapaCadeia(ops, lado, fim) {
+  const elos = [];
+  for (const o of ops) { const e = elos[elos.length - 1]; if (e && e.um === o.um) { e.n++; e.d1 = o.d; } else elos.push({ um: o.um, varios: o.varios, n: 1, d0: o.d, d1: o.d }); }
+  let lis = elos.map(e => `<li>${e.n === 1 ? esc(e.um) : `${e.n} ${esc(e.varios)}`}<small>${mapaPer(e.d0, e.d1)}</small></li>`);
+  if (lis.length > 7) lis = [...lis.slice(0, 3), `<li class="mp-meio">mais ${lis.length - 6} etapas</li>`, ...lis.slice(-3)];
+  const eu = `<li class="eu">${lado === 'up' ? 'Este UTXO' : 'Este aporte'}</li>`, todos = lado === 'up' ? [...lis, eu] : [eu, ...lis, ...(fim ? [fim] : [])];
+  return `<ol class="mp-cam">${todos.join('<li class="sep" aria-hidden="true">→</li>')}</ol>`;
+}
+function mapaSemOrigem(u, R = lotes(), memo = new Map()) {
+  if (memo.has(u.id)) return memo.get(u.id); memo.set(u.id, { t: 0, l: 0 });
+  const r = { t: 0, l: 0 };
+  if (u.origin === 'tx') {
+    const sp = byId(state.spends, u.txId), out = sp && sp.outputs.find(o => o.kind === 'own' && o.utxo === u.id), tot = sp ? sp.outputs.reduce((t, o) => t + (o.sats || 0), 0) : 0;
+    if (out && tot > 0) for (const id of sp.inputs) { const x = byId(state.utxos, id); if (!x) continue; const y = mapaSemOrigem(x, R, memo); r.t += y.t * (out.sats || 0) / tot; r.l += y.l * (out.sats || 0) / tot; }
+  } else if (u.origin === 'saque') { const w = byId(state.saques, u.saqueId), Sd = w && R.saida.get(w); if (Sd && Sd.tot > 0) r.l = Sd.falta * u.sats / Sd.tot; }
+  else if (u.origin !== 'aporte') r.t = u.sats;
+  memo.set(u.id, r); return r;
+}
+function mapaCardPreco(k) {
+  const M = ui.mapa, n = M.nos.get(k), h = '<h4 class="mp-h">Preço médio de compra</h4>';
+  if (n.tp === 'a') {
+    const a = n.c.aps[0]; if (!a || !(a.sats > 0) || !(a.fiat > 0)) return '';
+    const av = apV(a);
+    return `${h}<p><b>${MV(av.fiat / a.sats * 1e8, 0)}</b> por BTC, com a taxa${a.price > 0 ? ` (cotação de ${priv(fmtV(av.price, 0))})` : ''}.</p>`;
+  }
+  const R = lotes(), u = n.v.u, x = lotesCusto(R).utxo(u), ss = [...x.ap.values()], sAp = ss.reduce((t, s) => t + s, 0), nAp = ss.filter(s => s > 0.5).length, sem = mapaSemOrigem(u, R);
+  const fora = [sem.t > 0.5 ? `${AMT(sem.t)} de terceiros, sem custo informado` : '', sem.l > 0.5 ? `${AMT(sem.l)} sem aporte registrado (o saque passou do saldo da corretora)` : ''].filter(Boolean);
+  if (sAp > 0.5) return `${h}<p><b>${MV(x.v / sAp * 1e8, 0)}</b> por BTC, ${nAp === 1 ? 'do aporte de origem' : `dos ${nAp} aportes de origem`}, pelos lotes${fora.length ? `; ficam de fora ${fora.join(' e ')}` : ''}.</p><p class="mp-n">Custo deste UTXO pelos lotes: ${MV(x.v)}, com as taxas. Só para ver: o IR usa o custo médio.</p>`;
+  return `${h}<p>${sem.t > 0.5 || u.origin === 'externo' ? 'Sem custo informado (terceiros).' : 'Sem aporte de origem registrado.'}</p>`;
+}
+function mapaCard(k, lado) {
+  const M = ui.mapa, n = M.nos.get(k); if (!n) return '';
+  const ops = mapaOps(k, lado), d = lado === 'dn' ? M.lin.destinos.get(k) : null;
+  const resto = d && d.resto >= 0.5 ? `<li>Ainda na corretora<small>${AMT(d.resto)}</small></li>` : '';
+  const cam = ops.length || resto ? mapaCadeia(ops, lado, resto) : `<p>${lado === 'up' ? `${esc(n.tp === 'u' ? utxoSource(n.v.u).t : '')}: o caminho dele começa aqui no mapa.` : 'Ainda não saiu nada dele: está todo na corretora.'}</p>`;
+  const eu = n.tp === 'u' ? { ci: n.v.b + 0.5, o: 3, d: n.v.u.date, eu: 'Este UTXO', s: n.v.u.sats } : { ci: n.c.ci, o: 0, d: n.c.d, eu: 'Este aporte', s: n.c.A };
+  const todos = [...(lado === 'up' ? ops : mapaOps(k, 'up')), eu, ...(lado === 'dn' ? ops : mapaOps(k, 'dn'))].sort((p, q) => p.ci - q.ci || p.o - q.o || (p.eu ? 1 : 0) - (q.eu ? 1 : 0));
+  const MAX = 40, li = o => o.eu ? `<li class="eu"><span class="k">${o.eu}<small>${fmtDate(o.d)}</small></span><span class="v">${AMT(o.s)}</span></li>`
+    : `<li><button class="io" data-act="${o.act}" data-id="${o.id}"><span class="k">${esc(o.um)}<small>${fmtDate(o.d)}</small></span><span class="v">${AMT(o.s)}</span></button></li>`;
+  const hist = todos.length > 1 ? `<h4 class="mp-h">Histórico de operações</h4><ol class="mp-hist">${todos.slice(0, MAX).map(li).join('')}</ol>${todos.length > MAX ? `<p class="mp-n">E mais ${todos.length - MAX} operações.</p>` : ''}` : '';
+  return `<h4 class="mp-h">Caminho no mapa</h4>${cam}${mapaCardPreco(k)}${hist}`;
+}
+
+
+const CMP_MAX = 4, CMP_L = 'ABCD', CMP_CLS = ['c0', 'c1', 'c2', 'c3'];
+function mapaAncestrais(k) {
+  const M = ui.mapa, nv = new Set([k]), fila = [k];
+  while (fila.length) { const n = fila.pop(); for (const [to, fraca, via] of M.up.get(n) || []) if (!fraca) { if (!nv.has(to)) { nv.add(to); fila.push(to); } if (via) for (const g of via) nv.add(g); } }
+  return nv;
+}
+function mapaCmpCalc() {
+  const ks = ui.mapaCmp, sets = ks.map(mapaAncestrais), quem = new Map();
+  sets.forEach((st, i) => { for (const n of st) { if (!quem.has(n)) quem.set(n, []); quem.get(n).push(i); } });
+  const comuns = [...quem].filter(([, is]) => is.length > 1).map(([n, is]) => ({ n, is }));
+  return { ks, sets, comuns };
+}
+const cmpLista = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}`;
+const cmpQtd = (n, um, varios) => n === 1 ? `1 ${um}` : `${n} ${varios}`;
+function mapaCmpNo(n) {
+  const M = ui.mapa, x = M.nos.get(n); if (!x) return '';
+  if (x.tp === 't') return `pela ${(x.c.sp.saleId ? 'venda pela carteira' : txKind(x.c.sp)).toLowerCase()} de ${fmtDate(x.c.d)}`;
+  if (x.tp === 'u') return `pelo UTXO de ${fmtDate(x.v.u.date)}`;
+  if (x.tp === 'w') return `pelo saque de ${fmtDate(x.c.d)} da ${x.c.R.nome}`;
+  if (x.tp === 'a') return `pelo aporte de ${fmtDate(x.c.d)} na ${x.c.R.nome}`;
+  return '';
+}
+function mapaCmpKyc(C) {
+  const M = ui.mapa, us = C.ks.map(k => M.nos.get(k).v.u), av = [];
+  const com = [], sem = []; us.forEach((u, i) => (u.kyc ? com : sem).push(i));
+  if (com.length && sem.length) av.push(`KYC misturado: ${cmpLista(com.map(i => CMP_L[i]))} ${com.length === 1 ? 'tem' : 'têm'} KYC e ${cmpLista(sem.map(i => CMP_L[i]))} não. Gastar juntos liga ${sem.length === 1 ? 'o sem KYC' : 'os sem KYC'} ao seu cadastro.`);
+  for (const j of sem) for (const i of com) {
+    if (C.sets[i].has(C.ks[j])) { av.push(`${CMP_L[j]} (sem KYC) está no caminho de ${CMP_L[i]} (com KYC): os dois já estão ligados na blockchain.`); continue; }
+    if (C.sets[j].has(C.ks[i])) { av.push(`${CMP_L[i]} (com KYC) está no caminho de ${CMP_L[j]} (sem KYC): os dois já estão ligados na blockchain.`); continue; }
+    const ord = n => n[0] === 't' ? 0 : n[0] === 'u' ? 1 : 2, liga = [...C.sets[j]].filter(n => n[0] !== 'r' && n !== C.ks[j] && C.sets[i].has(n)).sort((p, q) => ord(p) - ord(q))[0];
+    if (!liga) continue;
+    av.push(liga[0] === 't' || liga[0] === 'u' ? `${CMP_L[j]} (sem KYC) já está ligado a ${CMP_L[i]} (com KYC) na blockchain, ${mapaCmpNo(liga)}.` : `${CMP_L[j]} (sem KYC) tem origem em comum com ${CMP_L[i]} (com KYC), ${mapaCmpNo(liga)}.`);
+  }
+  C.sets.forEach((st, i) => { const mx = [...st].find(n => n[0] === 't' && M.nos.get(n).c.mix); if (mx) av.push(`${CMP_L[i]} vem de uma mistura de KYC, ${mapaCmpNo(mx)}.`); });
+  return av;
+}
+function mapaCmpResumo(C) {
+  const g = { a: 0, w: 0, t: 0, u: 0 }, rios = new Set(), M = ui.mapa;
+  for (const { n } of C.comuns) { if (n[0] === 'r') rios.add(M.nos.get(n).R.nome); else if (g[n[0]] != null) g[n[0]]++; }
+  const ps = [g.a && cmpQtd(g.a, 'aporte de origem', 'aportes de origem'), g.w && cmpQtd(g.w, 'saque', 'saques'), g.t && cmpQtd(g.t, 'transação', 'transações'), g.u && cmpQtd(g.u, 'UTXO', 'UTXOs')].filter(Boolean);
+  const rio = rios.size ? `${ps.length ? '; ' : ''}${rios.size === 1 ? 'o mesmo rio' : 'os mesmos rios'}: ${cmpLista([...rios])}` : '';
+  return ps.length || rio ? `Em comum: ${cmpLista(ps)}${rio}` : 'Nada em comum: nenhum aporte, saque, transação ou rio de corretora';
+}
+function mapaCmpBarraHTML() {
+  const M = ui.mapa, C = M && M.cmp; if (!C) return '';
+  const us = C.ks.map((k, i) => { const u = M.nos.get(k).v.u; return `<span class="cmp-u c${i}"><b>${CMP_L[i]}</b>${AMT(u.sats)}${u.kyc ? '' : ' · sem KYC'}</span>`; }).join('');
+  const av = C.ks.length > 1 ? mapaCmpKyc(C) : [];
+  const res = C.ks.length < 2 ? '<p class="cmp-dica">Toque em outros UTXOs no mapa para comparar com o A.</p>' : `<button class="cmp-res" data-act="mapa-cmp-ver">${esc(mapaCmpResumo(C))}</button>`;
+  return `<div class="cmp-us">${us}</div><div class="cmp-lin">${res}<button class="btn btn-q btn-s cmp-fim" data-act="mapa-cmp-fim">Encerrar comparação</button></div>${av.length ? `<button class="cmp-av" data-act="mapa-cmp-ver">${esc(av.length > 1 ? `${av[0]} (e mais ${av.length - 1} ${av.length === 2 ? 'alerta' : 'alertas'})` : av[0])}</button>` : ''}`;
+}
+function mapaCmpPinta() {
+  const M = ui.mapa, svg = $('#mapa-svg'), C = M && M.cmp; if (!svg || !C) return;
+  if (!M.els) M.els = [...svg.querySelectorAll('[data-a]')].map(el => [el, el.dataset.a, el.dataset.b, el.dataset.k || '', el.classList.contains('an')]);
+  svg.classList.add('foco', 'cmp'); M.lv = null;
+  for (const [el, a, b, kk, an] of M.els) {
+    let n = 0, j = -1;
+    C.sets.forEach((st, i) => { if (st.has(a) && st.has(b)) { n++; j = i; } });
+    el.classList.toggle('l2', n > 0); el.classList.remove('l1'); el.classList.toggle('cc', n > 1);
+    CMP_CLS.forEach((c, i) => el.classList.toggle(c, n === 1 && i === j));
+    if (an) { const s = C.ks.includes(kk); el.classList.toggle('sel', s); el.setAttribute('aria-pressed', String(s)); }
+  }
+  mapaCmpSobre(M.esc || { sx: 1, sy: 1 });
+}
+function mapaCmpSobre(e) {
+  const M = ui.mapa, o = $('#mapa-cmpl'), C = M && M.cmp; if (!o) return; if (!C) { o.innerHTML = ''; return; }
+  const bo = new Map(M.bolhas.map(b => [b.k, b])), px = v => mapaN(v) + 'px';
+  const anel = n => { const x = M.nos.get(n), b = bo.get(n); if (!x) return ''; const w = b ? Math.max(24, Math.min(b.w, Math.max(4, b.w * e.sx)) + 12) : 24, h = b ? Math.max(24, b.a * e.sy + 12) : 24; return `<i class="cmp-r" style="left:${px(x.x * e.sx - w / 2)};top:${px(x.y * e.sy - h / 2)};width:${px(w)};height:${px(h)}"></i>`; };
+  const letra = (k, i) => { const x = M.nos.get(k), b = bo.get(k); if (!x) return ''; const hh = b ? b.a * e.sy / 2 : 6; return `<span class="cmp-l c${i}" style="left:${px(x.x * e.sx + 5)};top:${px(x.y * e.sy - hh - 3)}">${CMP_L[i]}</span>`; };
+  o.innerHTML = C.comuns.filter(z => z.n[0] !== 'r').map(z => anel(z.n)).join('') + C.ks.map(letra).join('');
+}
+function mapaReMede() { const M = ui.mapa; if (!M || !M.fit || !$('#mapa-rola')) return; const fit = ui.mapaZ.fit; mapaMede(); mapaZoom(fit ? M.fit.u : ui.mapaZ.u); }
+function mapaCmpAtualiza() {
+  const M = ui.mapa; if (!M || !ui.mapaCmp) return;
+  M.cmp = mapaCmpCalc(); mapaCmpPinta();
+  const bar = $('#mapa-cmp'), art = $('.article.mapa'); if (bar) { bar.innerHTML = mapaCmpBarraHTML(); bar.hidden = false; } if (art) art.classList.add('cmp-on');
+  mapaReMede();
+}
+function mapaCmpAbre() {
+  const k = ui.mapaSel; if (!k || k[0] !== 'u' || !ui.mapa || !ui.mapa.nos.has(k)) return;
+  ui.mapaPop = false; const p = $('#mapa-pop'); if (p) { p.hidden = true; p.innerHTML = ''; }
+  ui.mapaCmp = [k]; mapaCmpAtualiza(); histQueue();
+  mapaVoz('Comparação aberta, com este UTXO como A. Toque em outros UTXOs para comparar.');
+}
+function mapaCmpFim() {
+  if (!ui.mapaCmp) return;
+  ui.mapaCmp = null; if (ui.mapa) ui.mapa.cmp = null;
+  const bar = $('#mapa-cmp'), art = $('.article.mapa'); if (bar) { bar.hidden = true; bar.innerHTML = ''; } if (art) art.classList.remove('cmp-on');
+  mapaFoco(); mapaReMede(); histQueue(); mapaVoz('Comparação encerrada.');
+}
+function mapaCmpToca(k) {
+  const M = ui.mapa; if (!M || !ui.mapaCmp) return;
+  if (k[0] !== 'u') { toast('Na comparação, toque nos UTXOs (as trilhas das carteiras).'); return; }
+  const i = ui.mapaCmp.indexOf(k);
+  if (i === 0) { mapaVoz('Este é o A, a base da comparação.'); return; }
+  if (i < 0 && ui.mapaCmp.length >= CMP_MAX) { toast(`Compare até ${CMP_MAX} UTXOs de cada vez.`); return; }
+  if (i > 0) ui.mapaCmp.splice(i, 1); else ui.mapaCmp.push(k);
+  mapaCmpAtualiza();
+  mapaVoz(`${i > 0 ? 'Saiu da comparação.' : `Entrou na comparação como ${CMP_L[ui.mapaCmp.length - 1]}.`} ${M.cmp.ks.length > 1 ? mapaCmpResumo(M.cmp) + '.' : ''}`);
+}
+function sheetMapaCmp() {
+  const M = ui.mapa, C = M && M.cmp; if (!C) return;
+  const quem = is => cmpLista(is.map(i => CMP_L[i]));
+  const item = (n, t, d, s, is) => `<li><button class="io" data-act="mapa-cmp-ir" data-k="${n}"><span class="k">${esc(t)}<small>${fmtDate(d)} · ${quem(is)}</small></span><span class="v">${s != null ? AMT(s) : ''}</span></button></li>`;
+  const grupo = (tit, xs) => xs.length ? `<h3 class="mini">${tit}</h3><ul class="orig-l">${xs.join('')}</ul>` : '';
+  const de = t => C.comuns.filter(z => z.n[0] === t).map(z => ({ ...z, x: M.nos.get(z.n) })).sort((p, q) => (p.x.c ? p.x.c.ci : p.x.v.b) - (q.x.c ? q.x.c.ci : q.x.v.b));
+  const aps = de('a').map(z => item(z.n, `Aporte na ${z.x.c.R.nome}`, z.x.c.d, z.x.c.A, z.is));
+  const sqs = de('w').map(z => item(z.n, `Saque da ${z.x.c.R.nome}`, z.x.c.d, z.x.c.S, z.is));
+  const txs = de('t').map(z => item(z.n, z.x.c.sp.saleId ? 'Venda pela carteira' : txKind(z.x.c.sp), z.x.c.d, z.x.c.ins.reduce((t, v) => t + v.u.sats, 0), z.is));
+  const uts = de('u').map(z => { const j = C.ks.indexOf(z.n), outros = z.is.filter(i => i !== j); return item(z.n, j >= 0 ? `O ${CMP_L[j]}, no caminho de ${cmpLista(outros.map(i => CMP_L[i]))}` : `UTXO em ${walletName(z.x.v.u.wallet)}`, z.x.v.u.date, z.x.v.u.sats, j >= 0 ? outros : z.is); });
+  const rios = new Map(); for (const z of C.comuns) if (z.n[0] === 'r') { const x = M.nos.get(z.n), r = rios.get(x.R.k) || { R: x.R, d0: x.g.d0, d1: x.g.d1 || todayISO(), is: new Set(), n: z.n }; if (x.g.d0 < r.d0) { r.d0 = x.g.d0; r.n = z.n; } if ((x.g.d1 || todayISO()) > r.d1) r.d1 = x.g.d1 || todayISO(); z.is.forEach(i => r.is.add(i)); rios.set(x.R.k, r); }
+  const rs = [...rios.values()].map(r => `<li><button class="io" data-act="mapa-cmp-ir" data-k="${r.n}"><span class="k">Rio da ${esc(r.R.nome)}<small>${mapaPer(r.d0, r.d1)} · ${quem([...r.is].sort())}</small></span></button></li>`);
+  const us = C.ks.map((k, i) => { const u = M.nos.get(k).v.u; return `<li><button class="io" data-act="mapa-cmp-ir" data-k="${k}"><span class="k"><span class="cmp-u c${i}"><b>${CMP_L[i]}</b>${esc(walletName(u.wallet))}</span><small>${fmtDate(u.date)} · ${esc(utxoSource(u).t)}</small></span><span class="v">${AMT(u.sats)} ${u.kyc ? '<span class="tag k">KYC</span>' : '<span class="tag">sem KYC</span>'}</span></button></li>`; });
+  const av = mapaCmpKyc(C), nada = !aps.length && !sqs.length && !txs.length && !uts.length && !rs.length;
+  openSheet('mapa-cmp', () => `<h2>Comparação de UTXOs</h2><p class="sub">${esc(mapaCmpResumo(C))}. Toque num ponto para vê-lo no mapa.</p>
+    <ul class="orig-l cmp-lista">${us.join('')}</ul>
+    ${av.map(t => `<p class="note cmp-nota">${esc(t)}</p>`).join('')}
+    ${grupo('Aportes de origem em comum', aps)}${grupo('Saques em comum', sqs)}${grupo('Transações em comum', txs)}${grupo('UTXOs no caminho de mais de um', uts)}${grupo('Mesmo rio de corretora', rs)}
+    ${nada ? '<p class="hint">Os caminhos destes UTXOs não se encontram no mapa: nenhum aporte, saque, transação ou rio de corretora em comum.</p>' : '<p class="hint">Pelos lotes (os aportes escolhidos em cada saque ou, sem escolha, o mais antigo primeiro) e pelas transações registradas. Só para ver.</p>'}`, { label: 'Comparação de UTXOs' });
 }
 
 function kycDifs() {
@@ -6228,12 +6540,14 @@ function pageMapa() {
   const arg = ui.arg || '';
   if (ui.mapaArg !== arg) { ui.mapaArg = arg; ui.mapaSel = M.nos.has(arg) ? arg : null; ui.mapaPop = false; ui.mapaX = null; ui.mapaCentra = !!ui.mapaSel; }
   if (ui.mapaSel && !M.nos.has(ui.mapaSel)) { ui.mapaSel = null; ui.mapaPop = false; }
+  if (ui.mapaCmp) { ui.mapaCmp = ui.mapaCmp.filter(x => M.nos.has(x) && x[0] === 'u'); if (!ui.mapaCmp.length || ui.mapaCmp[0] !== ui.mapaSel) ui.mapaCmp = null; else M.cmp = mapaCmpCalc(); }
   const mix = M.cols.some(c => c.mix), dv = { v: false, w: false };
   for (const e of M.lin.estAp.values()) { if (e.v > 0.5) dv.v = true; if (e.w > 0.5) dv.w = true; }
-  return `${head}<div class="article mapa" data-act="mapa-fundo">
+  return `${head}<div class="article mapa${M.cmp ? ' cmp-on' : ''}" data-act="mapa-fundo">
     <div class="mapa-leg"><span><i class="lg ex"></i>Corretora</span><span><i class="lg ut"></i>Carteira</span>${dv.v ? '<span><i class="lg vd"></i>Vendido</span>' : ''}<span><i class="lg kyc"></i>Com KYC</span>${mix ? '<span><i class="lg mix"></i>Mistura de KYC</span>' : ''}${dv.v || dv.w ? `<span class="dica">Dentro de cada aporte: ${[dv.v ? 'em verde, o que foi vendido' : '', dv.w ? 'em laranja, o que foi sacado para a carteira' : ''].filter(Boolean).join('; ')}; em índigo, o que ainda está na corretora.</span>` : ''}<span class="dica">Toque numa bolha: uma vez, o caminho; de novo, os detalhes. Com dois dedos, aproxime ou afaste.</span></div>
     <div class="mapa-ctl" role="toolbar" aria-label="Zoom do mapa"><button class="btn btn-q btn-s mz" id="mapa-zm" data-act="mapa-zoom" data-d="-1" aria-label="Afastar">−</button><button class="btn btn-q btn-s mz" id="mapa-zp" data-act="mapa-zoom" data-d="1" aria-label="Aproximar">+</button><button class="btn btn-q btn-s" id="mapa-aj" data-act="mapa-ajusta">Ajustar</button><span class="zv" id="mapa-zv"></span></div>
-    <div class="mapa-palco"><div class="mapa-rola" id="mapa-rola"><div class="mapa-cont" id="mapa-cont" style="width:${M.W}px"><div class="mapa-tela" id="mapa-tela"><div class="mapa-rot" id="mapa-rot" aria-hidden="true"></div>${M.svg}<div class="mapa-eixo" id="mapa-eixo" aria-hidden="true"></div></div></div></div><div class="mapa-pop" id="mapa-pop" data-act="mapa-pop" role="dialog" aria-label="Detalhes" hidden></div></div>
+    <div class="mapa-cmp" id="mapa-cmp" role="region" aria-label="Comparação de UTXOs"${M.cmp ? '' : ' hidden'}>${M.cmp ? mapaCmpBarraHTML() : ''}</div>
+    <div class="mapa-palco"><div class="mapa-rola" id="mapa-rola"><div class="mapa-cont" id="mapa-cont" style="width:${M.W}px"><div class="mapa-tela" id="mapa-tela"><div class="mapa-rot" id="mapa-rot" aria-hidden="true"></div>${M.svg}<div class="mapa-cmpl" id="mapa-cmpl" aria-hidden="true"></div><div class="mapa-eixo" id="mapa-eixo" aria-hidden="true"></div></div></div></div><div class="mapa-pop" id="mapa-pop" data-act="mapa-pop" role="dialog" aria-label="Detalhes" hidden></div></div>
     <p class="sr" id="mapa-voz" aria-live="polite"></p></div>`;
 }
 
@@ -6253,7 +6567,7 @@ function mapaAplica(u, bx, by, ax, ay) {
   M.esc = e; ui.mapaZ = { u, fit: u <= M.fit.u + 1e-6 };
   svg.setAttribute('width', mapaN(W)); svg.setAttribute('height', mapaN(H)); cont.style.width = mapaN(W) + 'px';
   for (const p of svg.querySelectorAll('pattern')) p.setAttribute('patternTransform', `scale(${+(1 / e.sx).toFixed(4)} ${+(1 / e.sy).toFixed(4)}) rotate(45)`);
-  mapaBolhas(e); mapaSobre(e);
+  mapaBolhas(e); mapaSobre(e); if (M.cmp) mapaCmpSobre(e);
   const alto = Math.ceil(H + MAPA.AX); r.style.height = Math.min(M.alt, alto) + 'px';
   const sb = r.offsetHeight - r.clientHeight; if (sb > 0) r.style.height = Math.min(M.alt, alto + sb) + 'px';
   if (bx != null) { r.scrollLeft = bx * e.sx - ax; r.scrollTop = by * e.sy - ay; }
@@ -6377,7 +6691,7 @@ function mapaDepois() {
 }
 function mapaTecla(e) {
   const M = ui.mapa, t = e.target, a = t && t.closest ? t.closest('#mapa-svg .an') : null; if (!M) return;
-  if (e.key === 'Escape') { if (ui.mapaSel || ui.mapaPop) { e.preventDefault(); mapaLimpa(); } return; }
+  if (e.key === 'Escape') { if (ui.mapaCmp) { e.preventDefault(); mapaCmpFim(); } else if (ui.mapaSel || ui.mapaPop) { e.preventDefault(); mapaLimpa(); } return; }
   if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[-+=0]$/.test(e.key) && !(t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]'))) {
     e.preventDefault(); if (e.key === '0') mapaAjusta(); else mapaPasso(e.key === '-' ? -1 : 1); return;
   }
@@ -6672,11 +6986,15 @@ Object.assign(ACT, {
     t.simple = true; t.parte = false; t.outputs[0].sats = ''; if (t.feeMode === 'troco') t.feeMode = 'rate'; t.dustOk = false; t.taxaOk = null;
     txRerender();
   },
-  'mapa-abre': el => { ui.mapaArg = null; ui.mapaSel = null; ui.mapaPop = false; ui.mapaX = null; ui.mapaY = null; ACT.page(el); },
+  'mapa-abre': el => { ui.mapaArg = null; ui.mapaSel = null; ui.mapaPop = false; ui.mapaCmp = null; ui.mapaX = null; ui.mapaY = null; ACT.page(el); },
   'mapa-utxo': el => mapaDe('u:' + el.dataset.id),
   'mapa-tx': el => mapaDe('t:' + el.dataset.id),
-  'mapa-b': el => { const k = el.dataset.k; if (ui.mapaSel !== k) mapaEscolhe(k); else if (ui.mapaPop) mapaPopFecha(); else mapaPopAbre(); },
-  'mapa-fundo': () => mapaLimpa(),
+  'mapa-b': el => { const k = el.dataset.k; if (ui.mapaCmp) mapaCmpToca(k); else if (ui.mapaSel !== k) mapaEscolhe(k); else if (ui.mapaPop) mapaPopFecha(); else mapaPopAbre(); },
+  'mapa-fundo': () => { if (!ui.mapaCmp) mapaLimpa(); },
+  'mapa-cmp': () => mapaCmpAbre(),
+  'mapa-cmp-fim': () => mapaCmpFim(),
+  'mapa-cmp-ver': () => sheetMapaCmp(),
+  'mapa-cmp-ir': el => { const k = el.dataset.k; closeSheet(true); if (ui.mapa && ui.mapa.nos.has(k)) { mapaCentra(k, true); const a = mapaAncora(k); if (a) { mapaTab(k); a.focus({ preventScroll: true }); } } },
   'mapa-pop': () => { },
   'mapa-kyc': () => kycCorrige(),
   'mapa-zoom': el => mapaPasso(+el.dataset.d),
@@ -6709,6 +7027,7 @@ Object.assign(ACT, {
 });
 
 function mapaDe(arg) {
+  if (ui.mapaCmp) mapaCmpFim();
   if (ui.page === 'mapa' && ui.mapa) { closeSheet(true); if (ui.mapa.nos.has(arg)) { mapaEscolhe(arg); mapaCentra(arg, true, true); } return; }
   ui.mapaArg = null; openPage('mapa', arg);
 }
@@ -6788,14 +7107,14 @@ function taxaLinhaHTML() {
       `confirma em ~30 min <span class="rede-fonte">(mempool.space${nova ? ', ' + taxaHora(T.at) : ''})</span>`, true);
   }
   const aj = '<button class="link-btn" data-act="utxo-settings">Ajustes</button>';
-  const de = T.src === 'previa' ? `prévia sem internet · ${aj}` : T.src === 'offline' ? `${S().offline ? 'modo offline' : 'conexão ainda não escolhida'}: o app não consulta a rede · ${aj}` : T.src === 'buscando' ? 'buscando a taxa da rede na mempool.space…' : `a mempool.space não respondeu · ${aj}`;
+  const de = T.src === 'previa' ? `prévia sem internet · ${aj}` : T.src === 'offline' ? `${{ offline: 'modo offline', escolha: 'conexão ainda não escolhida', boasvindas: 'antes do fim das boas-vindas' }[semRede()]}: o app não consulta a rede · ${aj}` : T.src === 'buscando' ? 'buscando a taxa da rede na mempool.space…' : `a mempool.space não respondeu · ${aj}`;
   return linha(`Taxa de referência: ${r}`, de, T.src === 'buscando' || T.src === 'sem');
 }
 function taxaMarcado(ns, v) { const k = ui.form && ui.form.taxaK; return ns.find(n => n.k === k && n.v === v) || ns.find(n => n.k === 'halfHourFee' && n.v === v) || ns.find(n => n.v === v); }
 
 function taxaChipsHTML(act, atual) {
   const T = taxaRede(), campo = act === 'sale-taxa' ? '#s-r' : '#tx-rate';
-  if (T.src !== 'rede') return `<p class="hint tx-redes" data-taxa="${act}" data-campo="${campo}">${T.src === 'previa' ? 'Nesta prévia a rede não é consultada' : T.src === 'offline' ? (S().offline ? 'Modo offline' : 'Conexão ainda não escolhida') : T.src === 'buscando' ? 'Buscando a taxa da rede' : 'Sem resposta da mempool.space'}: o app começa com a taxa de referência dos Ajustes (${esc(fmtRate(T.rate))} sat/vB).</p>`;
+  if (T.src !== 'rede') return `<p class="hint tx-redes" data-taxa="${act}" data-campo="${campo}">${T.src === 'previa' ? 'Nesta prévia a rede não é consultada' : T.src === 'offline' ? { offline: 'Modo offline', escolha: 'Conexão ainda não escolhida', boasvindas: 'Antes do fim das boas-vindas' }[semRede()] : T.src === 'buscando' ? 'Buscando a taxa da rede' : 'Sem resposta da mempool.space'}: o app começa com a taxa de referência dos Ajustes (${esc(fmtRate(T.rate))} sat/vB).</p>`;
   const ns = TAXA_NIVEIS.filter(([k]) => T.f[k] > 0).map(([k, l]) => ({ k, l, v: T.f[k] })), on = taxaMarcado(ns, parseNum(atual));
   return `<div class="tx-redes" data-taxa="${act}" data-campo="${campo}"><div class="chips" role="group" aria-label="Taxas da rede agora, da mempool.space">${ns.map(n => `<button type="button" class="chip-btn${n === on ? ' on' : ''}" data-act="${act}" data-k="${n.k}" data-v="${n.v}" aria-pressed="${n === on}">${esc(n.l)} · ${esc(fmtRate(n.v))}</button>`).join('')}</div><p class="hint">mempool.space, ${Date.now() - T.at < 30 * 60000 ? taxaHora(T.at) : isoDeTs(T.at) === todayISO() ? 'às ' + taxaHora(T.at) : fmtDate(isoDeTs(T.at))}. Toque numa taxa ou digite a sua.</p></div>`;
 }
@@ -7028,7 +7347,7 @@ function xiHTML() {
     ${xiResumeHTML(f)}
     <button class="btn btn-p block" data-act="xi-scan">${f.scan && f.scan.n ? 'Continuar a busca' : 'Buscar endereços e saldos'}</button>
     <p style="text-align:center;margin:12px 0 0"><button class="link-btn small" data-act="xi-derive">Ou só gerar os endereços, sem consultar</button></p>`
-    : `<p class="note" style="margin:0 0 14px">${IN_CLAUDE ? 'Nesta prévia o app não acessa a internet, então não dá para buscar os saldos.' : S().offline ? 'No modo 100% offline o app não consulta a rede, então não dá para buscar os saldos.' : 'Com a conexão ainda não escolhida (Configurações › Conexão), o app não consulta a rede, então não dá para buscar os saldos.'} Você ainda pode gerar os endereços aqui mesmo, sem consulta, e dar nome a eles. Os saldos entram depois, como UTXOs.</p>
+    : `<p class="note" style="margin:0 0 14px">${IN_CLAUDE ? 'Nesta prévia o app não acessa a internet, então não dá para buscar os saldos.' : { offline: 'No modo 100% offline o app não consulta a rede, então não dá para buscar os saldos.', escolha: 'Com a conexão ainda não escolhida (Configurações › Conexão), o app não consulta a rede, então não dá para buscar os saldos.', boasvindas: 'Antes do fim das boas-vindas o app não consulta a rede, então não dá para buscar os saldos.' }[semRede()]} Você ainda pode gerar os endereços aqui mesmo, sem consulta, e dar nome a eles. Os saldos entram depois, como UTXOs.</p>
     <div class="field"><label for="xi-c">Quantos endereços de recebimento e de troco</label><select class="inp" id="xi-c" name="xcount">${[10, 20, 50].map(n => `<option ${f.count === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
     <p class="err form" hidden>${esc(f.err || '')}</p>
     <button class="btn btn-p block" data-act="xi-derive">Gerar os endereços</button>`}`;
@@ -7733,7 +8052,7 @@ function mpMinedHTML(t) {
 }
 function mempoolHTML() {
   const head = extra => `<div class="sec-head"><h2 class="sec-t">Status da mempool</h2>${extra || ''}</div>`;
-  if (!IN_CLAUDE && !NET()) return `<section class="sec" id="mempool">${head()}<p class="note">${S().offline ? 'Modo 100% offline: o app não consulta a mempool.' : 'Conexão ainda não escolhida: o app não consulta a mempool. Escolha em Configurações › Conexão.'}</p></section>`;
+  if (!IN_CLAUDE && !NET()) return `<section class="sec" id="mempool">${head()}<p class="note">${{ offline: 'Modo 100% offline: o app não consulta a mempool.', escolha: 'Conexão ainda não escolhida: o app não consulta a mempool. Escolha em Configurações › Conexão.', boasvindas: 'O app consulta a mempool depois das boas-vindas.' }[semRede()]}</p></section>`;
   const d = IN_CLAUDE ? mpExample() : mp;
   if (!d.next || !d.tip) return `<section class="sec" id="mempool">${head(mpBtnHTML())}<p class="small muted">${mp.btn === 'busy' || !mp.err ? 'Carregando a mempool…' : esc(mp.err)}</p></section>`;
   const [a, b] = d.next, old = !IN_CLAUDE && Date.now() - mp.at > 120000;
