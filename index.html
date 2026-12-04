@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e+P+LuK7/PuS4j3mXUVkSapR+xMixP3ngUe5ql7a5uU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yZ4L042fynU6faIU1bj70HWe9SdhM9TtJqpOTrQzkdc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -539,6 +539,11 @@ button.io:active{background:var(--surface-2)}
 .lt-res{margin:8px 0 6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .lt-corpo .link-btn{text-align:left}
 .lt-conta{font-size:14.5px} .calc-line .lt-conta b{font-family:inherit;font-size:inherit;font-weight:700} .lt-conta .small{color:var(--muted)}
+.ap-kyc{margin:-4px 0 14px}
+.field>label.ckl{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;font-weight:700;font-size:15.5px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ckl input{appearance:none;-webkit-appearance:none;margin:0;flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--muted);background:var(--surface);cursor:pointer}
+.ckl input:checked{border-color:var(--orange);background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px 18px no-repeat}
+.ckl input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .cnpj-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
 .cnpj-in .btn{min-height:50px}
 #f-cnpj{font-variant-numeric:tabular-nums}
@@ -814,6 +819,7 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .mapa .bo .alvo{fill:transparent} .mapa .bo .c{stroke:var(--surface);stroke-width:1.5} .mapa .bo.no.mix .c{stroke:var(--neg);stroke-width:2.5}
 .mapa .av{fill:var(--neg);stroke:var(--surface);stroke-width:1.2}
 .mapa .bo.sel .c{stroke:var(--ink);stroke-width:2.5} .mapa .bo.no.mix.sel .c{stroke-width:4} .mapa path.an.sel{stroke:var(--ink);stroke-width:2}
+.mapa .bo.ut.mix .c{stroke:var(--neg);stroke-width:2.5} .mapa .bo.ut.mix.sel .c{stroke-width:4}
 .mapa .bo .lv{fill:var(--pos)} .mapa .bo .lw{fill:var(--orange)} .mapa .bo .ol{fill:none;stroke:var(--surface);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .mapa .bo.sel .ol{stroke:var(--ink);stroke-width:2.5}
 .mapa [data-k]{cursor:pointer} .mapa .an:focus{outline:none} .mapa .an:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -1213,7 +1219,8 @@ const FALE = {
   s: 'Nunca vou pedir suas 12 ou 24 palavras nem sua chave privada.',
   bts: [
     { k: 'tg', nome: 'Telegram', v: '@nicolasmaia42', rot: 'Telegram (@nicolasmaia42)', url: 'https://t.me/nicolasmaia42' },
-    { k: 'wa', nome: 'WhatsApp', v: '(48) 99830-8857', rot: 'WhatsApp (48) 99830-8857', url: 'https://wa.me/5548998308857' }
+    { k: 'wa', nome: 'WhatsApp', v: '(48) 99830-8857', rot: 'WhatsApp (48) 99830-8857', url: 'https://wa.me/5548998308857' },
+    { k: 'em', nome: 'E-mail', v: 'nicolasssmaia@gmail.com', rot: 'E-mail nicolasssmaia@gmail.com', url: 'mailto:nicolasssmaia@gmail.com' }
   ]
 };
 
@@ -1238,7 +1245,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.18';
+const APP_VERSION = '0.9.20';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -2084,6 +2091,31 @@ function lotesVinculos() {
   for (const S of R.saida.values()) out.push({ tipo: S.t, id: S.x.id, modo: S.escolha ? 'escolha' : 'fifo', lotes: S.partes.map(p => ({ id: p.id, s: Math.round(p.s * 1000) / 1000 })), ...(S.falta > 0.5 ? { semLote: Math.round(S.falta) } : {}) });
   return out;
 }
+
+const apKyc = a => !a || a.kyc !== false;
+
+function kycDeLotes(partes, falta, comKyc) {
+  let com = 0, sem = 0;
+  for (const [id, s] of partes) { if (comKyc(id)) com += s; else sem += s; }
+  if (falta > 0.5) com += falta;
+  return { kyc: !(sem > 0.5 && com <= 0.5), mix: sem > 0.5 && com > 0.5, vazio: com + sem <= 0.5 };
+}
+function saqueKyc(w, R = lotes()) {
+  const S = R.saida.get(w); if (!S) return { kyc: true, mix: false, vazio: true };
+  return kycDeLotes(S.partes.map(p => [p.id, p.s]), S.falta, id => { const L = R.lote.get(id); return !(L && L.t === 'ap' && !apKyc(L.x)); });
+}
+function saquesKyc(R = lotesMotor()) { const m = new Map(); for (const w of state.saques) m.set(w.id, saqueKyc(w, R).kyc); return m; }
+
+function kycSegue(antes, fora) {
+  const R = lotesMotor(); let n = 0;
+  for (const w of state.saques) {
+    if (w.id === fora || !antes.has(w.id)) continue;
+    const u = w.utxoId ? byId(state.utxos, w.utxoId) : null; if (!u || u.origin !== 'saque') continue;
+    const k0 = antes.get(w.id), k1 = saqueKyc(w, R).kyc; if (k1 !== k0 && !!u.kyc === k0) { u.kyc = k1; n++; }
+  }
+  return n;
+}
+const kycSegueTxt = n => n ? ` · KYC ${n === 1 ? 'levado ao UTXO de 1 saque' : `levado aos UTXOs de ${n} saques`}` : '';
 const walletName = id => { const w = byId(state.wallets, id); return w ? w.name : 'Carteira'; };
 const walletType = id => { const w = byId(state.wallets, id); return w ? w.type : 'p2wpkh'; };
 const spendCost = (u, fr) => Math.ceil((VB.in[u.type] || 68) * fr);
@@ -2117,7 +2149,8 @@ const I = {
   ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
-  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5"/><path d="M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2.5 10.5 13.5"/><path d="M21.5 2.5 14.5 21.5l-4-8-8-4z"/></svg>',
   chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c4.97 0 9 3.58 9 8s-4.03 8-9 8c-1.3 0-2.54-.25-3.66-.7L3.5 20.5l1.4-4.2A7.5 7.5 0 0 1 3 11.5c0-4.42 4.03-8 9-8z"/><path d="M8 11.6h.01M12 11.6h.01M16 11.6h.01" stroke-width="2.6"/></svg>'
 };
 const extLink = (url, inner, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
@@ -2569,7 +2602,7 @@ function viewAportes() {
       continue;
     }
     const hoje = c.P * a.sats / 1e8, v = a.sats > 0 && a.fiat > 0 ? hoje / a.fiat - 1 : 0;
-    h += `<button class="row-btn${apLado(v) > 0 ? ' up' : apLado(v) < 0 ? ' down' : ''}" data-act="edit-aporte" data-id="${a.id}"><span class="a">${fmtDate(a.date)} · ${valReg(a0)}</span><span class="r"><b>${AMT(a.sats)}</b></span><span class="b">${priv(fmtV(a.price))}${!isDefEx(a.ex) ? ' · ' + esc(a.ex) : ''}${taxa(a)}${S().utxo && a.dest === 'self' ? (a.entrada ? ' · ◈ compra de terceiros' : ' · ◈ direto na carteira') : ''}${fxt}</span><span class="hj">hoje ${MV(hoje)}</span><span class="r b res">${apRes(v)}</span></button>`;
+    h += `<button class="row-btn${apLado(v) > 0 ? ' up' : apLado(v) < 0 ? ' down' : ''}" data-act="edit-aporte" data-id="${a.id}"><span class="a">${fmtDate(a.date)} · ${valReg(a0)}</span><span class="r"><b>${AMT(a.sats)}</b></span><span class="b">${apKyc(a0) ? '' : '<span class="tag">sem KYC</span> '}${priv(fmtV(a.price))}${!isDefEx(a.ex) ? ' · ' + esc(a.ex) : ''}${taxa(a)}${S().utxo && a.dest === 'self' ? (a.entrada ? ' · ◈ compra de terceiros' : ' · ◈ direto na carteira') : ''}${fxt}</span><span class="hj">hoje ${MV(hoje)}</span><span class="r b res">${apRes(v)}</span></button>`;
   }
   return h + `</section>` + (c.sales ? vendasSecao(c) : '') + (S().utxo && (c.feeSats || c.outSats || c.extSats) ? contaSecao(c) : '');
 }
@@ -2674,8 +2707,9 @@ function viewAprender() {
 }
 
 function faleCard() {
-  const v = FALE, ic = { tg: I.send, wa: I.chat };
-  const bt = (b, i) => `<a class="btn ${i ? 'btn-o' : 'btn-p'} fale-b fale-${b.k}" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(b.rot)}">${ic[b.k] || ''}<span class="fale-l"><b>${esc(b.nome)}</b><small>${esc(b.v)}</small></span></a>`;
+  const v = FALE, ic = { tg: I.send, wa: I.chat, em: I.mail };
+  const alvo = b => /^https:/.test(b.url) ? ' target="_blank"' : '';
+  const bt = (b, i) => `<a class="btn ${i ? 'btn-o' : 'btn-p'} fale-b fale-${b.k}" href="${esc(b.url)}"${alvo(b)} rel="noopener noreferrer" aria-label="${esc(b.rot)}">${ic[b.k] || ''}<span class="fale-l"><b>${esc(b.nome)}</b><small>${esc(b.v)}</small></span></a>`;
   return `<section class="sec fale-sec" aria-labelledby="fale-t"><div class="fale">
     <h2 class="fale-t" id="fale-t">${esc(v.t)}</h2><p>${esc(v.d)}</p><p>${esc(v.c)}</p><p class="fale-s">${esc(v.s)}</p>
     <div class="fale-bts">${v.bts.map(bt).join('')}</div></div></section>`;
@@ -3075,7 +3109,7 @@ function sheetAporte(id, presetDate, presetAddr, presetType, presetSrc) {
   const u = a && a.utxoId ? byId(state.utxos, a.utxoId) : null;
   const src = a ? (a.src || 'ex') : set.utxo && (presetSrc === 'ex' || presetSrc === 'self') ? presetSrc : (set.utxo && calc().ex <= 0 && state.utxos.some(x => !x.spent) ? 'self' : 'ex');
   const fx = fxOn() ? apFxIni(a, date) : null, fc = apFcDe(type), bv = fc === cur(), q = fx && !bv ? fxToB(1, fx.d) : 1, b0 = a ? a.fiat : type === 'venda' ? 0 : set.monthly;
-  ui.form = { kind: 'aporte', id, type, mode: a ? 'sats' : 'price', touched: !!a, dest: a ? (a.dest || 'ex') : (presetAddr ? 'self' : 'ex'), src, exLimpo: !a && type === 'venda' && src === 'self', kyc: u ? !!u.kyc : true, warned: false, presetAddr: presetAddr || null, fx,
+  ui.form = { kind: 'aporte', id, type, mode: a ? 'sats' : 'price', touched: !!a, dest: a ? (a.dest || 'ex') : (presetAddr ? 'self' : 'ex'), src, exLimpo: !a && type === 'venda' && src === 'self', kyc: a ? (a.kyc === undefined && u ? !!u.kyc : apKyc(a)) : true, warned: false, presetAddr: presetAddr || null, fx,
     d: { date, fiat: b0 > 0 ? fmtInput(b0 / q, 2, fc) : '', falt: fx && b0 > 0 ? fmtInput(bv ? fxToF(b0, fx.d) : b0, 2, fc === 'BRL' ? 'USD' : 'BRL') : '', dolar: fx ? fmtInput(fx.d, 4) : '', price: a ? cotIn(a.price / q, fc) : fmtInput(histPrice(date.slice(0, 7), fc) || priceNow(fc), 0, fc), sats: a ? amtIn(a.sats) : '', ex: a ? (isDefEx(a.ex) ? '' : a.ex) : type === 'venda' && src === 'self' ? '' : exLembrada(), note: a ? a.note : '', afee: a && a.feeSats > 0 ? fmtSats(a.feeSats) : a && a.fee ? fmtInput(a.fee / q, 2, fc) : '', cnpj: '' }, feeU: a && a.feeSats > 0 ? 'sats' : 'fiat' };
   const f0 = ui.form, lig = a ? (a.cnpj ? { cnpj: a.cnpj, razao: a.razao || cnpjRazao(a.cnpj) } : null) : cnpjDoNome(f0.d.ex);
   f0.lt = ltIni(a && isSale(a) ? a : null);
@@ -3095,7 +3129,6 @@ function apHTML() {
   const dest = `<div class="field"><span class="lbl">Para onde foram os sats</span><div class="seg"><button class="${f.dest === 'ex' ? 'on' : ''}" data-act="ap-dest" data-dest="ex"${a && a.entrada ? ' disabled' : ''}>Ficaram na corretora</button><button class="${f.dest === 'self' ? 'on' : ''}" data-act="ap-dest" data-dest="self">Direto na carteira</button></div>${a && a.entrada ? '<p class="hint">Compra de terceiros (valor pago): os sats já estão na carteira. Aqui você corrige o valor pago, a data e onde comprou.</p>' : ''}</div>
     <div id="dest-self" ${f.dest === 'self' ? '' : 'hidden'}>
       ${addrPicker('ap_', u ? u.wallet : pa ? (addrById(pa) || {}).wallet : (state.wallets[0] || {}).id, u ? u.address : (pa || '__new'), { addrLabel: 'Endereço que recebeu', exclude: u ? u.id : '' })}
-      <div class="switch"><span><span class="t">Compra com cadastro (KYC)</span><br><span class="d">Desligue para compras P2P sem cadastro</span></span><button class="tog ${f.kyc ? 'on' : ''}" data-act="ap-kyc" aria-pressed="${f.kyc}" aria-label="Compra com cadastro"></button></div>
     </div>`;
   const linked = a && a.txId ? byId(state.spends, a.txId) : null;
   const src = linked ? `<div class="field"><span class="lbl">Saiu da carteira ${esc(walletName(a.wallet))}</span>${saleSelfHTML()}</div>`
@@ -3114,6 +3147,7 @@ function apHTML() {
     <div class="calc-line" id="ap-calc" aria-live="polite"></div>
     <div class="field ex-campo"><label for="f-ex">Onde ${sale ? 'vendeu' : 'comprou'}</label><input class="inp" id="f-ex" name="ex" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ex-sug" data-inp="ap-ex" placeholder="${sale ? exPlaceholder(f.src) : 'Corretora, app ou P2P'}" value="${esc(d.ex)}"><div class="ex-sug" id="ex-sug" role="listbox" aria-label="Corretoras" hidden></div><p class="hint">${sale && f.src === 'self' ? 'Opcional.' : `Em branco, fica como “${EX_NI_NOME}”.`}</p></div>
     <div class="field" id="fld-cnpj"${exSugCampo(f) ? '' : ' hidden'}><label for="f-cnpj">CNPJ da corretora (opcional)</label><div class="cnpj-in"><input class="inp" id="f-cnpj" name="cnpj" inputmode="numeric" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="00.000.000/0000-00" data-inp="ap-cnpj" value="${esc(d.cnpj || '')}">${NET() ? '<button type="button" class="btn btn-q btn-s" data-act="ap-cnpj-busca" aria-label="Buscar a razão social do CNPJ">Buscar</button>' : ''}</div><p class="hint" id="cnpj-info" aria-live="polite"></p></div>
+    ${sale ? '' : apKycHTML(f)}
     ${sale ? '<div class="lt" id="lt-box" hidden></div><div class="wd-neg lt-neg" id="lt-neg" hidden></div><p class="sr" id="lt-voz" aria-live="polite"></p>' : ''}
     ${set.utxo ? (sale ? selfBox : dest) : ''}
     <div class="field" style="margin-top:14px"><label for="f-note">Observação (opcional)</label><input class="inp" id="f-note" name="note" autocomplete="off" value="${esc(d.note)}"></div>
@@ -3122,6 +3156,9 @@ function apHTML() {
     <button class="btn btn-p block" data-act="save-aporte">${a ? 'Salvar alterações' : sale ? 'Salvar venda' : 'Salvar aporte'}</button>
     ${a ? `<button class="btn btn-d block" style="margin-top:10px" data-act="del-aporte" data-id="${a.id}">${sale ? 'Excluir venda' : 'Excluir aporte'}</button>` : ''}`;
 }
+
+const apKycDica = f => `Compra com cadastro (documentos). Desmarque se foi sem cadastro, como no P2P${!S().utxo ? '.' : f.dest === 'self' ? ': vale também para o UTXO desta compra.' : ': o saque destes sats leva a marcação ao UTXO.'}`;
+const apKycHTML = f => `<div class="field ap-kyc" id="fld-kyc"><label class="ckl" for="f-kyc"><input type="checkbox" id="f-kyc" name="kyc" data-inp="ap-kyc" aria-describedby="kyc-dica"${f.kyc ? ' checked' : ''}><span>KYC</span></label><p class="hint" id="kyc-dica">${esc(apKycDica(f))}</p></div>`;
 function apCapture() {
   const f = ui.form; f.d = { date: fv('date'), fiat: fv('fiat'), falt: fv('falt'), dolar: fv('dolar'), price: fv('price'), sats: fv('sats'), ex: fv('ex'), note: fv('note'), afee: fv('afee'), cnpj: fv('cnpj') };
   if ($('#s-r')) { f.sx = fv('sx'); f.srate = fv('srate'); f.sfee = fv('sfee'); f.stxid = fv('stxid'); }
@@ -3316,7 +3353,7 @@ function ltCtx() {
 function ltFila(c) {
   const f = ui.form, r = c.t === 'saque' ? { id: '__lt', date: c.date, ex: c.ex, sats: 1, fee: 0 } : { id: '__lt', type: 'venda', src: 'ex', date: c.date, ex: exGrava(c.ex), cnpj: CNPJ_RE.test(c.cnpj) ? c.cnpj : undefined, sats: 1 };
   const R = lotesMotor({ sem: f.id, sonda: { t: c.t, r } }), K = lotesCusto(R), Sd = R.sonda;
-  const lista = (R.sondaFila || []).map(z => { const L = z.L, cu = K.loteTodo(L); return { id: L.id, t: L.t, d: L.d, s: z.s, s0: L.s0, res: z.res, ex: L.t === 'ap' ? L.x.ex : '', cv: L.s0 > 0 ? cu.v / L.s0 : 0, cb: L.s0 > 0 ? cu.c / L.s0 : 0, price: L.t === 'ap' ? toVa(L.x, L.x.price) : 0 }; });
+  const lista = (R.sondaFila || []).map(z => { const L = z.L, cu = K.loteTodo(L); return { id: L.id, t: L.t, d: L.d, s: z.s, s0: L.s0, res: z.res, ex: L.t === 'ap' ? L.x.ex : '', cv: L.s0 > 0 ? cu.v / L.s0 : 0, cb: L.s0 > 0 ? cu.c / L.s0 : 0, price: L.t === 'ap' ? toVa(L.x, L.x.price) : 0, kyc: L.t === 'ap' ? apKyc(L.x) : true }; });
   return { k: Sd ? Sd.k : '', nome: Sd ? R.LV.nome(Sd.k) : '', lista, by: new Map(lista.map(L => [L.id, L])) };
 }
 function ltAloca(F, sel, tot) {
@@ -3337,6 +3374,10 @@ function ltEstado() {
   if (f.lt.chave !== chave || !f.lt.F) { f.lt.chave = chave; f.lt.F = ltFila(c); f.lt.sel = f.lt.sel.filter(id => f.lt.F.by.has(id)); }
   return { c, F: f.lt.F, al: ltAloca(f.lt.F, f.lt.sel, c.tot) };
 }
+function ltKyc(E) {
+  if (!E || !E.al || !E.F) return null;
+  return kycDeLotes([...E.al.usa].map(([id, u]) => [id, u.s]), E.al.falta, id => { const L = E.F.by.get(id); return !L || L.kyc !== false; });
+}
 function ltCusto(E, so) {
   const r = { c: 0, v: 0, s: 0 }; if (!E || !E.al) return r;
   for (const [id, u] of E.al.usa) { if ((so === 'man' && !u.man) || (so === 'pad' && u.man)) continue; const L = E.F.by.get(id); if (!L) continue; r.c += u.s * L.cb; r.v += u.s * L.cv; r.s += u.s; }
@@ -3344,7 +3385,7 @@ function ltCusto(E, so) {
 }
 function ltLinha(L, uso, lt) {
   const on = lt.sel.includes(L.id), ord = on ? lt.sel.indexOf(L.id) + 1 : 0;
-  const nome = L.t === 'ap' ? 'Aporte' + (L.ex && !isDefEx(L.ex) ? ' · ' + esc(L.ex) : '') : 'Envio da carteira';
+  const nome = (L.t === 'ap' ? 'Aporte' + (L.ex && !isDefEx(L.ex) ? ' · ' + esc(L.ex) : '') : 'Envio da carteira') + (L.kyc === false ? ' <span class="tag">sem KYC</span>' : '');
   const cot = L.t === 'ap' && L.price > 0 ? `cotação ${priv(fmtV(L.price))} · ` : '', pm = L.cv > 0 ? `preço médio ${priv(fmtV(L.cv * 1e8, 0))}` : 'custo zero';
   const usa = uso ? `<span class="u${uso.man ? '' : ' pad'}">${uso.man ? 'Usa' : 'Pelo padrão, usa'} ${AMT(uso.s)}</span>` : on ? '<span class="u pad">Sem uso: os de antes já cobrem</span>' : '';
   return `<button type="button" class="lt-it${on ? ' on' : ''}" data-act="lt-pick" data-id="${esc(L.id)}" aria-pressed="${on}"><span class="ck" aria-hidden="true">${ord || ''}</span><span class="a">${fmtDate(L.d)} · ${nome}</span><span class="s">${AMT(L.s)}${L.s < L.s0 - 0.5 ? ` <small>de ${AMT(L.s0)}</small>` : ''}</span><span class="p">${cot}${pm}</span>${usa}</button>`;
@@ -3410,6 +3451,7 @@ function ensureWallet(sel, newName) {
 }
 function saveAporte() {
   const set = S(), f = ui.form, prev = f.id ? byId(state.aportes, f.id) : null, sale = f.type === 'venda';
+  const kAntes = saquesKyc();
   const date = fv('date'), n = apNums(), fiatIn = n.fiatIn;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return formErr(sale ? 'Informe a data da venda.' : 'Informe a data da compra.');
   if (date > todayISO()) return formErr('A data não pode estar no futuro.');
@@ -3470,17 +3512,18 @@ function saveAporte() {
         const cur0 = prev ? byId(state.aportes, prev.id) : null; if (cur0) Object.assign(cur0, ap); else state.aportes.push(ap);
       });
       if (!ok) return false;
-      save(); closeSheet(); render(); if (prev) toast('Venda atualizada'); else toastRegistro('Venda e transação registradas'); fxSync(); return;
+      const nk = kycSegue(kAntes);
+      save(); closeSheet(); render(); if (prev) toast('Venda atualizada' + kycSegueTxt(nk)); else toastRegistro('Venda e transação registradas' + kycSegueTxt(nk)); fxSync(); return;
     }
     if (cnpjPergunta(ap)) return false;
     if (prev) Object.assign(prev, ap); else state.aportes.push(ap);
     if (ap.ex && !isDefEx(ap.ex) && ap.src !== 'self') set.exchange = ap.ex;
-    const cz = cnpjDepois(ap);
+    const cz = cnpjDepois(ap), nk = kycSegue(kAntes), kt = kycSegueTxt(nk);
     save(); closeSheet(); render();
-    if (cz) toastDesfazer(`${prev ? 'Venda atualizada' : 'Venda registrada'} · ${cz.msg}`, cz.snap, CNPJ_DESFEITO); else if (prev) toast('Venda atualizada'); else toastRegistro('Venda registrada');
+    if (cz) toastDesfazer(`${prev ? 'Venda atualizada' : 'Venda registrada'}${kt} · ${cz.msg}`, cz.snap, CNPJ_DESFEITO); else if (prev) toast('Venda atualizada' + kt); else toastRegistro('Venda registrada' + kt);
     fxSync(); return;
   }
-  const ap = { ...base, type: 'compra', dest: set.utxo ? f.dest : (prev ? prev.dest || 'ex' : 'ex'), utxoId: prev ? prev.utxoId : undefined };
+  const ap = { ...base, type: 'compra', dest: set.utxo ? f.dest : (prev ? prev.dest || 'ex' : 'ex'), utxoId: prev ? prev.utxoId : undefined, kyc: !!f.kyc };
   const antes = calc().hold, exAntes = calc().ex;
   if (prev && prev.entrada && ap.dest !== 'self') return formErr('Os sats desta entrada já estão na carteira: o destino continua Direto na carteira.');
   const eL = ledgerErrNovo(ledger(state.aportes.filter(x => x.id !== ap.id).concat([ap]))); if (eL) return formErr(ledgerErrText(eL));
@@ -3505,11 +3548,11 @@ function saveAporte() {
   const cur0 = prev ? byId(state.aportes, prev.id) : null;
   if (cur0) Object.assign(cur0, ap); else state.aportes.push(ap);
   if (ap.ex && !isDefEx(ap.ex)) set.exchange = ap.ex;
-  const cz = cnpjDepois(ap);
+  const cz = cnpjDepois(ap), nk = kycSegue(kAntes), kt = kycSegueTxt(nk);
   const sacar = !prev && ap.dest !== 'self' && sacarBateu(exAntes);
   save(); if (metaBateu(antes)) { render(); metaFesta(sacar); } else if (sacar) { render(); sacarAlerta(); } else { closeSheet(); render(); }
   if (sacar) sacarNotifica();
-  if (cz) toastDesfazer(`${prev ? 'Aporte atualizado' : 'Aporte registrado'} · ${cz.msg}`, cz.snap, CNPJ_DESFEITO); else if (prev) toast('Aporte atualizado'); else toastRegistro('Aporte registrado');
+  if (cz) toastDesfazer(`${prev ? 'Aporte atualizado' : 'Aporte registrado'}${kt} · ${cz.msg}`, cz.snap, CNPJ_DESFEITO); else if (prev) toast('Aporte atualizado' + kt); else toastRegistro('Aporte registrado' + kt);
   fxSync();
 }
 function delAporte(id) {
@@ -3520,12 +3563,13 @@ function delAporte(id) {
   const sp = sale && a.txId ? byId(state.spends, a.txId) : null;
   if (sp) { const used = sp.outputs.filter(o => o.kind === 'own').map(o => byId(state.utxos, o.utxo)).find(x => x && x.spent); if (used) { toast(`O troco desta venda foi gasto em ${fmtDate(used.spentAt)}. Desfaça antes aquela transação.`); return; } }
   confirmSheet(sale ? 'Excluir venda?' : 'Excluir aporte?', `${esc(fmtDate(a.date))} · ${esc(fmtMoney(a.fiat))} · ${esc(amtTxt(a.sats))}.${sp ? ' A transação ligada também é desfeita: os UTXOs usados voltam a ficar disponíveis.' : ''}${a.entrada ? ' O valor pago sai do total aportado; o UTXO continua na carteira, como recebido de terceiros.' : ''} Logo depois, dá para desfazer por alguns segundos.`, sale ? 'Excluir venda' : 'Excluir aporte', () => {
-    const snap = fotoDados();
+    const snap = fotoDados(), kAntes = saquesKyc();
     if (sp) { for (const i of sp.inputs) { const x = byId(state.utxos, i); if (x) { x.spent = false; delete x.spentAt; delete x.spendId; } } const outIds = new Set(sp.outputs.filter(o => o.kind === 'own').map(o => o.utxo)); state.utxos = state.utxos.filter(x => !outIds.has(x.id)); state.spends = state.spends.filter(s => s.id !== sp.id); }
     state.aportes = state.aportes.filter(x => x.id !== id);
     if (u && a.entrada) { u.origin = 'externo'; delete u.aporteId; if (/^Compra /.test(u.label)) u.label = DEF_TERCEIROS; }
     else if (u) state.utxos = state.utxos.filter(x => x.id !== u.id);
-    save(); closeSheet(); render(); toastDesfazer(sale ? 'Venda excluída' : 'Aporte excluído', snap);
+    const nk = kycSegue(kAntes);
+    save(); closeSheet(); render(); toastDesfazer((sale ? 'Venda excluída' : 'Aporte excluído') + kycSegueTxt(nk), snap);
   }, true);
 }
 function newAporte(presetDate, type, presetSrc) {
@@ -4616,7 +4660,7 @@ const ACT = {
   'save-aporte': saveAporte,
   'del-aporte': el => delAporte(el.dataset.id),
   'ap-mode': el => { const m = el.dataset.mode; ui.form.mode = m; $$('[data-act="ap-mode"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); $('#fld-price').hidden = m !== 'price'; $('#fld-sats').hidden = m !== 'sats'; updateApCalc(); },
-  'ap-dest': el => { ui.form.dest = el.dataset.dest; $$('[data-act="ap-dest"]').forEach(b => b.classList.toggle('on', b === el)); $('#dest-self').hidden = ui.form.dest !== 'self'; },
+  'ap-dest': el => { ui.form.dest = el.dataset.dest; $$('[data-act="ap-dest"]').forEach(b => b.classList.toggle('on', b === el)); $('#dest-self').hidden = ui.form.dest !== 'self'; const h = $('#kyc-dica'); if (h) h.textContent = apKycDica(ui.form); },
   'ex-pick': el => exEscolhe(+el.dataset.i),
   'ap-cnpj-busca': () => { cnpjBusca(); },
   'ap-cnpj-todos': () => { if (ui.form && ui.form.kind === 'aporte') { ui.form.cnpjDecisao = 'todos'; saveAporte(); } },
@@ -4627,8 +4671,7 @@ const ACT = {
     corGrava(d.nome, d.cnpj, d.razao); save(); render();
     toastDesfazer(`${n} ${n === 1 ? 'registro' : 'registros'} de “${d.nome}” com o CNPJ ${cnpjFmt(d.cnpj)}`, snap, CNPJ_DESFEITO);
   },
-  'ap-kyc': el => { ui.form.kyc = !ui.form.kyc; el.classList.toggle('on', ui.form.kyc); el.setAttribute('aria-pressed', ui.form.kyc); },
-  'form-kyc': el => { ui.form.kyc = !ui.form.kyc; el.classList.toggle('on', ui.form.kyc); el.setAttribute('aria-pressed', ui.form.kyc); },
+  'form-kyc': el => { ui.form.kyc = !ui.form.kyc; ui.form.kycAuto = false; el.classList.toggle('on', ui.form.kyc); el.setAttribute('aria-pressed', ui.form.kyc); if (ui.form.kind === 'saque') wdKyc(); },
   'form-frozen': el => { ui.form.frozen = !ui.form.frozen; el.classList.toggle('on', ui.form.frozen); el.setAttribute('aria-pressed', ui.form.frozen); },
   'month': el => { if (mtip.suppress) return; sheetMonth(el.dataset.m); },
   'plus': el => openPlus(el.dataset.tab || 'aporte'),
@@ -4784,6 +4827,7 @@ document.addEventListener('input', e => {
   if (k === 'ap-calc') updateApCalc();
   else if (k === 'ap-price') { ui.form.touched = true; updateApCalc(); }
   else if (k === 'ap-ex') { exSugere(e.target); cnpjSegueNome(e.target.value); cnpjDecideLimpa(); cnpjInfo(); if (ui.form && ui.form.type === 'venda') updateApCalc(); }
+  else if (k === 'ap-kyc') { if (ui.form) ui.form.kyc = !!e.target.checked; }
   else if (k === 'ap-cnpj') {
     cnpjDigita(e.target, e); const f = ui.form, c = cnpjLimpo(e.target.value);
     if (f) { f.cnpjMao = true; f.cnpjApagado = ''; f.exNota = ''; if (f.cz && f.cz.cnpj !== c) f.cz = null; }
@@ -4805,6 +4849,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.dataset && t.dataset.inp === 'sim') { const el = $('#sim-amt'), amt = numDe(el); if (amt > 0) el.value = fmtInEl(el, amt); }
+  if (t.dataset && t.dataset.inp === 'ap-kyc' && ui.form) ui.form.kyc = !!t.checked;
   if (t.dataset && t.dataset.chg) onSettingChange(t.dataset.chg, t);
   if (t.dataset && t.dataset.file && t.files && t.files[0]) handleFile(t.files[0]);
 });
@@ -5129,12 +5174,25 @@ function wdAtualiza() {
     f.wdVoz = est;
   }
   if (bt && f.wdNegOk && f.wdNegOk !== r.sig) { f.wdNegOk = null; bt.textContent = f.id ? 'Salvar alterações' : 'Registrar saque'; bt.classList.add('btn-p'); bt.classList.remove('btn-d'); const e = $('#sheet-body .err.form'); if (e) e.hidden = true; }
-  updateWdCalc();
+  updateWdCalc(); wdKyc();
+}
+
+function wdKyc() {
+  const f = ui.form; if (!f || f.kind !== 'saque') return;
+  const k = ltKyc(ltEstado()), bt = $('#sheet-body [data-act="form-kyc"]'), d = $('#wd-kyc-d'), tem = !!k && !k.vazio;
+  if (f.kycAuto == null && tem) f.kycAuto = f.kyc === k.kyc;
+  if (tem && f.kycAuto && f.kyc !== k.kyc) { f.kyc = k.kyc; if (bt) { bt.classList.toggle('on', f.kyc); bt.setAttribute('aria-pressed', f.kyc); } }
+  if (d) d.textContent = wdKycTxt(k, f);
+}
+function wdKycTxt(k, f) {
+  if (!k || k.vazio) return 'Segue os aportes de origem do saque.';
+  const p = k.mix ? 'Aportes com e sem KYC: fica com KYC, porque a corretora juntou os dois' : `Pelos aportes de origem: ${k.kyc ? 'com' : 'sem'} KYC`;
+  return f.kyc === k.kyc ? p + '.' : `${p}. Marcado à mão: ${f.kyc ? 'com' : 'sem'} KYC.`;
 }
 function sheetSaque(id) {
   const s = S(), w = id ? byId(state.saques, id) : null, u = w ? byId(state.utxos, w.utxoId) : null;
   const exList = exNames(), fee = w ? (w.fee || 0) : (s.wdFee || 0), ex0 = w ? w.ex : (s.exchange || exList[exList.length - 1] || ''), b0 = wdBase(ex0, w ? w.date : todayISO(), id);
-  ui.form = { kind: 'saque', id, kyc: u ? !!u.kyc : true, wdOps: [], wdSel: -1, wdNegOk: null, wdVoz: '', lt: ltIni(w) };
+  ui.form = { kind: 'saque', id, kyc: u ? !!u.kyc : true, kycAuto: w ? null : true, wdOps: [], wdSel: -1, wdNegOk: null, wdVoz: '', lt: ltIni(w) };
   const v0 = w ? w.sats : Math.max(0, Math.floor(b0.sats - fee));
   openSheet('saque', () => `<h2>${w ? 'Editar saque' : 'Registrar saque'}</h2><p class="sub">Da corretora para a sua carteira. O saque cria um UTXO no endereço de destino.</p>
     ${u && u.spent ? `<p class="note" style="margin-bottom:14px">O UTXO deste saque foi gasto em ${fmtDate(u.spentAt)}. Se você mudar o valor, as transações seguintes são recalculadas.</p>` : ''}
@@ -5150,13 +5208,14 @@ function sheetSaque(id) {
     <div class="wd-neg" id="wd-neg" hidden></div><p class="sr" id="wd-voz" aria-live="polite"></p>
     <div class="field"><label for="w-l">Etiqueta do UTXO</label><input class="inp" id="w-l" name="label" autocomplete="off" value="${esc(u ? u.label : '')}" placeholder="Ex.: Saque ${esc(s.exchange || 'corretora')} ${fmtYM(nowYM())}"></div>
     <div class="two"><div class="field"><label for="w-t">TXID (opcional)</label><input class="inp mono" id="w-t" name="txid" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(u ? u.txid : '')}"></div><div class="field"><label for="w-v">vout (opcional)</label><input class="inp" id="w-v" name="vout" inputmode="numeric" autocomplete="off" value="${esc(u ? u.vout : '')}"></div></div>
-    <div class="switch"><span><span class="t">Comprado com cadastro (KYC)</span><br><span class="d">Fica marcado no UTXO</span></span><button class="tog ${ui.form.kyc ? 'on' : ''}" data-act="form-kyc" aria-pressed="${ui.form.kyc}" aria-label="KYC"></button></div>
+    <div class="switch"><span><span class="t">Comprado com cadastro (KYC)</span><br><span class="d" id="wd-kyc-d">Segue os aportes de origem do saque.</span></span><button class="tog ${ui.form.kyc ? 'on' : ''}" data-act="form-kyc" aria-pressed="${ui.form.kyc}" aria-label="KYC" aria-describedby="wd-kyc-d"></button></div>
     <p class="err form" hidden style="margin-top:12px"></p><button class="btn btn-p block" style="margin-top:12px" data-act="save-saque">${w ? 'Salvar alterações' : 'Registrar saque'}</button>
     ${w ? `<button class="btn btn-d block" style="margin-top:10px" data-act="del-saque" data-id="${w.id}">Desfazer saque</button>` : ''}`, { label: 'Saque', onOpen: wdAtualiza });
 }
 function updateWdCalc() { const el = $('#wd-calc'); if (!el) return; const sats = parseAmt(fv('sats')) || 0, fee = parseIntSafe(fv('fee')) || 0; const out = sats + fee, pct = out ? fee / out * 100 : 0, over = sats > 0 && pct > S().wdPct; el.classList.toggle('over', over); el.innerHTML = sats > 0 ? `Sai da corretora: <b>${esc(amtTxt(out))}</b> · taxa ${esc(pct.toLocaleString('pt-BR', { maximumFractionDigits: 2 }))}%${over ? `, acima do seu limite de ${esc(String(S().wdPct).replace('.', ','))}%` : ''}` : 'Informe os sats que chegaram na carteira.'; }
 function saveSaque() {
   const f = ui.form, w = f.id ? byId(state.saques, f.id) : null, u0 = w ? byId(state.utxos, w.utxoId) : null;
+  wdKyc(); const kAntes = saquesKyc();
   const date = fv('date'), sats = parseAmt(fv('sats')), fee = parseIntSafe(fv('fee')) || 0, txid = fv('txid').trim(), vout = fv('vout').trim(), ex = fv('ex').trim().slice(0, 60);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return formErr('Informe a data do saque.');
   if (!(sats > 0)) return formErr('Informe os sats que chegaram na carteira.');
@@ -5178,12 +5237,13 @@ function saveSaque() {
     else { const sid = uid(), u = { id: uid(), sats, address: a.id, wallet: a.wallet, type: a.type, label, date, txid, vout, origin: 'saque', saqueId: sid, kyc: f.kyc, frozen: false, spent: false }; state.utxos.push(u); state.saques.push({ id: sid, date, sats, fee, ex, utxoId: u.id, ...lt }); }
   });
   if (!ok) return false;
-  save(); closeSheet(); render(); toast(w ? 'Saque atualizado' : 'Saque registrado');
+  const nk = kycSegue(kAntes, w ? w.id : null);
+  save(); closeSheet(); render(); toast((w ? 'Saque atualizado' : 'Saque registrado') + kycSegueTxt(nk));
 }
 function delSaque(id) {
   const w = byId(state.saques, id); if (!w) return; const u = byId(state.utxos, w.utxoId);
   if (u && u.spent) return toast(`O UTXO deste saque foi gasto em ${fmtDate(u.spentAt)}. Desfaça antes essa transação.`);
-  confirmSheet('Desfazer saque?', `Os ${esc(fmtSats(w.sats + (w.fee || 0)))} sats voltam para o saldo da corretora e o UTXO é removido. O endereço continua registrado.`, 'Desfazer saque', () => { state.saques = state.saques.filter(x => x.id !== id); if (u) state.utxos = state.utxos.filter(x => x.id !== u.id); save(); closeSheet(); render(); toast('Saque desfeito'); }, true);
+  confirmSheet('Desfazer saque?', `Os ${esc(fmtSats(w.sats + (w.fee || 0)))} sats voltam para o saldo da corretora e o UTXO é removido. O endereço continua registrado.`, 'Desfazer saque', () => { const kAntes = saquesKyc(); state.saques = state.saques.filter(x => x.id !== id); if (u) state.utxos = state.utxos.filter(x => x.id !== u.id); const nk = kycSegue(kAntes); save(); closeSheet(); render(); toast('Saque desfeito' + kycSegueTxt(nk)); }, true);
 }
 
 const UN_DICA = { aportes: 'Um saque seu que não foi registrado: os sats já estão nos seus aportes, saem do saldo da corretora e a pilha não muda.', externo: 'Compra P2P, presente ou pagamento recebido: sats novos, que somam à pilha. Se você pagou por eles, informe o valor para somar ao total aportado.' };
@@ -5225,7 +5285,7 @@ function saveNewUtxo() {
 }
 
 function entradaPaga(u, fiat, note) {
-  const ap = { id: uid(), date: u.date, fiat: round2(fiat), price: round2(fiat / (u.sats / 1e8)), sats: u.sats, ex: '', note: (note || '').slice(0, 140), fee: 0, type: 'compra', dest: 'self', utxoId: u.id, entrada: true };
+  const ap = { id: uid(), date: u.date, fiat: round2(fiat), price: round2(fiat / (u.sats / 1e8)), sats: u.sats, ex: '', note: (note || '').slice(0, 140), fee: 0, type: 'compra', dest: 'self', utxoId: u.id, entrada: true, kyc: !!u.kyc };
   state.aportes.push(ap); Object.assign(u, { origin: 'aporte', aporteId: ap.id }); delete u.saqueId;
   if (isLabelTerceiros(u.label)) u.label = `Compra ${fmtYM(u.date.slice(0, 7))}`;
   return ap;
@@ -5275,6 +5335,7 @@ function saveEditUtxo() {
     const r = resolvePicker('e_', u.label || 'Endereço'); if (r.err) throw new Error(r.err);
     const a = addrById(r.aid), moved = u.address !== a.id, uu = byId(state.utxos, f.id);
     Object.assign(uu, { label: fv('label').trim().slice(0, 80), address: a.id, wallet: a.wallet, type: a.type, txid, vout, kyc: f.kyc, sats: s });
+    if (uu.origin === 'aporte') { const ap = byId(state.aportes, uu.aporteId) || state.aportes.find(x => x.utxoId === uu.id && !isSale(x)); if (ap && !isSale(ap)) ap.kyc = !!f.kyc; }
     if (!uu.spent) uu.frozen = f.frozen;
     if (moved) reestimateSpends();
     cascadeFrom(uu);
@@ -5870,7 +5931,7 @@ function mapaGrafo() {
     if (reg && LV.de.has(reg)) { c.k = LV.de.get(reg); c.R = rioDe(c.k, i); c.exIn = gb(c.k); }
     if (c.t === 'aportes') { c.A = c.aps.reduce((t, a) => t + a.sats, 0); if (c.R) bal.set(c.k, c.exIn + c.A); }
     else if (c.t === 'venda') { c.V = c.a.sats; if (c.R) { bal.set(c.k, c.exIn - c.V); c.chute = LV.chute.has(c.a); } }
-    else if (c.t === 'saque') { c.S = c.w.sats; c.F = c.w.fee || 0; if (c.R) { bal.set(c.k, c.exIn - c.S - c.F); c.R.nSaq++; c.chute = LV.chute.has(c.w); } c.uv = nasce(U.get(c.w.utxoId), i, 'saque'); }
+    else if (c.t === 'saque') { c.S = c.w.sats; c.F = c.w.fee || 0; if (c.R) { bal.set(c.k, c.exIn - c.S - c.F); c.R.nSaq++; c.chute = LV.chute.has(c.w); } c.uv = nasce(U.get(c.w.utxoId), i, 'saque'); c.kq = saqueKyc(c.w); c.mix = c.kq.mix; }
     else if (c.t === 'entrada') c.uv = nasce(c.u, i, 'entrada');
     else if (c.t === 'tx') {
       const sv = saidaVenda(c.sp); c.ins = []; c.outs = []; c.fee = c.sp.fee || 0;
@@ -6084,7 +6145,8 @@ function mapaGrafo() {
         est = hide ? `, com parte ${[e.v > 0.5 ? 'vendida' : '', e.w > 0.5 ? 'sacada para a carteira' : ''].filter(Boolean).join(' e ')}`
           : `; ${[e.v > 0.5 ? 'vendido' + qt(e.v).slice(1) : '', e.w > 0.5 ? 'sacado' + qt(e.w).slice(1) : '', e.r > 0.5 ? 'na corretora' + qt(e.r).slice(1) : ''].filter(Boolean).join('; ')}`;
       }
-      bolha(cx, cy, h, MAPA.CW, 'ap' + (c.R.j % 2 ? ' r2' : '') + (extra ? ' dividido' : ''), kk, `Aporte em ${fmtDate(c.d)} na ${c.R.nome}${qt(c.A)}${est}`, false, extra);
+      const semK = c.aps.every(apKyc) ? '' : c.aps.some(apKyc) ? ', com e sem KYC' : ', sem KYC';
+      bolha(cx, cy, h, MAPA.CW, 'ap' + (c.R.j % 2 ? ' r2' : '') + (extra ? ' dividido' : ''), kk, `Aporte em ${fmtDate(c.d)} na ${c.R.nome}${qt(c.A)}${semK}${est}`, false, extra);
       nos.set(kk, { tp: 'a', c, x: cx, y: cy });
     } else if (c.t === 'venda' && c.R) {
       const kk = 'v:' + c.a.id, h = th(c.V), yv = c.R.yB - th(c.exOut) - h, x1 = c.x + c.Lv;
@@ -6139,8 +6201,8 @@ function mapaGrafo() {
     if (v.d != null) { const c = cols[v.d]; x1 = v.fim === 'tx' ? c.x - MAPA.NW / 2 - c.Lin : c.x; }
     if (x1 > v.cx) poe('banda', cl, mapaReta(v.cx, x1 + 0.3, y0, v.h), ku, ku, ku);
     if (v.fim === 'sumiu') { const c = cols[v.d], x2 = c.x + c.Lx; poe('fita', 'se', mapaFita(c.x - 0.3, y0, x2, ySai, v.h), ku, ku, ku); poe('topo', 'pe tr', mapaPonta(x2 - 0.3, ySai, v.h), ku, ku, ku); }
-    const dif = difs.has(u.id), a = Math.max(v.h + 4, CAP);
-    bolha(v.cx, v.cy, v.h, MAPA.CW, cl + (dif ? ' dif' : ''), ku, rotU(u) + (dif ? ', KYC diferente do das entradas' : ''), false, dif ? `<ellipse class="av" cx="${mapaN(v.cx + MAPA.CW / 2)}" cy="${mapaN(v.cy - a / 2)}" rx="3.6" ry="3.6"/>` : '');
+    const dif = difs.has(u.id), a = Math.max(v.h + 4, CAP), ms = v.como === 'saque' && cols[v.b] && cols[v.b].mix;
+    bolha(v.cx, v.cy, v.h, MAPA.CW, cl + (dif ? ' dif' : '') + (ms ? ' mix' : ''), ku, rotU(u) + (dif ? ', KYC diferente do das entradas' : '') + (ms ? ', de saque com aportes com e sem KYC' : ''), false, dif ? `<ellipse class="av" cx="${mapaN(v.cx + MAPA.CW / 2)}" cy="${mapaN(v.cy - a / 2)}" rx="3.6" ry="3.6"/>` : '');
     nos.set(ku, { tp: 'u', v, x: v.cx, y: v.cy });
   }
   const fundo = [];
@@ -6292,7 +6354,7 @@ function mapaPopHTML(k) {
     const tx = u.origin === 'tx' && u.txId && byId(state.spends, u.txId) ? u.txId : sp ? sp.id : '';
     const cmp = [...M.nos.keys()].some(x => x[0] === 'u' && x !== k);
     return `<p class="mp-t"><b>${AMT(u.sats)}</b> ${tag(u.kyc)}</p>${lin(esc(walletName(u.wallet)) + (nome ? ' · ' + esc(nome) : ''))}${lin(`Nasceu em ${fmtDate(u.date)} · ${esc(utxoSource(u).t)}`)}${lin(gasto)}
-      ${dif ? '<p class="mp-av">O KYC deste UTXO não acompanhou o das entradas da transação que o criou.</p>' : ''}
+      ${dif ? '<p class="mp-av">O KYC deste UTXO não acompanhou o das entradas da transação que o criou.</p>' : ''}${mapaKycSaque(u)}
       <div class="mp-bt">${bt('edit-utxo', u.id, 'Abrir UTXO')}${tx ? bt('open-tx', tx, 'Ver transação') : ''}${dif ? bt('mapa-kyc', '', 'Corrigir o KYC', true) : ''}${cmp ? bt('mapa-cmp', '', 'Comparar UTXOs') : ''}</div>${mapaCard(k, 'up')}`;
   }
   if (n.tp === 't') {
@@ -6310,16 +6372,16 @@ function mapaPopHTML(k) {
   }
   const cor = R => R ? lin(`${esc(R.nome)}${R.cnpj ? ` · CNPJ ${esc(cnpjFmt(R.cnpj))}` : ''}`) : '';
   if (n.tp === 'a') {
-    const c = n.c, a = c.aps[0];
-    return `<p class="mp-t"><b>${AMT(c.A)}</b> ${tag(true)}</p>${lin(`Aporte em ${fmtDate(c.d)}${a && a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${lin(`Saldo da corretora depois dele: ${AMT(c.exOut)}`)}${mapaLinTxt(k)}${lin('A corretora tem o seu cadastro: o saldo dela tem KYC.')}${a ? `<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir aporte')}</div>` : ''}${mapaCard(k, 'dn')}`;
+    const c = n.c, a = c.aps[0], ka = apKyc(a);
+    return `<p class="mp-t"><b>${AMT(c.A)}</b> ${tag(ka)}</p>${lin(`Aporte em ${fmtDate(c.d)}${a && a.price > 0 ? ` a ${esc(fmtMoney(a.price, cur()))}` : ''}`)}${cor(c.R)}${lin(`Saldo da corretora depois dele: ${AMT(c.exOut)}`)}${mapaLinTxt(k)}${lin(ka ? 'A corretora tem o seu cadastro: o saldo dela tem KYC.' : 'Aporte sem KYC: um saque só de aportes sem KYC gera UTXO sem KYC.')}${a ? `<div class="mp-bt">${bt('edit-aporte', a.id, 'Abrir aporte')}</div>` : ''}${mapaCard(k, 'dn')}`;
   }
   if (n.tp === 'r') {
-    const g = n.g;
-    return `<p class="mp-t"><b>${AMT(g.sats)}</b> ${tag(true)}</p>${cor(n.R)}${lin(`Saldo de ${fmtDate(g.d0)} ${g.d1 ? 'a ' + fmtDate(g.d1) : 'até hoje'}`)}${lin('A corretora mistura os saldos: o caminho em meia-luz mostra de onde eles podem ter vindo e para onde podem ter ido. Cada corretora tem o seu rio.')}`;
+    const g = n.g, kr = rioKyc(n.R.k);
+    return `<p class="mp-t"><b>${AMT(g.sats)}</b> ${tag(kr.kyc)}</p>${cor(n.R)}${lin(`Saldo de ${fmtDate(g.d0)} ${g.d1 ? 'a ' + fmtDate(g.d1) : 'até hoje'}`)}${lin('A corretora mistura os saldos: o caminho em meia-luz mostra de onde eles podem ter vindo e para onde podem ter ido. Cada corretora tem o seu rio.')}${kr.txt ? lin(kr.txt) : ''}`;
   }
   if (n.tp === 'w') {
     const c = n.c, w = c.w, u = w.utxoId ? byId(state.utxos, w.utxoId) : null;
-    return `<p class="mp-t"><b>${AMT(w.sats)}</b></p>${lin(`Saque em ${fmtDate(w.date)}`)}${cor(c.R)}${c.chute ? `<p class="mp-av">${w.ex && !isDefEx(w.ex) ? `"${esc(w.ex)}" não tem aporte registrado` : 'O saque não diz a corretora'}: ele saiu da ${esc(c.R.nome)}, a de mais saldo nessa data. Para mudar, abra o saque e escreva o nome da corretora.</p>` : ''}${lin(`Taxa de saque: ${emSats(w.fee || 0)}`)}${mapaLinTxt(k)}${c.uv ? '' : lin(u ? 'O UTXO deste saque aparece antes da data dele: confira as datas.' : 'Saque sem UTXO registrado.')}<div class="mp-bt">${bt('edit-saque', w.id, 'Abrir saque')}${u ? bt('edit-utxo', u.id, 'Abrir UTXO') : ''}</div>`;
+    return `<p class="mp-t"><b>${AMT(w.sats)}</b>${u ? ' ' + tag(!!u.kyc) : ''}</p>${lin(`Saque em ${fmtDate(w.date)}`)}${cor(c.R)}${c.chute ? `<p class="mp-av">${w.ex && !isDefEx(w.ex) ? `"${esc(w.ex)}" não tem aporte registrado` : 'O saque não diz a corretora'}: ele saiu da ${esc(c.R.nome)}, a de mais saldo nessa data. Para mudar, abra o saque e escreva o nome da corretora.</p>` : ''}${lin(`Taxa de saque: ${emSats(w.fee || 0)}`)}${mapaLinTxt(k)}${c.uv ? '' : lin(u ? 'O UTXO deste saque aparece antes da data dele: confira as datas.' : 'Saque sem UTXO registrado.')}${u ? mapaKycSaque(u, true) : ''}<div class="mp-bt">${bt('edit-saque', w.id, 'Abrir saque')}${u ? bt('edit-utxo', u.id, 'Abrir UTXO') : ''}</div>`;
   }
   if (n.tp === 'v') {
     const c = n.c, a = c.a;
@@ -6430,7 +6492,7 @@ function mapaCmpKyc(C) {
     if (!liga) continue;
     av.push(liga[0] === 't' || liga[0] === 'u' ? `${CMP_L[j]} (sem KYC) já está ligado a ${CMP_L[i]} (com KYC) na blockchain, ${mapaCmpNo(liga)}.` : `${CMP_L[j]} (sem KYC) tem origem em comum com ${CMP_L[i]} (com KYC), ${mapaCmpNo(liga)}.`);
   }
-  C.sets.forEach((st, i) => { const mx = [...st].find(n => n[0] === 't' && M.nos.get(n).c.mix); if (mx) av.push(`${CMP_L[i]} vem de uma mistura de KYC, ${mapaCmpNo(mx)}.`); });
+  C.sets.forEach((st, i) => { const mx = [...st].find(n => (n[0] === 't' || n[0] === 'w') && M.nos.get(n).c.mix); if (mx) av.push(`${CMP_L[i]} vem de uma mistura de KYC, ${mapaCmpNo(mx)}.`); });
   return av;
 }
 function mapaCmpResumo(C) {
@@ -6525,6 +6587,21 @@ function kycDifs() {
     for (const o of sp.outputs) if (o.kind === 'own' && o.utxo && k.has(o.utxo) && k.get(o.utxo) !== esp) { difs.push({ id: o.utxo, para: esp, tx: sp.id }); k.set(o.utxo, esp); }
   }
   return difs;
+}
+
+function mapaKycSaque(u, noSaque) {
+  const w = u.origin === 'saque' && u.saqueId ? byId(state.saques, u.saqueId) : null, k = w ? saqueKyc(w) : null; if (!k || k.vazio) return '';
+  const ls = [];
+  if (k.mix) ls.push(noSaque ? 'Mistura de KYC: este saque juntou aportes com e sem KYC, e o UTXO ficou com KYC.' : 'Nasceu de um saque com aportes com e sem KYC: ficou com KYC.');
+  if (k.kyc !== !!u.kyc) ls.push(`Pelos aportes de origem, ${noSaque ? 'o UTXO deste saque' : 'este UTXO'} seria ${k.kyc ? 'com' : 'sem'} KYC; ele está ${u.kyc ? 'com' : 'sem'} KYC. Para mudar, abra o ${noSaque ? 'saque' : 'UTXO ou o saque'}.`);
+  return ls.map(t => `<p class="mp-av">${t}</p>`).join('');
+}
+function rioKyc(k) {
+  const LV = lotes().LV, aps = state.aportes.filter(a => !isSale(a) && LV.de.get(a) === k), sem = aps.filter(a => !apKyc(a)).length;
+  const dep = state.spends.some(sp => sp.outputs.some(o => o.kind === 'ex' && (LV.de.get(o) || EX_NI) === k));
+  if (!sem) return { kyc: true, txt: '' };
+  if (sem === aps.length && !dep) return { kyc: false, txt: 'Aportes sem KYC: o saldo desta corretora não está ligado a um cadastro.' };
+  return { kyc: true, txt: 'Aportes com e sem KYC: cada saque leva o KYC dos aportes de origem, e com os dois juntos fica com KYC.' };
 }
 function kycCorrige() {
   const difs = kycDifs(); if (!difs.length) return;
