@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NzJ0Z0p+mZGK6ARQ+p2O+3J/qpifEfuUu/CDutOHBFA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7c+dQWwD4KDe4AYltVeUSEztWpQ0vkZdMHLKLaTWz7Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -286,11 +286,63 @@ p.tx-redes{margin:-2px 0 12px}
 .selbar .btn-q{background:var(--bg);color:var(--ink)}
 .wallet-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;font-weight:600;font-size:14px;background:var(--surface)}
 
-.progress{display:flex;align-items:center;gap:14px}
-.ring{width:64px;height:64px;flex:none}
-.ring circle{fill:none;stroke-width:7}
-.ring .bgc{stroke:var(--line)} .ring .fgc{stroke:var(--orange);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
-.ring text{font-family:var(--fc);font-weight:800;font-size:19px;fill:var(--ink)}
+.tm-hero-sec{padding:6px 0 0}
+.tm-hero{padding:18px 16px 18px}
+.tm-num{margin:2px 0 0}
+.tm-num .u{font-size:.34em}
+.tm-seg{display:flex;gap:5px;margin:16px 0 6px}
+.tm-seg i{flex:var(--n) 1 0;height:10px;border-radius:999px;background:var(--line);overflow:hidden;position:relative}
+.tm-seg i b{position:absolute;left:0;top:0;bottom:0;width:var(--p);background:var(--orange);border-radius:999px}
+.tm-segleg{display:flex;gap:5px;font-family:var(--fc);font-weight:700;font-size:13px;color:var(--muted)}
+.tm-segleg span{flex:var(--n) 1 0}
+.tm-status{justify-content:flex-start;text-align:left;gap:12px;padding:10px 14px;min-height:60px}
+.tm-status .ic{color:var(--orange-txt)}
+.tm-status small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.tm-status b{display:block;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.25}
+.tm-cta{margin-top:12px}
+.tm-mods,.tm-lics{display:grid;gap:12px}
+.tm-mod,.tm-lic{position:relative;display:flex;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;color:var(--ink);transition:transform .12s}
+.tm-mod:active,.tm-lic:active{transform:scale(.985)}
+.tm-mod{align-items:flex-start;padding:14px 10px 14px 12px}
+.tm-mod.atual,.tm-lic.atual{border-color:var(--hero-borda);background:radial-gradient(120% 90% at 100% 0%,var(--brilho) 0%,rgba(247,147,26,0) 58%),var(--surface);box-shadow:0 0 0 1.5px var(--orange) inset}
+.tm-badge{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--fc);font-weight:800;font-size:19px;color:var(--muted);background:var(--surface)}
+.tm-badge svg{width:20px;height:20px}
+.tm-mod.feito .tm-badge,.tm-lic.feita .n{background:var(--orange);border-color:var(--orange);color:#000}
+.tm-mod.atual .tm-badge,.tm-lic.atual .n{border-color:var(--orange);color:var(--ink);box-shadow:0 0 0 4px var(--brilho)}
+.tm-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.tm-top{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;min-height:24px}
+.tm-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm-mod.atual .tm-k,.tm-k.at{color:var(--orange-txt)}
+.tm-chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap}
+.tm-chip.ok{background:var(--surface-2);color:var(--ink)}
+.tm-chip.ok i{font-style:normal;color:var(--orange-txt)}
+.tm-chip.at{background:var(--orange);color:#000}
+.tm-chip.px{background:var(--surface-2);color:var(--muted)}
+.tm-t{font-family:var(--fc);font-weight:800;font-size:23px;line-height:1.1;margin:3px 0 3px;text-wrap:balance}
+.tm-d{font-size:14px;color:var(--muted);line-height:1.4}
+.tm-bar{display:flex;align-items:center;gap:10px;margin-top:10px}
+.tm-bar .meter{flex:1;margin:0;height:8px}
+.tm-bar>span:last-child{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;min-width:3.7em;text-align:right}
+.tm-next{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.3}
+.tm-next small{display:block;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tm-next b{font-weight:700}
+.tm-mod .chev,.tm-lic .chev{flex:none;align-self:center;color:var(--muted);font-size:20px;line-height:1}
+.tm-mhero .tm-mt{font-family:var(--fc);font-weight:800;font-size:clamp(30px,9vw,36px);line-height:1.02;margin:4px 0 6px}
+.tm-mhero .tm-md{font-size:15px;color:var(--muted);margin:0}
+.tm-lic{align-items:center;padding:13px 10px 13px 12px}
+.tm-lic .n{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--fc);font-weight:800;font-size:17px;color:var(--muted);background:var(--surface)}
+.tm-lic .n svg{width:18px;height:18px}
+.tm-lic:not(:last-child)::after{content:"";position:absolute;left:30px;top:100%;width:2px;height:13px;background:var(--line)}
+.tm-lic.feita:not(:last-child)::after{background:var(--orange)}
+.tm-lb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tm-eb{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-txt)}
+.tm-lic .t{font-weight:700;line-height:1.3}
+.tm-lic .t .tag{margin-left:4px;vertical-align:1px;white-space:nowrap}
+.tm-lic .s{font-size:13.5px;color:var(--muted);line-height:1.4}
+.article .tm-lk{font-size:12.5px;line-height:1.3;margin:12px 0 0;max-width:none}
+.tm-gk{margin:20px 0 0}
+.tm-gt{font-family:var(--fc);font-weight:800;font-size:22px;line-height:1.1;margin:2px 0 10px}
+.tm-onde{margin:-2px 0 0}
 .lesson{display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 0}
 .lesson .n{grid-row:1/3;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--fc);font-weight:800;font-size:17px}
 .lesson.done .n{background:var(--orange);border-color:var(--orange);color:#000}
@@ -792,9 +844,6 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .refazer-testes{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:12px 0 0}
 .quiz-feito .ic.novo{background:var(--surface-2);color:var(--ink);font-size:19px;font-weight:800;line-height:1}
 .lesson .t .tag{margin-left:4px;vertical-align:1px;white-space:nowrap}
-.trilha-fim{margin:8px 0 0;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
-.trilha-fim b{display:block;font-family:var(--fc);font-size:21px;font-weight:800}
-.trilha-fim p{margin:4px 0 12px}
 @media (max-width:359px){.quiz-feito{grid-template-columns:auto minmax(0,1fr)}.quiz-feito .btn{grid-column:1/-1}}
 .ap-lista .row-btn .b:not(.r){grid-column:1/-1}
 .ap-lista .row-btn .hj{font-size:13.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
@@ -952,6 +1001,16 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 const KRIPTOBR_URL = 'https://kriptobr.com/?afiliado=17474';
 const KSTEEL_URL = 'https://kriptobr.com/acessorios/', FATOR2_URL = 'https://fator2.com/', ACADEMY_URL = 'https://kriptobr.com/courses/', KRIPTOHOJE_URL = 'https://kriptohoje.com/';
 
+
+const TRILHA_V = 2;
+const MODULOS = [
+  { id: 'm1', t: 'Iniciante e corretora', d: 'Fundamentos, sats e halving, aporte fixo, a primeira compra e a pilha registrada.', licoes: ['hold', 'soberania', 'porque', 'dca', 'pilha', 'quedas', 'comprar', 'conta', 'ir', 'chaves'] },
+  { id: 'm2', t: 'Hot wallet', d: 'A primeira carteira sua: seed, endereço novo, tipos de endereço, taxas e transações.', licoes: ['celular', 'seed', 'golpes', 'endereco', 'tipos', 'taxas', 'mempool', 'txid', 'rbf', 'lightning'] },
+  { id: 'm3', t: 'P2P e privacidade', d: 'Compra sem cadastro, UTXOs, etiquetas, Mapa dos sats, Coin Control e OpSec.', licoes: ['p2p', 'utxo', 'privacidade', 'mapa', 'coin', 'poeira', 'opsec'] },
+  { id: 'm4', t: 'Hardware wallet', d: 'A pilha a frio: backup físico, passphrase, PSBT e herança.', licoes: ['carteiras', 'backup', 'passphrase', 'psbt', 'heranca'] },
+  { id: 'm5', t: 'Expert', d: 'xpub, multisig, nó próprio e computação quântica.', licoes: ['enderecos', 'xpub', 'multisig', 'no', 'quantica'] }
+];
+
 const LESSONS = [
   {
     id: 'hold', title: 'O que é o Hold BTC 100', sum: 'Um valor fixo em bitcoin todo mês, registrado e guardado no longo prazo.',
@@ -965,14 +1024,30 @@ const LESSONS = [
     quiz: { q: 'Qual é a ideia central do Hold BTC 100?', o: ['Comprar um valor fixo todo mês e manter no longo prazo', 'Comprar só quando o preço cair bastante', 'Vender sempre que o preço subir 20%'], a: 0, why: 'O método tira a emoção da decisão: o mesmo valor, todo mês, por muitos anos.' }
   },
   {
-    id: 'porque', title: 'Por que bitcoin', sum: 'Oferta limitada, regras previsíveis e ninguém no controle.',
+    id: 'soberania', title: 'Soberania financeira: por que bitcoin', sum: 'Um dinheiro que ninguém imprime, congela ou censura, e que dá para juntar aos poucos.',
     body: [
-      { p: 'Só vão existir <b>21 milhões de bitcoins</b>, e mais de 20 milhões já foram emitidos: a marca foi passada em março de 2026. A emissão de novas moedas cai pela metade a cada 210 mil blocos, mais ou menos a cada quatro anos: é o <b>halving</b>. O último foi em abril de 2024, quando a recompensa por bloco caiu para 3,125 BTC. O próximo está previsto para 2028.' },
-      { p: 'Ninguém pode imprimir mais bitcoin. As regras são verificadas por milhares de computadores no mundo todo, e qualquer pessoa pode conferir.' },
-      { p: 'Ele também é divisível: <b>1 BTC = 100 milhões de satoshis</b> (sats). Você não precisa comprar um bitcoin inteiro. Com R$ 100 você compra alguns milhares de sats.' },
+      { p: '<b>Soberania financeira</b> é decidir sobre o próprio dinheiro sem pedir licença. Quem viveu o Plano Collor lembra: em março de 1990, o governo bloqueou por 18 meses o dinheiro de contas e poupanças acima de um limite.' },
+      { p: 'A inflação tira o resto devagar: R$ 100 de hoje compram o que menos de R$ 12 compravam em julho de 1994, quando o real nasceu (IPCA).' },
+      { h: 'O que o bitcoin muda' },
+      { list: ['<b>Escasso:</b> só 21 milhões, com emissão que cai pela metade a cada quatro anos (halving). Ninguém imprime mais, e a próxima lição explica como.', '<b>Divisível:</b> 1 BTC = 100 milhões de sats. Dá para juntar aos poucos, e a próxima lição faz as contas.', '<b>Seu de verdade:</b> na sua carteira, ninguém congela nem bloqueia. O Módulo 2 mostra como.', '<b>Sem fronteira:</b> vai para qualquer lugar do mundo, a qualquer hora, sem intermediário.'] },
+      { p: 'Soberania não é sonegação: o bitcoin continua sujeito ao Imposto de Renda, e a lição de IR, neste módulo, mostra como declarar.' },
       { h: 'Os riscos existem' },
       { list: ['O preço oscila muito, para cima e para baixo.', 'Regras de impostos e regulação podem mudar.', 'Erros de custódia (perder a seed, cair em golpe) são irreversíveis.'] },
       { tip: 'Invista só o que pode ficar parado por anos. Reserva de emergência vem antes.' }
+    ],
+    quiz: { q: 'O que torna o bitcoin escasso?', o: ['Um limite de 21 milhões, conferido por milhares de computadores', 'A decisão de um banco central', 'O preço alto'], a: 0, why: 'A oferta máxima está nas regras da rede, e cada nó confere. Ninguém pode emitir além disso.' }
+  },
+  {
+    id: 'porque', title: 'Escasso e divisível: 1 BTC = 100 milhões de sats', sum: 'Só 21 milhões, emissão que cai pela metade a cada quatro anos e cada bitcoin dividido em sats.',
+    body: [
+      { p: 'Só vão existir <b>21 milhões de bitcoins</b>, e mais de 20 milhões já foram emitidos: a marca foi passada em março de 2026. Ninguém pode imprimir mais: as regras são conferidas por milhares de computadores no mundo todo.' },
+      { h: 'O halving' },
+      { p: 'A emissão nova cai pela metade a cada 210 mil blocos, mais ou menos a cada quatro anos. Em abril de 2024, a recompensa por bloco caiu para 3,125 BTC. No próximo halving, previsto para 2028 (bloco 1.050.000), cai para 1,5625 BTC. A emissão termina por volta de 2140.' },
+      { h: 'Divisível até o sat' },
+      { p: '<b>1 BTC = 100 milhões de satoshis</b> (sats). Você não precisa comprar um bitcoin inteiro: com R$ 100 você já compra milhares de sats.' },
+      { h: 'Na conta' },
+      { list: ['1 sat = 0,00000001 BTC', '100 mil sats = 0,001 BTC', '1 milhão de sats = 0,01 BTC', '<b>100.000.000 sats (100 milhões) = 1 BTC</b>'] },
+      { tip: 'No app, a pilha aparece em sats, e cada aporte soma, mesmo quando é pequeno.' }
     ],
     quiz: { q: 'Quantos satoshis existem em 1 bitcoin?', o: ['1 milhão', '100 milhões', '21 milhões'], a: 1, why: '1 BTC = 100.000.000 sats. O app mostra sua pilha em sats para facilitar a leitura de valores pequenos.' }
   },
@@ -988,6 +1063,18 @@ const LESSONS = [
     quiz: { q: 'Se o preço do bitcoin cai pela metade, o seu aporte de R$ 100 compra…', o: ['Metade dos sats', 'O dobro de sats', 'A mesma quantidade de sats'], a: 1, why: 'Com o preço pela metade, cada real compra o dobro de sats. É por isso que quedas ajudam quem aporta todo mês.' }
   },
   {
+    id: 'pilha', title: 'Registrar e acompanhar a pilha', sum: 'Cada aporte registrado vira preço médio, resultado e meses no Início.',
+    body: [
+      { p: 'O app só sabe o que você registra. Logo depois de cada compra, toque no <b>+</b> e anote o valor pago, a cotação (ou os sats recebidos) e a corretora, como estão no comprovante.' },
+      { h: 'O que o app calcula' },
+      { list: ['<b>Preço médio:</b> o que você pagou dividido pelo bitcoin que comprou, como na lição anterior.', '<b>Resultado:</b> quanto a pilha vale hoje, pela cotação, comparado com o que você pagou.', '<b>Seus meses:</b> no Início, cada mês com aporte fica laranja, com um visto, e a contagem mostra a constância.', '<b>Meta:</b> quanto da sua meta em sats já está na pilha e quantos aportes faltam.'] },
+      { p: 'A pilha aparece em <b>sats</b>, a unidade da Lição 3. Um toque no número troca para BTC.' },
+      { p: 'Os registros ficam só no seu aparelho, sem cadastro nem servidor. Faça o backup do app de tempos em tempos, em Configurações.' },
+      { tip: 'Os dados de exemplo, com a faixa "Você está vendo um exemplo", servem só para conhecer o app. Para registrar os seus, apague o exemplo primeiro.' }
+    ],
+    quiz: { q: 'De onde o app tira o seu preço médio?', o: ['Dos aportes que você registrou', 'Da cotação do dia', 'Da corretora, pela internet'], a: 0, why: 'O preço médio é a conta dos seus próprios registros: quanto você pagou e quanto bitcoin recebeu. Por isso cada compra precisa ser registrada.' }
+  },
+  {
     id: 'quedas', title: 'Quedas fazem parte', sum: 'O bitcoin já caiu mais de 70% várias vezes. Quem manteve o plano passou por todas.',
     body: [
       { p: 'Medido em reais, o bitcoin teve quedas de 70% ou mais em relação ao topo anterior em 2015, entre 2018 e 2019, e em 2022. Depois do topo de outubro de 2025, veio outra: em julho de 2026, o preço em dólar estava mais de 50% abaixo do recorde. Em todas, quem continuou aportando acumulou sats mais baratos.' },
@@ -1001,7 +1088,7 @@ const LESSONS = [
   {
     id: 'comprar', title: 'Como comprar com segurança', sum: 'Compare o custo total e desconfie de quem procura você.',
     body: [
-      { p: 'Você pode comprar em corretoras brasileiras, em apps de bitcoin ou diretamente de outra pessoa (P2P). Corretoras exigem cadastro com documentos (KYC).' },
+      { p: 'Você pode comprar em corretoras brasileiras, em apps de bitcoin ou diretamente de outra pessoa (P2P, com os cuidados do Módulo 3). Corretoras exigem cadastro com documentos (KYC).' },
       { h: 'O custo real de uma compra' },
       { list: ['Taxa de compra anunciada.', 'Spread: a diferença entre a cotação de mercado e a que você paga.', 'Taxa de saque para a sua carteira.'] },
       { p: 'Prefira plataformas que permitam sacar para a sua própria carteira. Bitcoin que não pode sair da plataforma não é seu de verdade.' },
@@ -1012,61 +1099,119 @@ const LESSONS = [
     quiz: { q: 'O que compõe o custo real de uma compra de bitcoin?', o: ['Só a taxa anunciada', 'Taxa de compra, spread e taxa de saque', 'Nada: comprar bitcoin é sempre grátis'], a: 1, why: 'Uma plataforma "sem taxa" pode cobrar no spread ou no saque. Compare os sats que chegam na sua carteira.' }
   },
   {
+    id: 'conta', title: 'Proteja a sua conta na corretora', sum: '2FA de verdade, senha única e saque só para endereços cadastrados.',
+    body: [
+      { p: 'Enquanto os sats estão na corretora, a conta é a porta deles. Quem entra nela pode sacar tudo para outro endereço, e saque de bitcoin não volta.' },
+      { h: 'O segundo fator (2FA)' },
+      { list: ['<b>Chave de segurança física:</b> a mais forte. Ela só funciona no site verdadeiro, o que barra o phishing.', '<b>App autenticador:</b> códigos gerados no próprio celular, sem passar pela operadora.', '<b>SMS:</b> o mais fraco. Um chip clonado ou trocado entrega os códigos a quem aplica o golpe.'] },
+      { h: 'Os outros cuidados' },
+      { list: ['Senha longa e única, guardada num gerenciador de senhas.', 'Código antiphishing, onde a corretora oferece: ele aparece nos e-mails verdadeiros e falta nos falsos.', 'Lista de endereços de saque, com trava para endereço novo: o saque só vai para carteiras que você cadastrou.', 'Um e-mail usado só para a corretora, também com 2FA.'] },
+      { ks: 'f2' }
+    ],
+    quiz: { q: 'Qual segundo fator é o mais fraco?', o: ['Chave de segurança física', 'App autenticador', 'Código por SMS'], a: 2, why: 'O SMS depende da operadora: com um chip clonado ou trocado, os códigos vão para quem aplica o golpe. O app autenticador e a chave física não passam por ela.' }
+  },
+  {
+    id: 'ir', title: 'Imposto de Renda (regras de 2026)', sum: 'Declarar pelo custo de aquisição e entender quando a venda paga imposto.',
+    body: [
+      { h: 'Declaração anual' },
+      { p: 'Bitcoin vai na ficha <b>Bens e Direitos</b>, <b>Grupo 08 (Criptoativos), Código 01 (Bitcoin)</b>. Os dois campos de situação, <b>31/12 do ano anterior</b> e <b>31/12 do ano da declaração</b>, levam o <b>custo de aquisição</b> do bitcoin que você tinha em cada data: quanto pagou, com as taxas. Nunca o valor de mercado: a cotação de 31/12 não vai em campo nenhum.' },
+      { p: 'Na <b>Discriminação</b> vão a quantidade e onde ele está guardado: o nome e o CNPJ da corretora ou, na autocustódia, o modelo da carteira.' },
+      { p: 'Quem entrega a declaração inclui o bitcoin quando o custo de aquisição dele é de R$ 5 mil ou mais em 31 de dezembro; abaixo disso, informar é opcional. Ter bitcoin, por si só, não obriga a entregar a declaração: isso depende das outras regras da Receita, como renda, patrimônio ou ganho de capital.' },
+      { h: 'Quando há venda' },
+      { list: ['Em plataformas nacionais, se o total vendido no mês for de até R$ 35 mil, o ganho é isento.', 'Acima disso, o ganho é tributado de 15% a 22,5%, com DARF até o último dia útil do mês seguinte: código 1897 para vendas desde maio de 2026 (antes, 4600).', 'Em plataformas no exterior (Lei 14.754/2023), o ganho é tributado a 15% na declaração anual, sem a isenção de R$ 35 mil.', 'Trocar bitcoin por outra criptomoeda também conta como venda, e pagar uma compra com bitcoin também: pelo valor do que você comprou.'] },
+      { p: 'A MP 1.303/2025, que propunha alíquota única de 17,5%, perdeu a validade em outubro de 2025; as regras acima seguem valendo. A DeCripto é uma obrigação de informar operações, não um imposto novo: desde julho de 2026, quem vende direto da própria carteira (P2P) ou usa corretora no exterior a entrega pelo e-CAC nos meses em que essas operações passam de R$ 35 mil.' },
+      { tip: 'O app monta um resumo do custo de aquisição em 31/12 de cada ano. Não é aconselhamento tributário: confirme com um serviço de contabilidade.', act: 'open-ir', actLabel: 'Abrir relatório para o IR' }
+    ],
+    quiz: { q: 'Na ficha Bens e Direitos, o que vai nos campos “Situação em 31/12”?', o: ['O valor de mercado do bitcoin em cada 31/12', 'O custo de aquisição do bitcoin que você tinha em cada 31/12', 'A soma de tudo o que você comprou, mesmo o que já vendeu'], a: 1, why: 'Os dois campos, do ano anterior e do ano da declaração, levam o custo, com as taxas, do bitcoin que você tinha em cada data, nunca a cotação. A quantidade e onde ele está guardado vão na Discriminação. O valor de mercado só entra na conta quando você vende: o ganho é o valor recebido menos o custo.' }
+  },
+  {
     id: 'chaves', title: 'Sem chaves, sem bitcoin', sum: 'Na corretora você tem uma promessa. Na sua carteira você tem o bitcoin.',
     body: [
       { p: 'Quando o bitcoin fica na corretora, quem controla as chaves é a empresa. Você tem um saldo na tela, que depende dela continuar funcionando e honrando os saques.' },
       { p: 'A Mt. Gox (2014) e a FTX (2022) quebraram. Quem era cliente esperou anos para reaver parte do que tinha. Por isso a frase: <i>not your keys, not your coins</i>.' },
       { p: 'Na <b>autocustódia</b>, você guarda as próprias chaves. Ninguém pode congelar ou perder seus bitcoins por você. Em troca, a responsabilidade pela segurança passa a ser sua.' },
       { h: 'Uma estratégia comum' },
-      { p: 'Acumular alguns aportes na corretora e sacar de tempos em tempos para a sua carteira, quando a taxa de saque fica pequena em relação ao valor. A aba Carteira calcula esse ponto para você.' }
+      { p: 'Acumular alguns aportes na corretora e sacar de tempos em tempos para a sua carteira, quando a taxa de saque fica pequena em relação ao valor. A aba Carteira calcula esse ponto para você.' },
+      { h: 'No saque para a sua carteira' },
+      { p: 'Pelas regras do Banco Central (Resolução BCB 521), a corretora precisa identificar a quem pertence a carteira de autocustódia que recebe o saque. Por isso ela pode pedir que você confirme que a carteira é sua e, em alguns casos, a origem do dinheiro, e segurar o saque até concluir a análise. Desde 1º de outubro de 2026, saques e depósitos a partir do equivalente a US$ 10 mil entre corretoras e carteiras próprias devem ser comunicados ao Coaf (Resolução BCB 588): é uma comunicação automática, pelo valor, que não proíbe a operação nem quer dizer suspeita.' },
+      { tip: 'Para sacar, você precisa de uma carteira sua. O Módulo 2 começa por ela: a primeira carteira, no celular.' }
     ],
     quiz: { q: 'O que significa "not your keys, not your coins"?', o: ['Quem controla as chaves privadas controla os bitcoins', 'Bitcoin precisa da senha do seu banco', 'As chaves são opcionais'], a: 0, why: 'Bitcoin é controlado por chaves. Se outra pessoa tem as chaves, ela decide se você pode sacar.' }
   },
   {
-    id: 'carteiras', title: 'Carteiras: quente, fria e hardware', sum: 'Comece simples e suba a segurança conforme a pilha cresce.',
+    id: 'celular', title: 'Sua primeira carteira: o app no celular', sum: 'Comece a autocustódia com pouco, numa carteira só de bitcoin.',
     body: [
-      { p: 'Uma <b>carteira quente</b> é um app no celular ou no computador. É prática para começar e para valores pequenos, mas fica num aparelho conectado à internet.' },
-      { p: 'Uma <b>carteira fria</b>, normalmente uma <b>hardware wallet</b>, é um dispositivo dedicado que guarda as chaves e assina as transações sem expor as chaves ao computador ou ao celular. É indicada quando o valor guardado cresce.' },
-      { h: 'Cuidados na compra e no uso' },
-      { list: ['Compre o dispositivo novo, lacrado e de revenda oficial.', 'Nunca use um dispositivo que chegou com as palavras já preenchidas.', 'Confira o endereço de recebimento na tela do próprio dispositivo.', 'Mantenha o firmware atualizado pelo app oficial do fabricante.'] },
-      { ks: 'hw' }
+      { p: 'Uma <b>carteira quente</b> (<i>hot wallet</i>) é um app no celular ou no computador que gera e guarda as suas chaves. Os sats deixam de depender da corretora: só quem tem as chaves move o saldo.' },
+      { p: 'O preço da praticidade é que o celular vive conectado e roda outros apps. Por isso a carteira quente serve para começar a autocustódia e para valores menores.' },
+      { h: 'Como escolher' },
+      { list: ['Uma carteira só de bitcoin, de código aberto e com anos de uso.', 'Baixada da loja oficial do celular ou do site do projeto, conferindo o nome de quem publica.', 'Que mostre a seed na criação e deixe conferir o backup.'] },
+      { h: 'Antes do primeiro depósito' },
+      { list: ['Anote a seed no papel, offline, como a próxima lição ensina.', 'Envie primeiro uma quantia pequena, confira a chegada e só depois o resto.', 'Proteja o celular com bloqueio de tela e a carteira com PIN ou biometria.'] },
+      { tip: 'Quando a pilha crescer, o lugar dela é uma hardware wallet, o assunto do Módulo 4. A carteira do celular continua útil para valores menores.' }
     ],
-    quiz: { q: 'Sua hardware wallet chegou com uma folha de 24 palavras já preenchida. O que fazer?', o: ['Usar normalmente', 'Não usar: é golpe', 'Guardar a folha como backup extra'], a: 1, why: 'As palavras devem ser geradas pelo próprio dispositivo, na sua frente. Se vieram prontas, alguém já conhece as suas chaves.' }
+    quiz: { q: 'Para que serve a carteira no celular?', o: ['Começar a autocustódia com valores menores', 'Guardar a pilha inteira por muitos anos', 'Deixar a seed salva na nuvem'], a: 0, why: 'O celular vive conectado e roda outros apps. A carteira quente é ótima para começar e para valores menores; a pilha grande vai para a hardware wallet.' }
   },
   {
-    id: 'seed', title: 'Frase de recuperação (seed)', sum: 'Quem tem as 12 ou 24 palavras tem os bitcoins.',
+    id: 'seed', title: 'Frase-semente (seed): de 12 a 24 palavras', sum: 'Quem tem as palavras tem os bitcoins: 12 ou 24 no BIP-39, 20 no SLIP-39.',
     body: [
-      { p: 'A seed é uma lista de 12 ou 24 palavras (padrão BIP-39) que recria a sua carteira em qualquer dispositivo compatível. Se o celular quebrar ou a hardware wallet sumir, é a seed que recupera tudo.' },
+      { p: 'A seed é um conjunto de <b>12 a 24 palavras</b>, numa ordem exata, que recria a sua carteira em qualquer dispositivo compatível. Se o celular quebrar ou a hardware wallet sumir, é a seed que recupera tudo.' },
+      { h: 'Os dois padrões' },
+      { list: ['<b>BIP-39:</b> 12 ou 24 palavras, o padrão da maioria das carteiras (existem também 15, 18 e 21).', '<b>SLIP-39:</b> 20 palavras, o padrão das Trezor Safe ao criar uma carteira nova (backup de uma parte só).', '<b>SLIP-39 em várias partes:</b> cada parte tem 20 palavras, e a carteira volta com um número mínimo delas, por exemplo 2 de 3.'] },
+      { p: 'Os padrões não se misturam: uma seed SLIP-39 só restaura em carteiras compatíveis com SLIP-39. Para trocar de padrão, crie uma carteira nova e passe os sats para ela. Anote junto do backup o padrão e a carteira em que ele foi criado.' },
       { h: 'Nunca' },
       { list: ['Tirar foto ou print.', 'Guardar na nuvem, no e-mail ou em notas do celular.', 'Digitar em sites, apps ou formulários.', 'Mostrar para "suporte". Nenhum suporte de verdade pede a sua seed, nem este app.'] },
       { h: 'Sempre' },
-      { list: ['Backup físico, offline, em local protegido.', 'Material resistente: papel queima e molha; placas de aço resistem a fogo e água.', 'Teste a recuperação com uma quantia pequena antes de guardar valores maiores.'] },
-      { p: 'A <b>passphrase</b> (a "25ª palavra") cria uma carteira diferente a partir da mesma seed. É uma camada extra de proteção, mas se você esquecer a passphrase perde o acesso.' },
+      { list: ['Backup físico, offline, em local protegido. O Módulo 4 mostra como.', 'Confira o backup na própria carteira e teste a recuperação com uma quantia pequena antes de guardar valores maiores.'] },
       { ks: 'steel' }
     ],
-    quiz: { q: 'Qual é o lugar certo para guardar a seed?', o: ['Uma foto no celular', 'Um backup físico, offline e protegido', 'Uma nota no e-mail'], a: 1, why: 'Qualquer cópia digital pode vazar. O backup físico, de preferência em metal, é o padrão.' }
+    quiz: { q: 'Sua Trezor Safe 5 mostrou 20 palavras no backup. O que isso quer dizer?', o: ['Que é uma seed SLIP-39, o padrão da Trezor', 'Que faltam 4 palavras para completar 24', 'Que o aparelho errou e é preciso começar de novo'], a: 0, why: 'As Trezor Safe criam por padrão um backup SLIP-39 de 20 palavras, que só restaura em carteiras compatíveis com SLIP-39.' }
   },
   {
-    id: 'utxo', title: 'O que são UTXOs', sum: 'Seu saldo não é um número: é um conjunto de moedas.',
+    id: 'golpes', title: 'Golpes mais comuns', sum: 'Quase todo golpe termina com alguém pedindo a sua seed ou o seu dinheiro.',
     body: [
-      { p: 'Bitcoin não funciona como saldo de banco. Cada vez que você recebe bitcoin, nasce uma "moeda" separada, chamada <b>UTXO</b> (saída de transação não gasta). O saldo da carteira é a soma dos seus UTXOs.' },
-      { p: 'Pense em notas na carteira. Para pagar R$ 30 com uma nota de R$ 50, você entrega a nota inteira e recebe troco. No bitcoin é igual: o UTXO é gasto inteiro e o troco volta para você como um <b>novo UTXO</b>.' },
-      { p: 'Cada saque da corretora para a sua carteira cria um UTXO. Muitos saques pequenos geram muitos UTXOs pequenos, e isso vai custar caro na hora de gastar ou consolidar.' },
-      { tip: 'A gestão de UTXOs é opcional no app. Ative na aba Carteira se quiser acompanhar cada moeda, etiquetar a origem e ver quanto custa gastar cada uma pela taxa da rede.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+      { list: ['Falso suporte pedindo a seed, código ou acesso remoto ao seu celular.', '"Dobre seus bitcoins": envie 0,01 e receba 0,02.', 'Airdrops, brindes e sorteios que pedem para conectar a carteira.', 'Apps e extensões falsas com nome e ícone parecidos com os oficiais.', 'Investimento com rendimento fixo, robôs de trade, pirâmides.', 'Golpe do romance: a pessoa conquista a sua confiança e depois pede dinheiro.', 'Golpe da "recuperação": quem promete recuperar bitcoins perdidos ou roubados, mediante pagamento.'] },
+      { h: 'Envenenamento de endereço' },
+      { p: 'Quem aplica o golpe manda um valor mínimo de um endereço parecido com o seu, para ele aparecer no seu histórico. Se você copiar dali, envia para o endereço falso. Sempre gere o endereço na carteira de destino e confira o começo e o fim.' },
+      { tip: 'Regra de ouro: nenhum serviço legítimo pede a sua seed. Nem a corretora, nem a fabricante da carteira, nem este app.' }
     ],
-    quiz: { q: 'Você tem um UTXO de 100.000 sats e envia 30.000. O que acontece?', o: ['O UTXO passa a ter 70.000 sats', 'O UTXO inteiro é gasto e o troco volta como um novo UTXO, menos a taxa', 'Nada muda até a próxima transação'], a: 1, why: 'UTXOs não são "descontados": são consumidos inteiros. A diferença volta como troco, num UTXO novo.' }
+    quiz: { q: 'Um "suporte" pede a sua seed para "validar a carteira". Você…', o: ['Envia só metade das palavras', 'Recusa: é golpe', 'Envia, se for urgente'], a: 1, why: 'Nenhum serviço legítimo precisa da sua seed. Nem metade dela: com parte das palavras, o resto pode ser descoberto.' }
+  },
+  {
+    id: 'endereco', title: 'Um endereço novo a cada recebimento', sum: 'Reutilizar endereço junta todo o seu histórico numa página pública.',
+    body: [
+      { p: 'Tudo o que entra e sai de um endereço fica na blockchain, que qualquer pessoa consulta, por exemplo no mempool.space. Quem souber um endereço seu vê o saldo e o histórico dele.' },
+      { p: 'Se você recebe sempre no mesmo endereço, todos os recebimentos ficam juntos numa página só: os saques da corretora, os pagamentos, quanto você tem. Com um endereço novo a cada vez, cada recebimento fica separado.' },
+      { h: 'Na prática' },
+      { list: ['As carteiras geram um endereço novo a cada recebimento, sozinhas. Use sempre o que ela mostra na hora.', 'Antes de enviar, confira o endereço de destino do começo ao fim: quem envenena endereços cria um parecido nas pontas.', 'Nunca copie um endereço do histórico de transações: gere de novo na carteira de destino.'] },
+      { tip: 'Com a gestão de UTXOs, o app avisa quando um recebimento repete um endereço já usado.' }
+    ],
+    quiz: { q: 'Por que usar um endereço novo a cada recebimento?', o: ['Para não juntar o seu histórico num lugar só', 'Porque o endereço vence depois de usado', 'Para pagar menos taxa'], a: 0, why: 'O endereço é público. Reutilizado, ele junta todos os recebimentos numa página que qualquer pessoa consulta; com um novo a cada vez, eles ficam separados.' }
+  },
+  {
+    id: 'tipos', title: 'Tipos de endereço no dia a dia', sum: 'Quanto custa gastar, onde é aceito e em que conta da carteira os sats aparecem.',
+    body: [
+      { p: 'O começo do endereço diz o tipo: <b>1…</b> (legado, BIP-44), <b>3…</b> (SegWit compatível, BIP-49), <b>bc1q…</b> (SegWit nativo, BIP-84) ou <b>bc1p…</b> (Taproot, BIP-86). O app lê os quatro, e o tipo muda três coisas do dia a dia: quanto custa gastar, onde o endereço é aceito e em que conta da carteira os sats aparecem.' },
+      { h: 'Quanto custa gastar' },
+      { p: 'Cada recebimento que você gasta ocupa um espaço na transação, e o tamanho depende do tipo: cerca de <b>148 vB</b> no legado (1…), <b>91 vB</b> no 3…, <b>68 vB</b> no bc1q… e <b>58 vB</b> no Taproot (bc1p…). Juntar 10 recebimentos num só, a 10 sat/vB, custa uns 15 mil sats no legado, 9,5 mil no 3…, 7,2 mil no bc1q… e 6,3 mil no Taproot.' },
+      { p: 'Na hora de receber, a diferença é pequena e quem paga é quem envia: a saída para um bc1p… ocupa 43 vB; para um bc1q…, 31 vB. Para quem faz hold, o custo que pesa é o de gastar e consolidar.' },
+      { h: 'Onde é aceito' },
+      { p: 'Os 1… e 3… funcionam em qualquer lugar, e o bc1q… é aceito por quase todas as corretoras e carteiras. O bc1p… ainda é recusado por alguns serviços: se a corretora não aceitar, use uma conta bc1q… para receber o saque. Os bc1… não misturam maiúsculas com minúsculas e evitam os caracteres que se confundem, o que ajuda a conferir e a ditar.' },
+      { h: 'Uma conta para cada tipo' },
+      { p: 'A mesma seed gera endereços dos quatro tipos, cada um numa conta separada da carteira, com a sua chave pública: xpub no 1…, ypub no 3…, zpub no bc1q… e, no Taproot, a xpub ou um descritor tr(…). Ao restaurar a seed em outra carteira, se o saldo aparecer zerado, confira primeiro o tipo de conta: os sats costumam estar na do tipo que você usava.' },
+      { tip: 'Para o hold, o bc1q… costuma ser a escolha mais equilibrada: barato para gastar e aceito em quase todo lugar. O bc1p… é o mais barato para gastar, mas deixa a chave pública à mostra desde o recebimento, assunto do Módulo 5.' }
+    ],
+    quiz: { q: 'Você vai juntar 10 recebimentos numa transação só. Com qual tipo de endereço ela sai mais cara?', o: ['1… (legado)', 'bc1q… (SegWit nativo)', 'bc1p… (Taproot)'], a: 0, why: 'Cada entrada de um endereço legado ocupa uns 148 vB, mais que o dobro de um bc1q… (68 vB) e de um bc1p… (58 vB). Com 10 entradas, a diferença na taxa fica grande.' }
   },
   {
     id: 'taxas', title: 'Taxas da rede', sum: 'Você paga pelo tamanho da transação, não pelo valor.',
     body: [
       { p: 'A taxa é medida em <b>sat/vB</b>: satoshis por byte virtual. Enviar 1 BTC ou 10 mil sats custa o mesmo se as transações tiverem o mesmo tamanho.' },
-      { p: 'O que aumenta o tamanho é a quantidade de entradas, ou seja, de UTXOs usados. Cada entrada ocupa mais ou menos:' },
-      { list: ['68 vB em endereços SegWit nativos (bc1q…)', '58 vB em Taproot (bc1p…)', '91 vB em SegWit aninhado (3…)', '148 vB em endereços legados (1…)'] },
+      { p: 'O que aumenta o tamanho é a quantidade de entradas, ou seja, de recebimentos usados. Quanto cada tipo ocupa está na lição anterior.' },
       { p: 'A taxa por vbyte depende da fila de transações (mempool). Em dias calmos, 1 sat/vB ou menos resolve: desde 2025, a maior parte da rede aceita a partir de 0,1 sat/vB. Em picos, pode passar de 100.' },
       { h: 'Exemplo' },
-      { p: 'Consolidar 10 UTXOs bc1q em um só tem cerca de 722 vB. A 50 sat/vB custa uns 36 mil sats. A 2 sat/vB, uns 1,4 mil sats.' }
+      { p: 'Juntar 10 recebimentos bc1q… num só dá cerca de 722 vB. A 50 sat/vB custa uns 36 mil sats. A 2 sat/vB, uns 1,4 mil sats.' }
     ],
-    quiz: { q: 'O que mais pesa no custo de uma transação?', o: ['O valor enviado', 'A quantidade de UTXOs usados e a taxa por vbyte', 'O horário em que você envia'], a: 1, why: 'Tamanho (entradas e saídas) vezes taxa por vbyte. O valor enviado não muda o custo.' }
+    quiz: { q: 'O que mais pesa no custo de uma transação?', o: ['O valor enviado', 'A quantidade de recebimentos usados e a taxa por vbyte', 'O horário em que você envia'], a: 1, why: 'Tamanho (entradas e saídas) vezes taxa por vbyte. O valor enviado não muda o custo.' }
   },
   {
     id: 'mempool', title: 'Lendo o mempool.space', sum: 'À esquerda, o que ainda espera na fila. À direita, o que já foi minerado.',
@@ -1084,113 +1229,27 @@ const LESSONS = [
     id: 'txid', title: 'TXID e endereço na prática', sum: 'Cole o código da transação e veja se já confirmou, quanto pagou e o que falta.',
     body: [
       { p: 'Toda transação tem um <b>TXID</b>, um código de 64 caracteres que a carteira ou a corretora mostra depois do envio. Cole o TXID, ou um endereço, na busca do mempool.space.' },
-      { list: ['<b>Não confirmada</b> (Unconfirmed): está na fila. A página mostra a taxa paga em sat/vB e uma previsão de quando entra num bloco.', '<b>Confirmada</b> (Confirmed): já entrou num bloco. Cada bloco novo depois dele soma mais uma confirmação.', 'No <b>endereço</b>: tudo o que entrou e saiu dele. Cada recebimento ainda não gasto é um UTXO seu.'] },
+      { list: ['<b>Não confirmada</b> (Unconfirmed): está na fila. A página mostra a taxa paga em sat/vB e uma previsão de quando entra num bloco.', '<b>Confirmada</b> (Confirmed): já entrou num bloco. Cada bloco novo depois dele soma mais uma confirmação.', 'No <b>endereço</b>: tudo o que entrou e saiu dele. Cada recebimento ainda não gasto continua seu, pronto para ser usado.'] },
       { p: 'Cada consulta conta ao site o que interessa a você. Consulte quando precisar e, se puder, pelo seu próprio nó.' },
       { h: 'O momento certo' },
       { p: 'No <b>saque da corretora</b>, quem escolhe a taxa da rede é ela, e a taxa de saque costuma ser fixa. Pelo TXID você acompanha a chegada e confere quanto entrou na sua carteira.' },
-      { p: 'Para <b>consolidar UTXOs</b>, quem escolhe a taxa é você: espere a fila esvaziar e use a baixa prioridade (ou a sem prioridade, se pode esperar). Transação parada? A carteira que a criou pode reenviá-la pagando mais (RBF), e quem recebe pode acelerá-la gastando o próprio recebimento com uma taxa alta (CPFP).' },
+      { p: 'Para <b>juntar recebimentos</b> (consolidar), quem escolhe a taxa é você: espere a fila esvaziar e use a baixa prioridade (ou a sem prioridade, se pode esperar). Transação parada? A próxima lição mostra o que fazer.' },
       { tip: 'Na aba Carteira, "Quando sacar" mostra a partir de que saldo a taxa de saque pesa pouco. Com a gestão de UTXOs, guarde o TXID de cada saque.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
     ],
     quiz: { q: 'Você sacou da corretora e o TXID aparece como "não confirmada" no mempool.space. O que isso quer dizer?', o: ['O saque falhou e os sats se perderam', 'A transação está na fila e ainda não entrou num bloco', 'Os sats já estão na sua carteira com todas as confirmações'], a: 1, why: 'Não confirmada é transação na fila, esperando um bloco. Quando entrar num bloco, passa a confirmada e ganha uma confirmação a cada bloco novo.' }
   },
   {
-    id: 'poeira', title: 'Poeira e consolidação', sum: 'UTXO pequeno demais pode custar mais para gastar do que vale.',
+    id: 'rbf', title: 'Transação parada: RBF e CPFP', sum: 'Quem envia troca a transação por outra que paga mais; quem recebe puxa com uma filha.',
     body: [
-      { p: 'Quando a taxa para gastar um UTXO se aproxima do próprio valor dele, ele vira <b>poeira</b> (dust). Com taxas altas, até UTXOs de alguns milhares de sats ficam presos.' },
-      { p: '<b>Consolidar</b> é juntar vários UTXOs em um só, numa transação para a sua própria carteira. Faça isso quando as taxas estiverem baixas: você paga uma vez agora e economiza no futuro.' },
-      { h: 'O lado da privacidade' },
-      { p: 'Consolidar mostra na blockchain que aqueles UTXOs são da mesma pessoa. Evite misturar UTXOs de origens diferentes, como os comprados com cadastro (KYC) e os sem cadastro. No app, cada compra tem a caixa KYC, e o Mapa dos sats marca o UTXO com mistura de KYC.' },
-      { tip: 'A melhor consolidação é a que você não precisa fazer: sacar menos vezes e valores maiores já cria menos UTXOs desde o início.' }
+      { p: 'Uma transação trava quando a taxa paga fica abaixo da fila: os blocos se enchem com as que pagam mais, e ela espera na mempool. Há dois jeitos de destravar.' },
+      { h: 'RBF: quem enviou troca' },
+      { p: 'No <b>RBF</b> (<i>Replace-By-Fee</i>), a carteira que enviou cria outra versão da mesma transação, com taxa maior, e a nova toma o lugar da antiga. Desde o Bitcoin Core 28.0, de outubro de 2024, a maior parte dos nós aceita a troca mesmo sem o aviso de RBF na transação original (<i>full-RBF</i>).' },
+      { h: 'CPFP: quem recebe puxa' },
+      { p: 'No <b>CPFP</b> (<i>Child Pays For Parent</i>), quem recebe gasta o recebimento ainda não confirmado numa transação nova, para si, com taxa alta. A filha só entra num bloco junto com a mãe, e a taxa das duas somadas puxa as duas.' },
+      { list: ['No saque da corretora, quem envia é ela: o que está nas suas mãos é o CPFP, pela sua carteira.', 'O RBF só vale para transação ainda não confirmada: depois que ela entra num bloco, nada a desfaz.', 'Sem nada feito, os nós costumam descartar a transação depois de 14 dias, e os sats continuam onde estavam.'] },
+      { tip: 'O mempool.space mostra a taxa paga e a da fila. Com a taxa certa desde o início, nada disso é preciso.' }
     ],
-    quiz: { q: 'Qual é o melhor momento para consolidar UTXOs?', o: ['Quando as taxas estão baixas', 'Quando as taxas estão altas', 'Tanto faz'], a: 0, why: 'O custo da consolidação é proporcional à taxa por vbyte. Com taxa baixa, a mesma operação sai muito mais barata.' }
-  },
-  {
-    id: 'privacidade', title: 'Privacidade e etiquetas', sum: 'Saiba de onde veio cada moeda.',
-    body: [
-      { p: 'Use um endereço novo para cada recebimento. As carteiras modernas fazem isso sozinhas.' },
-      { p: 'Bitcoin comprado com cadastro fica ligado ao seu CPF na corretora. Isso não é ilegal nem errado, mas é bom saber quais moedas têm esse vínculo antes de juntar com outras ou de gastar.' },
-      { p: '<b>Etiquete cada UTXO</b> com a origem (por exemplo, "Saque corretora mar/2026"). O padrão <b>BIP-329</b> permite exportar as etiquetas e importar em carteiras como a Sparrow. O app exporta nesse formato.' },
-      { list: ['Não divulgue quanto bitcoin você tem.', 'Cuidado ao compartilhar a xpub: ela revela todo o seu histórico (as próximas lições tratam disso).', 'Prefira receber em endereços que nunca foram usados.'] }
-    ],
-    quiz: { q: 'Para que serve etiquetar UTXOs?', o: ['Para lembrar a origem de cada moeda e decidir o que pode ser misturado', 'Para pagar menos imposto', 'Porque a rede exige'], a: 0, why: 'Etiquetas são para você: ajudam a decidir o que consolidar, o que gastar e o que manter separado.' }
-  },
-  {
-    id: 'tipos', title: 'Tipos de endereço no dia a dia', sum: 'Quanto custa gastar, onde é aceito e em que conta da carteira os sats aparecem.',
-    body: [
-      { p: 'O começo do endereço diz o tipo: <b>1…</b> (legado, BIP-44), <b>3…</b> (SegWit compatível, BIP-49), <b>bc1q…</b> (SegWit nativo, BIP-84) ou <b>bc1p…</b> (Taproot, BIP-86). O app lê os quatro, e o tipo muda três coisas do dia a dia: quanto custa gastar, onde o endereço é aceito e em que conta da carteira os sats aparecem.' },
-      { h: 'Quanto custa gastar' },
-      { p: 'Cada UTXO que você gasta ocupa um espaço na transação, e o tamanho depende do tipo: cerca de <b>148 vB</b> no legado (1…), <b>91 vB</b> no 3…, <b>68 vB</b> no bc1q… e <b>58 vB</b> no Taproot (bc1p…). Juntar 10 UTXOs num só, a 10 sat/vB, custa uns 15 mil sats no legado, 9,5 mil no 3…, 7,2 mil no bc1q… e 6,3 mil no Taproot.' },
-      { p: 'Na hora de receber, a diferença é pequena e quem paga é quem envia: a saída para um bc1p… ocupa 43 vB; para um bc1q…, 31 vB. Para quem faz hold, o custo que pesa é o de gastar e consolidar.' },
-      { h: 'Onde é aceito' },
-      { p: 'Os 1… e 3… funcionam em qualquer lugar, e o bc1q… é aceito por quase todas as corretoras e carteiras. O bc1p… ainda é recusado por alguns serviços: se a corretora não aceitar, use uma conta bc1q… para receber o saque. Os bc1… não misturam maiúsculas com minúsculas e evitam os caracteres que se confundem, o que ajuda a conferir e a ditar.' },
-      { h: 'Uma conta para cada tipo' },
-      { p: 'A mesma seed gera endereços dos quatro tipos, cada um numa conta separada da carteira, com a sua chave pública: xpub no 1…, ypub no 3…, zpub no bc1q… e, no Taproot, a xpub ou um descritor tr(…). Ao restaurar a seed em outra carteira, se o saldo aparecer zerado, confira primeiro o tipo de conta: os sats costumam estar na do tipo que você usava.' },
-      { tip: 'Para o hold, o bc1q… costuma ser a escolha mais equilibrada: barato para gastar e aceito em quase todo lugar. O bc1p… é o mais barato para gastar, mas deixa a chave pública à mostra desde o recebimento, o assunto da próxima lição.' }
-    ],
-    quiz: { q: 'Você vai juntar 10 UTXOs numa transação só. Com qual tipo de endereço ela sai mais cara?', o: ['1… (legado)', 'bc1q… (SegWit nativo)', 'bc1p… (Taproot)'], a: 0, why: 'Cada entrada de um endereço legado ocupa uns 148 vB, mais que o dobro de um bc1q… (68 vB) e de um bc1p… (58 vB). Com 10 entradas, a diferença na taxa fica grande.' }
-  },
-  {
-    id: 'enderecos', title: 'O que cada endereço mostra', sum: 'Hash ou chave à mostra: o que a blockchain revela de cada tipo, e onde a xpub entra.',
-    body: [
-      { p: 'Além do custo, o tipo de endereço muda o que a blockchain mostra antes do primeiro gasto, e isso conta para a privacidade e para a conversa sobre computação quântica.' },
-      { h: 'Hash ou chave à mostra' },
-      { p: 'Nos endereços <b>1…</b>, <b>3…</b> e <b>bc1q…</b>, a blockchain guarda só um <b>hash</b> da chave pública: uma impressão digital de mão única, que não deixa voltar à chave. A chave pública só aparece na primeira vez que você gasta daquele endereço.' },
-      { p: 'No <b>Taproot (bc1p…)</b>, o endereço já é a chave pública, numa versão ajustada (<i>tweaked</i>), sem o hash na frente: ela fica à mostra desde o primeiro recebimento. Em troca, gastar de um bc1p ocupa menos espaço (e paga menos taxa), e transações de várias assinaturas ficam parecidas com as simples.' },
-      { h: 'Reutilizar endereço' },
-      { p: 'Depois do primeiro gasto, a chave pública daquele endereço fica na blockchain para sempre. Receber de novo nele deixa sats novos atrás de uma chave já exposta e liga todos esses recebimentos a você. Por isso as carteiras geram um endereço novo a cada recebimento.' },
-      { h: 'E a xpub?' },
-      { p: 'Nenhum endereço sozinho revela a sua <b>xpub</b> (ou ypub, zpub). Mas quem tem a xpub calcula <b>todas</b> as chaves públicas e todos os endereços daquela conta, os usados e os que ainda virão, inclusive os 1…, 3… e bc1q… que nunca gastaram. Para essa pessoa, o hash deixa de esconder qualquer coisa. A próxima lição é sobre isso.' },
-      { tip: 'Na hora de receber, use sempre o endereço novo que a carteira mostra, conferido na tela da hardware wallet.' }
-    ],
-    quiz: { q: 'Em qual tipo de endereço a chave pública fica à mostra desde o primeiro recebimento?', o: ['bc1q… (SegWit nativo)', 'bc1p… (Taproot)', '3… (SegWit compatível)'], a: 1, why: 'No Taproot, o endereço é a própria chave pública ajustada. Nos 1…, 3… e bc1q…, a blockchain só vê o hash dela até o primeiro gasto.' }
-  },
-  {
-    id: 'xpub', title: 'Missão: proteger a sua xpub', sum: 'Ela não gasta, mas mostra a conta inteira. E pesa na conversa sobre computação quântica.',
-    body: [
-      { p: 'A <b>xpub</b> (ou ypub, zpub) é a chave pública estendida de uma conta da sua carteira. Ela não gasta nada: serve para <b>ver</b>. Por isso apps de acompanhamento, como este, pedem a xpub e nunca a seed.' },
-      { h: 'Se ela vazar' },
-      { list: ['<b>Privacidade:</b> quem tem a xpub vê o saldo da conta, o histórico e os endereços que você ainda vai usar, para sempre. Não dá para trocar a xpub de uma conta: para os próximos recebimentos voltarem a ser privados, só uma conta nova.', '<b>Risco técnico:</b> a xpub junto com <b>uma única chave privada</b> de um endereço daquela conta (por exemplo, exportada para outro app) permite calcular a chave privada da conta inteira (a xprv) e gastar tudo o que está nela. A seed e as outras contas continuam protegidas.'] },
-      { h: 'Computação quântica' },
-      { p: 'Um computador quântico grande o bastante poderia, um dia, calcular a chave privada a partir da chave pública; hoje nenhum chega perto disso. Contra o hash não há atalho conhecido, nem quântico: o que se conhece só acelera a força bruta, que continua impraticável.' },
-      { p: 'Por isso um endereço 1…, 3… ou bc1q… que nunca gastou, numa conta cuja xpub não vazou, tem uma camada a mais: quem ataca não tem nem a chave pública para começar. A camada some no Taproot (bc1p…), no endereço reutilizado ou que já gastou e, na conta inteira, quando a xpub vaza. Ao gastar, a chave aparece de qualquer jeito: o hash protege enquanto os sats estão guardados. Propostas de endereços resistentes, como o BIP-360, estão em discussão, ainda sem data.' },
-      { h: 'Missão' },
-      { list: ['Lembre onde a sua xpub já foi colada: apps, sites, planilhas, mensagens. Cada lugar é alguém que pode ver a sua conta.', 'Nunca exporte a chave privada de um endereço avulso: com a xpub por perto, ela abre a conta toda.', 'Receba sempre num endereço novo; no mempool.space, um endereço que recebeu mais de uma vez mostra todos os recebimentos.', 'Se a xpub circulou mais do que você queria, abra uma conta nova na carteira para os próximos aportes.'] },
-      { tip: 'No Hold BTC 100, a xpub só gera os endereços e consulta os saldos durante a importação; assim que a busca termina, o app solta a chave, antes mesmo da tela de revisão. Ela não é gravada no aparelho nem no backup, e o servidor recebe só os endereços. A área de transferência e o teclado do celular ficam fora do alcance do app: depois de colar, copie outro texto por cima.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
-    ],
-    quiz: { q: 'Alguém conseguiu a sua zpub. O que essa pessoa consegue fazer só com ela?', o: ['Gastar os seus bitcoins', 'Ver o saldo, o histórico e os próximos endereços da conta, sem gastar nada', 'Nada: sem a seed, a zpub não mostra coisa alguma'], a: 1, why: 'A xpub (ou ypub, zpub) só serve para ver, mas a privacidade da conta se perde para sempre. E, junto com uma única chave privada de um endereço da conta, ela abre a conta inteira.' }
-  },
-  {
-    id: 'golpes', title: 'Golpes mais comuns', sum: 'Quase todo golpe termina com alguém pedindo a sua seed ou o seu dinheiro.',
-    body: [
-      { list: ['Falso suporte pedindo a seed, código ou acesso remoto ao seu celular.', '"Dobre seus bitcoins": envie 0,01 e receba 0,02.', 'Airdrops, brindes e sorteios que pedem para conectar a carteira.', 'Apps e extensões falsas com nome e ícone parecidos com os oficiais.', 'Investimento com rendimento fixo, robôs de trade, pirâmides.', 'Golpe do romance: a pessoa conquista a sua confiança e depois pede dinheiro.', 'Golpe da "recuperação": quem promete recuperar bitcoins perdidos ou roubados, mediante pagamento.'] },
-      { h: 'Envenenamento de endereço' },
-      { p: 'Quem aplica o golpe manda um valor mínimo de um endereço parecido com o seu, para ele aparecer no seu histórico. Se você copiar dali, envia para o endereço falso. Sempre gere o endereço na carteira de destino e confira o começo e o fim.' },
-      { tip: 'Regra de ouro: nenhum serviço legítimo pede a sua seed. Nem a corretora, nem a fabricante da carteira, nem este app.' }
-    ],
-    quiz: { q: 'Um "suporte" pede a sua seed para "validar a carteira". Você…', o: ['Envia só metade das palavras', 'Recusa: é golpe', 'Envia, se for urgente'], a: 1, why: 'Nenhum serviço legítimo precisa da sua seed. Nem metade dela: com parte das palavras, o resto pode ser descoberto.' }
-  },
-  {
-    id: 'heranca', title: 'Herança e plano de sucessão', sum: 'Seus bitcoins precisam de um caminho para a sua família.',
-    body: [
-      { p: 'Se algo acontecer com você, alguém de confiança precisa conseguir recuperar os bitcoins, sem que isso exponha a seed hoje.' },
-      { list: ['Uma carta de instruções (sem a seed) dizendo onde está o backup e qual carteira usar.', 'O backup da seed guardado em local seguro, que a família conheça.', 'Multisig (por exemplo, 2 de 3 chaves) para dividir o risco entre lugares ou pessoas.'] },
-      { p: 'Revise o plano sempre que trocar de carteira ou de local de guarda.' }
-    ],
-    quiz: { q: 'O que a carta de instruções NÃO deve conter?', o: ['A seed escrita', 'Onde está o backup', 'Qual carteira usar para recuperar'], a: 0, why: 'A carta pode cair em mãos erradas. Ela aponta o caminho; a seed fica guardada em outro lugar.' }
-  },
-  {
-    id: 'ir', title: 'Imposto de Renda (regras de 2026)', sum: 'Declarar pelo custo de aquisição e entender quando a venda paga imposto.',
-    body: [
-      { h: 'Declaração anual' },
-      { p: 'Bitcoin vai na ficha <b>Bens e Direitos</b>, <b>Grupo 08 (Criptoativos), Código 01 (Bitcoin)</b>. Os dois campos de situação, <b>31/12 do ano anterior</b> e <b>31/12 do ano da declaração</b>, levam o <b>custo de aquisição</b> do bitcoin que você tinha em cada data: quanto pagou, com as taxas. Nunca o valor de mercado: a cotação de 31/12 não vai em campo nenhum.' },
-      { p: 'Na <b>Discriminação</b> vão a quantidade e onde ele está guardado: o nome e o CNPJ da corretora ou, na autocustódia, o modelo da carteira.' },
-      { p: 'Quem entrega a declaração inclui o bitcoin quando o custo de aquisição dele é de R$ 5 mil ou mais em 31 de dezembro; abaixo disso, informar é opcional. Ter bitcoin, por si só, não obriga a entregar a declaração: isso depende das outras regras da Receita, como renda, patrimônio ou ganho de capital.' },
-      { h: 'Quando há venda' },
-      { list: ['Em plataformas nacionais, se o total vendido no mês for de até R$ 35 mil, o ganho é isento.', 'Acima disso, o ganho é tributado de 15% a 22,5%, com DARF até o último dia útil do mês seguinte: código 1897 para vendas desde maio de 2026 (antes, 4600).', 'Em plataformas no exterior (Lei 14.754/2023), o ganho é tributado a 15% na declaração anual, sem a isenção de R$ 35 mil.', 'Trocar bitcoin por outra criptomoeda também conta como venda, e pagar uma compra com bitcoin também: pelo valor do que você comprou.'] },
-      { p: 'A MP 1.303/2025, que propunha alíquota única de 17,5%, perdeu a validade em outubro de 2025; as regras acima seguem valendo. A DeCripto é uma obrigação de informar operações, não um imposto novo: desde julho de 2026, quem vende direto da própria carteira (P2P) ou usa corretora no exterior a entrega pelo e-CAC nos meses em que essas operações passam de R$ 35 mil.' },
-      { tip: 'O app monta um resumo do custo de aquisição em 31/12 de cada ano. Não é aconselhamento tributário: confirme com um serviço de contabilidade.', act: 'open-ir', actLabel: 'Abrir relatório para o IR' }
-    ],
-    quiz: { v: 2, antes: { 1: 1 }, q: 'Na ficha Bens e Direitos, o que vai nos campos “Situação em 31/12”?', o: ['O valor de mercado do bitcoin em cada 31/12', 'O custo de aquisição do bitcoin que você tinha em cada 31/12', 'A soma de tudo o que você comprou, mesmo o que já vendeu'], a: 1, why: 'Os dois campos, do ano anterior e do ano da declaração, levam o custo, com as taxas, do bitcoin que você tinha em cada data, nunca a cotação. A quantidade e onde ele está guardado vão na Discriminação. O valor de mercado só entra na conta quando você vende: o ganho é o valor recebido menos o custo.' }
+    quiz: { q: 'Um saque que você recebeu está parado na fila. O que está nas suas mãos?', o: ['CPFP: gastar o recebimento com uma taxa alta', 'RBF: trocar a transação da corretora', 'Esperar o saque voltar em uma hora'], a: 0, why: 'Quem envia é a corretora, e só ela pode trocar a transação (RBF). Quem recebe pode puxá-la com uma filha de taxa alta (CPFP).' }
   },
   {
     id: 'lightning', title: 'Lightning: bitcoin para pagar', sum: 'Rápida e barata para o dia a dia. Para o hold, o padrão é on-chain.',
@@ -1200,44 +1259,276 @@ const LESSONS = [
       { tip: 'Se você saca pela Lightning, depois pode transferir para a sua carteira on-chain quando juntar um valor maior.' }
     ],
     quiz: { q: 'Para o seu hold de longo prazo, o mais indicado é…', o: ['Deixar tudo numa carteira Lightning de app', 'Guardar on-chain, em autocustódia', 'Deixar na corretora'], a: 1, why: 'On-chain, numa carteira fria com backup da seed, é o padrão para guardar por anos.' }
+  },
+  {
+    id: 'p2p', title: 'Comprar P2P: sem cadastro, com cuidado', sum: 'Comprar direto de outra pessoa dá privacidade, mas pede regras firmes contra golpe.',
+    body: [
+      { p: 'Na compra <b>P2P</b> (de pessoa para pessoa), você paga em reais direto a quem vende e recebe o bitcoin na sua carteira. É legal no Brasil, e os seus dados pessoais ficam em menos lugares que no cadastro de uma corretora.' },
+      { p: 'Em troca, a segurança depende de você. Os golpes no P2P exploram a pressa e o pagamento por fora.' },
+      { h: 'Regras firmes' },
+      { list: ['Prefira plataformas com garantia (<i>escrow</i>), que seguram o bitcoin até o pagamento, e com a reputação de quem vende.', 'Comece com valores pequenos.', 'Pague só da sua conta para uma conta no nome de quem vende. Pedido de pagamento para outra pessoa é o golpe da triangulação: recuse.', 'Não negocie nem conclua nada fora da plataforma.'] },
+      { p: 'A compra cai direto na carteira que você criou no Módulo 2, num <b>endereço novo</b>. No app, registre o aporte com a caixa KYC desmarcada.' },
+      { tip: 'Comprar sem cadastro não muda o imposto: o Imposto de Renda vale do mesmo jeito, como na lição do Módulo 1.' }
+    ],
+    quiz: { q: 'Quem vende pede que você pague para a conta de outra pessoa. O que fazer?', o: ['Recusar e cancelar a negociação', 'Pagar, se a reputação for boa', 'Pagar metade e esperar o bitcoin'], a: 0, why: 'É o golpe da triangulação: o seu pagamento quita um golpe aplicado em outra pessoa, e você pode ficar sem o bitcoin e sem o dinheiro. Pague só para uma conta no nome de quem vende.' }
+  },
+  {
+    id: 'utxo', title: 'O que são UTXOs', sum: 'Seu saldo não é um número: é um conjunto de moedas.',
+    body: [
+      { p: 'No Módulo 2, você viu que cada recebimento ocupa espaço na transação e pesa na taxa. Cada compra P2P ou saque que chega à sua carteira é um desses recebimentos, e ele tem nome: <b>UTXO</b> (saída de transação não gasta).' },
+      { p: 'Bitcoin não funciona como saldo de banco. Cada recebimento é uma "moeda" separada, e o saldo da carteira é a soma dos seus UTXOs.' },
+      { p: 'Pense em notas na carteira. Para pagar R$ 30 com uma nota de R$ 50, você entrega a nota inteira e recebe troco. No bitcoin é igual: o UTXO é gasto inteiro e o troco volta para você como um <b>novo UTXO</b>.' },
+      { p: 'Cada saque da corretora para a sua carteira cria um UTXO. Muitos saques pequenos geram muitos UTXOs pequenos, e isso vai custar caro na hora de gastar ou consolidar.' },
+      { tip: 'A gestão de UTXOs é opcional no app. Ative na aba Carteira se quiser acompanhar cada moeda, etiquetar a origem e ver quanto custa gastar cada uma pela taxa da rede.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+    ],
+    quiz: { q: 'Você tem um UTXO de 100.000 sats e envia 30.000. O que acontece?', o: ['O UTXO passa a ter 70.000 sats', 'O UTXO inteiro é gasto e o troco volta como um novo UTXO, menos a taxa', 'Nada muda até a próxima transação'], a: 1, why: 'UTXOs não são "descontados": são consumidos inteiros. A diferença volta como troco, num UTXO novo.' }
+  },
+  {
+    id: 'privacidade', title: 'Etiquetas: a origem de cada moeda', sum: 'Anote de onde veio cada UTXO antes de juntar ou gastar.',
+    body: [
+      { p: 'Bitcoin comprado com cadastro fica ligado ao seu CPF na corretora. Isso não é ilegal nem errado, mas é bom saber quais moedas têm esse vínculo antes de juntar com outras ou de gastar.' },
+      { p: '<b>Etiquete cada UTXO</b> com a origem (por exemplo, "Saque corretora mar/2026" ou "P2P abr/2026"). O padrão <b>BIP-329</b> permite exportar as etiquetas e importar em carteiras como a Sparrow. O app exporta nesse formato.' },
+      { list: ['Etiquete quando a moeda chega: depois de meses, fica difícil lembrar.', 'Marque o KYC de cada compra no app: é ele que separa o que tem cadastro do que não tem.', 'Com as etiquetas, você decide o que pode ser misturado, o que gastar primeiro e o que manter separado.'] },
+      { tip: 'As próximas lições usam as etiquetas: o Mapa dos sats desenha a origem de cada moeda, e o Coin Control ajuda a escolher o que gastar.' }
+    ],
+    quiz: { q: 'Para que serve etiquetar UTXOs?', o: ['Para lembrar a origem de cada moeda e decidir o que pode ser misturado', 'Para pagar menos imposto', 'Porque a rede exige'], a: 0, why: 'Etiquetas são para você: ajudam a decidir o que consolidar, o que gastar e o que manter separado.' }
+  },
+  {
+    id: 'mapa', title: 'Mapa dos sats: de onde veio cada sat', sum: 'Rios das corretoras, degraus de aporte, saques e a mistura de KYC num desenho só.',
+    body: [
+      { p: 'Com os aportes, os saques e os UTXOs registrados, o app desenha o caminho dos seus sats, da primeira compra até hoje: é o <b>Mapa dos sats</b>, na aba Carteira, com a gestão de UTXOs ligada.' },
+      { h: 'Como ler' },
+      { list: ['Cada corretora é um <b>rio</b>, e cada aporte é um <b>degrau</b> que faz o rio subir.', 'Saques e vendas saem do rio. Cada saque segue numa <b>trilha</b> laranja até o UTXO, na faixa da sua carteira.', 'Ao gastar, o <b>troco</b> volta como um UTXO novo, e a <b>consolidação</b> junta várias trilhas numa só.', 'Um toque numa bolha acende o caminho dela; o segundo abre o balão com a <b>linhagem</b>: de quais aportes e saques ela veio.'] },
+      { h: 'A mistura de KYC' },
+      { p: 'Quando um UTXO junta moedas compradas com cadastro e sem cadastro, num saque ou numa consolidação, o mapa marca a <b>mistura de KYC</b>, com listras e um anel vermelho. Na blockchain, essa ligação fica para sempre: o mapa mostra onde ela está, para você não espalhar a mistura.' },
+      { tip: 'O Mapa dos sats fica na aba Carteira. Abra e toque num UTXO para ver de onde ele veio.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+    ],
+    quiz: { q: 'Você juntou um UTXO com KYC e outro sem. O que o mapa mostra?', o: ['O UTXO novo marcado com mistura de KYC', 'Nada: a mistura some depois de juntar', 'Os dois UTXOs antigos, sem nenhum sinal'], a: 0, why: 'Juntar moedas com e sem cadastro liga as duas origens. O mapa marca o UTXO novo com a mistura, para você decidir antes de gastar ou juntar mais.' }
+  },
+  {
+    id: 'coin', title: 'Coin Control: você escolhe as moedas', sum: 'Escolher quais UTXOs gastar protege a privacidade e evita taxa à toa.',
+    body: [
+      { p: 'Ao enviar, a carteira escolhe sozinha quais UTXOs entram na transação. Com o <b>Coin Control</b>, quem escolhe é você: carteiras como a Sparrow e o Trezor Suite mostram a lista de UTXOs, com as etiquetas, e deixam marcar quais usar.' },
+      { h: 'Para que serve' },
+      { list: ['<b>Separar origens:</b> não juntar na mesma transação moedas com KYC e sem KYC.', '<b>Pagar menos:</b> menos entradas ocupam menos espaço; um UTXO que cobre o valor sozinho sai mais barato que cinco pequenos.', '<b>Deixar a poeira de fora:</b> o UTXO que custa mais para gastar do que vale espera uma consolidação com taxa baixa.', '<b>Congelar:</b> marcar um UTXO para a carteira nunca usar.'] },
+      { h: 'O ataque de poeira' },
+      { p: 'Um valor minúsculo que você não esperava pode ser rastreamento: quem mandou espera que você gaste junto com as outras moedas, para ligar os seus endereços. Não gaste: congele esse UTXO na carteira.' },
+      { tip: 'A gestão de UTXOs do app ajuda a planejar o envio, com as etiquetas, o KYC e o custo de cada moeda. Quem monta e assina a transação continua sendo a sua carteira.' }
+    ],
+    quiz: { q: 'Chegou um valor minúsculo que você não esperava. O que fazer?', o: ['Congelar o UTXO e não gastar', 'Juntar com os outros na próxima consolidação', 'Devolver para o endereço de origem'], a: 0, why: 'Pode ser um ataque de poeira: gastar junto com as outras moedas liga os seus endereços. Congelado, ele fica de fora de qualquer envio.' }
+  },
+  {
+    id: 'poeira', title: 'Poeira e consolidação', sum: 'UTXO pequeno demais pode custar mais para gastar do que vale.',
+    body: [
+      { p: 'Quando a taxa para gastar um UTXO se aproxima do próprio valor dele, ele vira <b>poeira</b> (dust). Com taxas altas, até UTXOs de alguns milhares de sats ficam presos.' },
+      { p: '<b>Consolidar</b> é juntar vários UTXOs em um só, numa transação para a sua própria carteira. Faça isso quando as taxas estiverem baixas: você paga uma vez agora e economiza no futuro.' },
+      { h: 'O lado da privacidade' },
+      { p: 'Consolidar mostra na blockchain que aqueles UTXOs são da mesma pessoa. Antes de juntar, separe as origens com o Coin Control e confira no Mapa dos sats o KYC de cada moeda, como nas lições anteriores.' },
+      { tip: 'A melhor consolidação é a que você não precisa fazer: sacar menos vezes e valores maiores já cria menos UTXOs desde o início.' }
+    ],
+    quiz: { q: 'Qual é o melhor momento para consolidar UTXOs?', o: ['Quando as taxas estão baixas', 'Quando as taxas estão altas', 'Tanto faz'], a: 0, why: 'O custo da consolidação é proporcional à taxa por vbyte. Com taxa baixa, a mesma operação sai muito mais barata.' }
+  },
+  {
+    id: 'opsec', title: 'OpSec: privacidade no dia a dia', sum: 'Quatro hábitos que protegem você e a sua pilha fora da blockchain.',
+    body: [
+      { p: '<b>OpSec</b> (segurança operacional) é o cuidado com o que você mostra e com quem sabe o quê. Quem não sabe que você tem bitcoin não tem motivo para mirar em você.' },
+      { h: 'Os quatro hábitos' },
+      { list: ['<b>Não divulgue valores:</b> nada de prints do saldo, do app ou de comprovantes em redes sociais e grupos.', '<b>Um endereço novo a cada recebimento</b> (Módulo 2) e o Coin Control, para não misturar origens.', '<b>Guarda a frio:</b> hardware wallet com passphrase e backup físico da seed em lugar seguro (Módulo 4).', '<b>Rede e e-mail:</b> VPN ou Tor nos apps de bitcoin e um e-mail exclusivo e seguro para corretoras e lojas.'] },
+      { h: 'Fora da internet' },
+      { p: 'Empresas vazam cadastros, com nome, endereço de casa e o que foi comprado, e os ataques físicos a quem tem cripto cresceram em 2025 e 2026. Quanto menos dados seus em cadastros e em público, menor o risco.' },
+      { tip: 'Na conversa sobre bitcoin, fale do método, não do tamanho da sua pilha.' }
+    ],
+    quiz: { q: 'Você quer mostrar a sua pilha num grupo. O que é mais seguro?', o: ['Não mostrar valores nem prints', 'Mostrar o print, cobrindo o saldo', 'Mostrar só para quem você conhece no grupo'], a: 0, why: 'Print vaza mais do que parece (endereços, datas, o app que você usa), e grupo não guarda segredo. Fale do método, nunca do tamanho da pilha.' }
+  },
+  {
+    id: 'carteiras', title: 'Hardware wallet: a carteira fria', sum: 'Para valores maiores: as chaves num aparelho dedicado, que assina sem expor nada.',
+    body: [
+      { p: 'A carteira do celular, do Módulo 2, fica num aparelho conectado. Quando o valor guardado cresce, o passo seguinte é a <b>carteira fria</b>: normalmente uma <b>hardware wallet</b>, um dispositivo dedicado que guarda as chaves e assina as transações sem expor as chaves ao computador ou ao celular.' },
+      { p: 'O computador ou o celular só monta a transação e a transmite. A conferência do endereço e do valor e a assinatura acontecem na tela e nos botões do próprio aparelho.' },
+      { h: 'Cuidados na compra e no uso' },
+      { list: ['Compre o dispositivo novo, lacrado e de revenda oficial.', 'Nunca use um dispositivo que chegou com as palavras já preenchidas.', 'Confira o endereço de recebimento na tela do próprio dispositivo.', 'Mantenha o firmware atualizado pelo app oficial do fabricante.'] },
+      { ks: 'hw' }
+    ],
+    quiz: { q: 'Sua hardware wallet chegou com uma folha de 24 palavras já preenchida. O que fazer?', o: ['Usar normalmente', 'Não usar: é golpe', 'Guardar a folha como backup extra'], a: 1, why: 'As palavras devem ser geradas pelo próprio dispositivo, na sua frente. Se vieram prontas, alguém já conhece as suas chaves.' }
+  },
+  {
+    id: 'backup', title: 'Backup físico da seed', sum: 'Metal, lugar certo, cópias separadas e o teste de recuperação.',
+    body: [
+      { p: 'A seed só protege se o backup sobreviver ao tempo, ao fogo, à água e a olhares alheios. O papel serve para começar; para guardar por anos, o padrão é uma <b>placa de metal</b>, que resiste a fogo e água.' },
+      { h: 'Onde e quantas' },
+      { list: ['Num lugar protegido, que poucas pessoas de confiança conheçam, longe da hardware wallet.', 'Duas cópias, em lugares diferentes: um incêndio ou uma enchente não levam as duas.', 'Junto do backup, o padrão da seed (BIP-39 ou SLIP-39) e a carteira em que ele foi criado, nunca a passphrase.'] },
+      { h: 'Nunca corte a seed ao meio' },
+      { p: 'Guardar metade das palavras em cada lugar parece seguro, mas não é: com uma seed de 12 palavras, quem achar uma metade deixa a outra ao alcance da força bruta. Para dividir o backup em partes, use um padrão feito para isso: o <b>SLIP-39 em várias partes</b> (por exemplo, 2 de 3) ou uma <b>multisig</b>, assunto do Módulo 5.' },
+      { tip: 'Depois de gravar, confira o backup na própria carteira, pela função de verificação, e teste a recuperação com uma quantia pequena.' },
+      { ks: 'steel' }
+    ],
+    quiz: { q: 'Qual é o jeito seguro de dividir o backup em partes?', o: ['Um padrão feito para isso, como o SLIP-39 em várias partes', 'Cortar a lista de palavras ao meio', 'Mandar metade das palavras por mensagem para outra pessoa'], a: 0, why: 'Metade de uma seed BIP-39 deixa a outra metade ao alcance da força bruta. O SLIP-39 em várias partes e a multisig foram feitos para dividir sem esse risco.' }
+  },
+  {
+    id: 'passphrase', title: 'Passphrase: a 25ª palavra', sum: 'Uma senha a mais que abre outra carteira: proteção extra, com uma regra de ouro.',
+    body: [
+      { p: 'A <b>passphrase</b>, a "25ª palavra", é uma senha que você soma à seed. Cada passphrase, com a mesma seed, abre uma <b>carteira diferente</b>. Em geral, ela não fica gravada no aparelho: você digita a cada uso.' },
+      { p: 'É uma camada extra de proteção: quem achar só a seed abre a carteira sem passphrase e não vê os sats guardados na outra.' },
+      { h: 'A regra de ouro' },
+      { list: ['Esqueceu a passphrase, perdeu os sats daquela carteira: ninguém recupera, nem a fabricante.', 'Guarde a passphrase num backup separado da seed, nunca no mesmo lugar.', 'Maiúsculas, minúsculas, espaços e acentos contam: "Bitcoin" e "bitcoin" abrem carteiras diferentes.'] },
+      { tip: 'Teste antes de guardar valores: crie a carteira com a passphrase, receba uma quantia pequena, feche, abra de novo digitando a passphrase e confira o saldo.' }
+    ],
+    quiz: { q: 'Você digitou a passphrase com uma letra diferente. O que aparece?', o: ['Outra carteira, vazia', 'Uma mensagem de passphrase errada', 'A mesma carteira, com o saldo'], a: 0, why: 'Toda passphrase é válida e abre uma carteira. Com uma letra diferente, a carteira é outra, sem os seus sats: por isso a passphrase precisa ser exata.' }
+  },
+  {
+    id: 'psbt', title: 'Assinatura offline: o que é PSBT', sum: 'Monte num app, assine na hardware wallet, transmita: a chave nunca sai do aparelho.',
+    body: [
+      { p: 'A <b>PSBT</b> (<i>Partially Signed Bitcoin Transaction</i>, padrão BIP-174) é uma transação montada e ainda sem assinatura, num formato que as carteiras entendem. Ela separa quem monta de quem assina.' },
+      { h: 'Os três passos' },
+      { list: ['<b>Montar:</b> um app com a chave pública (a xpub) escolhe os UTXOs, o destino, o troco e a taxa, sem poder gastar nada.', '<b>Assinar:</b> a PSBT vai para a hardware wallet por cabo, cartão de memória ou QR code; ela mostra tudo na tela e assina com a chave privada, que nunca sai dela.', '<b>Transmitir:</b> a transação assinada volta para o app, que a envia para a rede.'] },
+      { h: 'O que conferir na tela do aparelho' },
+      { list: ['O endereço de destino, inteiro.', 'O valor enviado.', 'O troco, que deve voltar para um endereço da sua carteira.', 'A taxa, em sats e em sat/vB.'] },
+      { tip: 'É assim que carteiras como a Sparrow trabalham com hardware wallets: o computador vê e monta, e só o aparelho assina.' }
+    ],
+    quiz: { q: 'Na assinatura com PSBT, onde fica a chave privada?', o: ['Só na hardware wallet', 'No app que monta a transação', 'Dentro da própria PSBT'], a: 0, why: 'O app monta com a chave pública, e a PSBT viaja sem nenhuma chave privada. Quem assina é a hardware wallet, e a chave nunca sai dela.' }
+  },
+  {
+    id: 'heranca', title: 'Herança e plano de sucessão', sum: 'Seus bitcoins precisam de um caminho para a sua família.',
+    body: [
+      { p: 'Se algo acontecer com você, alguém de confiança precisa conseguir recuperar os bitcoins, sem que isso exponha a seed hoje.' },
+      { list: ['Uma carta de instruções, sem a seed e sem a passphrase, dizendo onde está o backup, qual carteira usar e se há passphrase.', 'O backup físico da seed, como na lição de backup, em local seguro que a família conheça.', 'Backup em várias partes (SLIP-39), por exemplo 2 de 3, com as partes em lugares ou com pessoas diferentes: nenhuma parte sozinha abre a carteira.', 'Multisig (Módulo 5) para dividir as chaves entre lugares ou pessoas.'] },
+      { p: 'A passphrase pede um cuidado a mais: sem ela, a seed abre só a carteira sem passphrase. Combine como a família vai chegar a ela, sem deixá-la junto da seed.' },
+      { p: 'Revise o plano sempre que trocar de carteira ou de local de guarda.' }
+    ],
+    quiz: { q: 'O que a carta de instruções NÃO deve conter?', o: ['A seed escrita', 'Onde está o backup', 'Qual carteira usar para recuperar'], a: 0, why: 'A carta pode cair em mãos erradas. Ela aponta o caminho; a seed fica guardada em outro lugar.' }
+  },
+  {
+    id: 'enderecos', title: 'O que cada endereço mostra', sum: 'Hash ou chave à mostra: o que a blockchain revela de cada tipo, e onde a xpub entra.',
+    body: [
+      { p: 'Além do custo, o tipo de endereço muda o que a blockchain mostra antes do primeiro gasto, e isso conta para a privacidade e para a computação quântica, assunto da última lição.' },
+      { h: 'Hash ou chave à mostra' },
+      { p: 'Nos endereços <b>1…</b>, <b>3…</b> e <b>bc1q…</b>, a blockchain guarda só um <b>hash</b> da chave pública: uma impressão digital de mão única, que não deixa voltar à chave. A chave pública só aparece na primeira vez que você gasta daquele endereço.' },
+      { p: 'No <b>Taproot (bc1p…)</b>, o endereço já é a chave pública, numa versão ajustada (<i>tweaked</i>), sem o hash na frente: ela fica à mostra desde o primeiro recebimento. Em troca, gastar de um bc1p ocupa menos espaço (e paga menos taxa), e transações de várias assinaturas ficam parecidas com as simples.' },
+      { h: 'Reutilizar endereço' },
+      { p: 'Depois do primeiro gasto, a chave pública daquele endereço fica na blockchain para sempre. Receber de novo nele deixa sats novos atrás de uma chave já exposta e liga todos esses recebimentos a você, como o Módulo 2 mostrou. Por isso as carteiras geram um endereço novo a cada recebimento.' },
+      { h: 'E a xpub?' },
+      { p: 'Nenhum endereço sozinho revela a sua <b>xpub</b> (ou ypub, zpub). Mas quem tem a xpub calcula <b>todas</b> as chaves públicas e todos os endereços daquela conta, os usados e os que ainda virão, inclusive os 1…, 3… e bc1q… que nunca gastaram. Para essa pessoa, o hash deixa de esconder qualquer coisa. A próxima lição é sobre isso.' },
+      { tip: 'Na hora de receber, use sempre o endereço novo que a carteira mostra, conferido na tela da hardware wallet.' }
+    ],
+    quiz: { q: 'Em qual tipo de endereço a chave pública fica à mostra desde o primeiro recebimento?', o: ['bc1q… (SegWit nativo)', 'bc1p… (Taproot)', '3… (SegWit compatível)'], a: 1, why: 'No Taproot, o endereço é a própria chave pública ajustada. Nos 1…, 3… e bc1q…, a blockchain só vê o hash dela até o primeiro gasto.' }
+  },
+  {
+    id: 'xpub', title: 'Missão: proteger a sua xpub', sum: 'Ela não gasta, mas mostra a conta inteira, para sempre.',
+    body: [
+      { p: 'A <b>xpub</b> (ou ypub, zpub) é a chave pública estendida de uma conta da sua carteira. Ela não gasta nada: serve para <b>ver</b>. Por isso apps de acompanhamento, como este, pedem a xpub e nunca a seed.' },
+      { h: 'Se ela vazar' },
+      { list: ['<b>Privacidade:</b> quem tem a xpub vê o saldo da conta, o histórico e os endereços que você ainda vai usar, para sempre. Não dá para trocar a xpub de uma conta: para os próximos recebimentos voltarem a ser privados, só uma conta nova.', '<b>Risco técnico:</b> a xpub junto com <b>uma única chave privada</b> de um endereço daquela conta (por exemplo, exportada para outro app) permite calcular a chave privada da conta inteira (a xprv) e gastar tudo o que está nela. A seed e as outras contas continuam protegidas.'] },
+      { p: 'A xpub também pesa na computação quântica: com ela, as chaves públicas de toda a conta ficam conhecidas, mesmo as dos endereços que nunca gastaram. A última lição explica.' },
+      { h: 'Missão' },
+      { list: ['Lembre onde a sua xpub já foi colada: apps, sites, planilhas, mensagens. Cada lugar é alguém que pode ver a sua conta.', 'Nunca exporte a chave privada de um endereço avulso: com a xpub por perto, ela abre a conta toda.', 'Receba sempre num endereço novo; no mempool.space, um endereço que recebeu mais de uma vez mostra todos os recebimentos.', 'Se a xpub circulou mais do que você queria, abra uma conta nova na carteira para os próximos aportes.'] },
+      { tip: 'No Hold BTC 100, a xpub só gera os endereços e consulta os saldos durante a importação; assim que a busca termina, o app solta a chave, antes mesmo da tela de revisão. Ela não é gravada no aparelho nem no backup, e o servidor recebe só os endereços. A área de transferência e o teclado do celular ficam fora do alcance do app: depois de colar, copie outro texto por cima.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+    ],
+    quiz: { q: 'Alguém conseguiu a sua zpub. O que essa pessoa consegue fazer só com ela?', o: ['Gastar os seus bitcoins', 'Ver o saldo, o histórico e os próximos endereços da conta, sem gastar nada', 'Nada: sem a seed, a zpub não mostra coisa alguma'], a: 1, why: 'A xpub (ou ypub, zpub) só serve para ver, mas a privacidade da conta se perde para sempre. E, junto com uma única chave privada de um endereço da conta, ela abre a conta inteira.' }
+  },
+  {
+    id: 'multisig', title: 'Multisig: mais de uma chave para gastar', sum: 'Duas de três chaves, em aparelhos e lugares diferentes: sem ponto único de falha.',
+    body: [
+      { p: 'Numa carteira <b>multisig</b>, gastar exige mais de uma assinatura. O arranjo mais comum é o <b>2 de 3</b>: três chaves, cada uma de uma seed e num aparelho diferente, e quaisquer duas assinam.' },
+      { h: 'Contra o que protege' },
+      { list: ['<b>Perda:</b> se uma chave some, as outras duas ainda gastam e levam os sats para uma carteira nova.', '<b>Roubo:</b> quem leva uma chave, ou uma seed, não consegue mover nada só com ela.', '<b>Falha de um aparelho:</b> cada chave pode ficar num modelo ou fabricante diferente.'] },
+      { h: 'O que guardar além das seeds' },
+      { p: 'A carteira multisig só volta com a <b>configuração</b>: o descritor, com as chaves públicas das três chaves e a regra 2 de 3. Com duas seeds e sem o descritor, falta a chave pública da terceira, e os sats não se movem. Guarde uma cópia do descritor junto de cada backup: ele não gasta nada, mas mostra a carteira inteira, como a xpub.' },
+      { tip: 'O preço da segurança: mais passos para montar e para gastar e um pouco mais de taxa por transação. Para a pilha grande e de longo prazo, costuma valer.' }
+    ],
+    quiz: { q: 'Numa multisig 2 de 3, você perdeu uma chave. E agora?', o: ['Ainda dá para gastar com as outras duas', 'Os sats ficam presos para sempre', 'Basta uma das chaves restantes'], a: 0, why: 'No 2 de 3, quaisquer duas chaves assinam. Com elas, você gasta e leva os sats para uma configuração nova, sem a chave perdida.' }
+  },
+  {
+    id: 'no', title: 'Seu próprio nó', sum: 'Confira as regras e consulte a sua carteira sem contar a ninguém.',
+    body: [
+      { p: 'Um <b>nó</b> é um computador com o software do bitcoin, como o Bitcoin Core, que baixa e confere todos os blocos, desde o primeiro. Ele não confia em ninguém: cada regra, inclusive o limite de 21 milhões, é conferida nele.' },
+      { p: 'Sem nó próprio, a sua carteira pergunta o saldo a um servidor de terceiros e conta a ele quais endereços são seus. Com o nó, a consulta fica em casa.' },
+      { h: 'O que ele pede' },
+      { list: ['Uns 760 GB de disco para a blockchain inteira, ou uns 12 GB no modo podado (<i>pruned</i>), que apaga os blocos antigos depois de conferir.', 'Internet sem limite apertado de dados.', 'De algumas horas a alguns dias na primeira sincronização, conforme o aparelho.'] },
+      { tip: 'Carteiras como a Sparrow se ligam ao seu nó, que pode usar Tor para esconder o seu IP. Na importação pela chave pública, este app também consulta o seu nó, se ele tiver um servidor Esplora ou mempool.' }
+    ],
+    quiz: { q: 'O que um nó próprio muda na consulta da sua carteira?', o: ['Os seus endereços não passam por terceiros', 'As taxas da rede ficam mais baratas', 'A carteira deixa de precisar de seed'], a: 0, why: 'Com o nó, a carteira consulta o saldo e as transações nele, em casa, sem contar a servidores de terceiros quais endereços são seus.' }
+  },
+  {
+    id: 'quantica', title: 'Computação quântica e o seu bitcoin', sum: 'O que um computador quântico ameaçaria, o que segue protegido e o que está em discussão.',
+    body: [
+      { p: 'Um computador quântico grande o bastante poderia, um dia, calcular a chave privada a partir da <b>chave pública</b>, pelo algoritmo de Shor. Hoje nenhum chega perto disso.' },
+      { p: 'Contra o <b>hash</b> não há atalho: o algoritmo de Grover só corta pela metade os bits de segurança da força bruta, e sobra margem. O endereço que mostra só o hash da chave continua protegido.' },
+      { h: 'Onde a chave pública já está à mostra' },
+      { list: ['Nos endereços antigos <b>P2PK</b>, dos primeiros anos da rede, que guardam a chave pública direto.', 'No <b>Taproot (bc1p…)</b>, desde o recebimento, como a primeira lição deste módulo mostrou.', 'Em qualquer endereço <b>reutilizado</b> ou que já gastou: a chave aparece no primeiro gasto.', 'Em toda a conta cuja <b>xpub</b> vazou: com ela, todas as chaves públicas da conta são conhecidas.'] },
+      { p: 'Ao gastar, a chave aparece de qualquer jeito: o hash protege enquanto os sats estão guardados. Propostas de endereços resistentes, como o <b>BIP-360</b>, estão em rascunho desde fevereiro de 2026, ainda sem data de ativação.' },
+      { tip: 'O que fazer hoje: receber sempre num endereço novo, não reutilizar endereço e proteger a xpub. É o mesmo cuidado da privacidade.' }
+    ],
+    quiz: { q: 'O que um computador quântico grande ameaçaria primeiro?', o: ['Moedas com a chave pública já exposta', 'Moedas em endereços que só mostram o hash', 'O limite de 21 milhões de bitcoins'], a: 0, why: 'O ataque quântico conhecido parte da chave pública. O endereço que só mostra o hash da chave segue protegido até o primeiro gasto.' }
   }
 ];
 
-const LEIA_BLOG = 'Blog da KriptoBR', LEIA_MERCADO = 'Mercado Cripto da KriptoBR';
+const LEIA_BLOG = 'Blog da KriptoBR', LEIA_MERCADO = 'Mercado Cripto da KriptoBR', LEIA_KBR = 'KriptoBR', LEIA_HOJE = 'KriptoHoje', LEIA_ORG = 'bitcoin.org';
 const LEIA = {
-  porque: [{ t: 'Contagem regressiva do halving', u: 'https://kriptobr.com/contagem-regressiva-do-halving-o-unico-evento-do-mercado-com-data-marcada-e-que-mesmo-assim-ninguem-sabe-o-dia/', f: LEIA_BLOG }],
+  hold: [{ t: 'O que é bitcoin? Guia completo para iniciantes em 2026', u: 'https://kriptobr.com/o-que-e-bitcoin-guia-completo-para-iniciantes-em-2026/', f: LEIA_BLOG }],
+  soberania: [{ t: 'História do Bitcoin: origem e evolução', u: 'https://kriptohoje.com/historia-do-bitcoin/', f: LEIA_HOJE },
+              { t: 'Bitcoin vs ouro: qual a melhor reserva de valor?', u: 'https://kriptobr.com/bitcoin-vs-ouro-reserva-de-valor/', f: LEIA_BLOG }],
+  porque: [{ t: 'Contagem regressiva do halving', u: 'https://kriptobr.com/contagem-regressiva-do-halving-o-unico-evento-do-mercado-com-data-marcada-e-que-mesmo-assim-ninguem-sabe-o-dia/', f: LEIA_BLOG },
+           { t: 'O que é o halving do bitcoin? Guia completo 2026', u: 'https://kriptobr.com/halving-bitcoin-guia-completo/', f: LEIA_BLOG }],
   dca: [{ t: 'Simulador de aportes mensais (DCA) em bitcoin', u: 'https://mercado.kriptobr.com/', f: LEIA_MERCADO }],
   quedas: [{ t: 'Ciclo de alta e ciclo de baixa: como reconhecer em qual dos dois você está', u: 'https://kriptobr.com/ciclo-de-alta-e-ciclo-de-baixa-como-reconhecer-em-qual-dos-dois-voce-esta/', f: LEIA_BLOG }],
   comprar: [{ t: 'Dólar comercial e ágio do USDT: por que o dólar cripto custa mais caro', u: 'https://kriptobr.com/dolar-comercial-e-agio-do-usdt-por-que-o-dolar-cripto-custa-mais-caro-que-o-dolar-do-banco/', f: LEIA_BLOG }],
-  chaves: [{ t: 'O que é autocustódia de criptomoedas: guia definitivo 2026', u: 'https://kriptobr.com/o-que-e-autocustodia-guia-completo/', f: LEIA_BLOG }],
-  carteiras: [{ t: 'Hardware wallet para iniciantes: guia completo', u: 'https://kriptobr.com/hardware-wallet-para-iniciantes/', f: LEIA_BLOG }],
-  seed: [{ t: 'Seed phrase: o que é, como funciona e como proteger as suas 12 ou 24 palavras', u: 'https://kriptobr.com/seed-phrase-o-que-e-como-funciona-e-como-proteger-suas-12-ou-24-palavras/', f: LEIA_BLOG }],
-  utxo: [{ t: 'O que é UTXO?', u: 'https://kriptobr.com/utxo-bitcoin-guia-completo/', f: LEIA_BLOG }],
-  taxas: [{ t: 'Taxas da rede: por que enviar R$ 100 pode custar o mesmo que enviar R$ 1 milhão', u: 'https://kriptobr.com/taxas-da-rede-bitcoin-por-que-enviar-r-100-pode-custar-o-mesmo-que-enviar-r-1-milhao/', f: LEIA_BLOG }],
-  txid: [{ t: 'Transação travada: como resolver com RBF e CPFP', u: 'https://kriptobr.com/transacao-de-bitcoin-travada/', f: LEIA_BLOG }],
-  poeira: [{ t: 'O que é um UTXO: a chave para a privacidade e taxas mais baixas', u: 'https://kriptobr.com/o-que-e-um-utxo-a-chave-para-a-privacidade-do-bitcoin-e-taxas-mais-baixas/', f: LEIA_BLOG }],
-  privacidade: [{ t: 'Por que usar sempre um endereço novo?', u: 'https://kriptobr.com/por-que-eu-devo-sempre-usar-um-novo-endereco/', f: LEIA_BLOG }],
-  tipos: [{ t: 'Entenda os tipos de endereços Bitcoin', u: 'https://kriptobr.com/bitcoin-addresses-formats/', f: LEIA_BLOG }],
-  enderecos: [{ t: 'Tipos de transação no bitcoin, parte 1', u: 'https://kriptobr.com/tipo-de-transacoes-bitcoin-parte-1/', f: LEIA_BLOG }],
-  xpub: [{ t: 'O que são BIPs e SLIPs (com a xpub e a derivação)', u: 'https://kriptobr.com/o-que-sao-bips-e-slips/', f: LEIA_BLOG },
-         { t: 'Criptografia pós-quântica e bitcoin', u: 'https://kriptobr.com/criptografia-pos-quantica-e-bitcoin-como-a-trezor-safe-7-se-prepara-para-a-era-quantica/', f: LEIA_BLOG }],
+  conta: [{ t: 'Como proteger suas contas com YubiKey e passkeys: guia prático', u: 'https://kriptobr.com/como-proteger-suas-contas-com-yubikey-e-passkeys-guia-pratico-passo-a-passo/', f: LEIA_BLOG },
+          { t: 'Diretório 2FA: quais serviços aceitam chave de segurança, passkey e app autenticador', u: 'https://kriptobr.com/diretorio-2fa/', f: LEIA_KBR }],
+  chaves: [{ t: 'O que é autocustódia de criptomoedas: guia definitivo 2026', u: 'https://kriptobr.com/o-que-e-autocustodia-guia-completo/', f: LEIA_BLOG },
+           { t: 'Resolução BCB 588 e autocustódia: o que muda', u: 'https://kriptohoje.com/resolucao-bcb-588-autocustodia-coaf/', f: LEIA_HOJE }],
+  celular: [{ t: 'Modelo de segurança das carteiras de software', u: 'https://kriptobr.com/modelo-de-seguranca-das-carteiras-de-software/', f: LEIA_BLOG },
+            { t: 'Autocustódia de criptomoedas: guia 2026', u: 'https://kriptohoje.com/autocustodia-de-criptomoedas/', f: LEIA_HOJE }],
+  seed: [{ t: 'Seed phrase: o que é, como funciona e como proteger as suas 12 ou 24 palavras', u: 'https://kriptobr.com/seed-phrase-o-que-e-como-funciona-e-como-proteger-suas-12-ou-24-palavras/', f: LEIA_BLOG },
+         { t: 'Explicação dos backups da carteira Trezor: BIP39 vs. SLIP39', u: 'https://kriptobr.com/explicacao-dos-backups-da-carteira-trezor-bip39-vs-slip39/', f: LEIA_BLOG }],
   golpes: [{ t: 'Golpes com criptomoedas: como identificar e evitar', u: 'https://kriptobr.com/golpes-com-criptomoedas-como-identificar-e-evitar/', f: LEIA_BLOG }],
-  heranca: [{ t: 'Herança de bitcoin com o Shamir backup', u: 'https://kriptobr.com/protegendo-sua-heranca-de-bitcoin-com-shamir-backup/', f: LEIA_BLOG }],
-  lightning: [{ t: 'Lightning Network: o que é e como usar no dia a dia', u: 'https://kriptobr.com/lightning-network-o-que-e-e-como-usar-bitcoin-no-dia-a-dia/', f: LEIA_BLOG }]
+  endereco: [{ t: 'Por que usar sempre um endereço novo?', u: 'https://kriptobr.com/por-que-eu-devo-sempre-usar-um-novo-endereco/', f: LEIA_BLOG },
+             { t: 'Cuidados com envenenamento de endereços', u: 'https://kriptobr.com/cuidados-com-envenenamento-de-enderecos/', f: LEIA_BLOG }],
+  tipos: [{ t: 'Entenda os tipos de endereços Bitcoin', u: 'https://kriptobr.com/bitcoin-addresses-formats/', f: LEIA_BLOG }],
+  taxas: [{ t: 'Taxas da rede: por que enviar R$ 100 pode custar o mesmo que enviar R$ 1 milhão', u: 'https://kriptobr.com/taxas-da-rede-bitcoin-por-que-enviar-r-100-pode-custar-o-mesmo-que-enviar-r-1-milhao/', f: LEIA_BLOG }],
+  mempool: [{ t: 'Como funcionam as taxas do bitcoin', u: 'https://kriptobr.com/como-funcionam-as-taxas-do-bitcoin/', f: LEIA_BLOG }],
+  txid: [{ t: 'Como funcionam as transações de bitcoin', u: 'https://kriptobr.com/bitcoin-transaction/', f: LEIA_BLOG }],
+  rbf: [{ t: 'Transação travada: como resolver com RBF e CPFP', u: 'https://kriptobr.com/transacao-de-bitcoin-travada/', f: LEIA_BLOG },
+        { t: 'Transação presa na rede bitcoin? Saiba como funciona o CPFP', u: 'https://kriptobr.com/transacao-presa-na-rede-bitcoin-saiba-como-funciona-o-child-pays-for-parent-cpfp/', f: LEIA_BLOG }],
+  lightning: [{ t: 'Lightning Network: o que é e como usar no dia a dia', u: 'https://kriptobr.com/lightning-network-o-que-e-e-como-usar-bitcoin-no-dia-a-dia/', f: LEIA_BLOG }],
+  p2p: [{ t: 'A única maneira de proteger seus dados é nunca fornecê-los', u: 'https://kriptobr.com/protection-data/', f: LEIA_BLOG }],
+  utxo: [{ t: 'O que é UTXO?', u: 'https://kriptobr.com/utxo-bitcoin-guia-completo/', f: LEIA_BLOG }],
+  privacidade: [{ t: 'Manual Trezor Suite: rotulagem', u: 'https://kriptobr.com/manual-trezor-suite-rotulagem/', f: LEIA_BLOG }],
+  mapa: [{ t: 'Como ler um histórico de transações em blockchain', u: 'https://kriptobr.com/como-ler-um-historico-de-transacoes-em-blockchain/', f: LEIA_BLOG }],
+  coin: [{ t: 'Coin control (controle de moedas) no Trezor Suite', u: 'https://kriptobr.com/coin-control-controle-de-moedas-no-trezor-suite/', f: LEIA_BLOG }],
+  poeira: [{ t: 'O que é um UTXO: a chave para a privacidade e taxas mais baixas', u: 'https://kriptobr.com/o-que-e-um-utxo-a-chave-para-a-privacidade-do-bitcoin-e-taxas-mais-baixas/', f: LEIA_BLOG }],
+  opsec: [{ t: 'Quando se trata de suas moedas, não diga nada sobre isso', u: 'https://kriptobr.com/quando-se-trata-de-suas-moedas-nao-diga-nada-sobre-isso-nao-se-exponha-a-toa/', f: LEIA_BLOG },
+          { t: 'Ataques físicos a holders de cripto explodem em 2025-2026', u: 'https://kriptobr.com/ataques-fisicos-a-holders-de-cripto-explodem-em-2025-2026-casos-dados-e-como-se-proteger/', f: LEIA_BLOG },
+          { t: 'Série Trezor Data Privacy: 10 dicas para se manter seguro on-line (parte dois)', u: 'https://kriptobr.com/serie-trezor-data-privacy-10-dicas-sobre-como-se-manter-seguro-on-line-parte-dois/', f: LEIA_BLOG }],
+  carteiras: [{ t: 'Hardware wallet para iniciantes: guia completo', u: 'https://kriptobr.com/hardware-wallet-para-iniciantes/', f: LEIA_BLOG },
+              { t: 'Como configurar a Trezor Safe 3', u: 'https://kriptohoje.com/como-configurar-trezor-safe-3/', f: LEIA_HOJE }],
+  backup: [{ t: 'Como armazenar seus backups com segurança', u: 'https://kriptobr.com/como-armazenar-seus-backups-com-seguranca/', f: LEIA_BLOG },
+           { t: 'Verificar o backup da Trezor Safe 5', u: 'https://kriptohoje.com/verificar-backup-trezor-safe-5/', f: LEIA_HOJE }],
+  passphrase: [{ t: 'Passphrase: a 25ª palavra', u: 'https://kriptobr.com/passphrase-25-palavra-guia-completo/', f: LEIA_BLOG },
+               { t: 'Passphrase Trezor: carteiras ocultas', u: 'https://kriptohoje.com/passphrase-trezor-carteiras-ocultas/', f: LEIA_HOJE }],
+  heranca: [{ t: 'Herança de bitcoin com o Shamir backup', u: 'https://kriptobr.com/protegendo-sua-heranca-de-bitcoin-com-shamir-backup/', f: LEIA_BLOG },
+            { t: 'Backup múltiplo Trezor: guia completo', u: 'https://kriptohoje.com/backup-compartilhamento-multiplo-trezor-20260522/', f: LEIA_HOJE }],
+  enderecos: [{ t: 'Tipos de transação no bitcoin, parte 1', u: 'https://kriptobr.com/tipo-de-transacoes-bitcoin-parte-1/', f: LEIA_BLOG }],
+  xpub: [{ t: 'O que são BIPs e SLIPs (com a xpub e a derivação)', u: 'https://kriptobr.com/o-que-sao-bips-e-slips/', f: LEIA_BLOG }],
+  multisig: [{ t: 'Multisig e backups divididos: duas maneiras de manter seu bitcoin mais seguro', u: 'https://kriptobr.com/multisig-e-backups-divididos-duas-maneiras-de-manter-seu-bitcoin-mais-seguro/', f: LEIA_BLOG }],
+  no: [{ t: 'Running a full node (em inglês)', u: 'https://bitcoin.org/en/full-node', f: LEIA_ORG }],
+  quantica: [{ t: 'Criptografia pós-quântica e bitcoin', u: 'https://kriptobr.com/criptografia-pos-quantica-e-bitcoin-como-a-trezor-safe-7-se-prepara-para-a-era-quantica/', f: LEIA_BLOG }]
 };
 
 const GLOSSARY = [
+  ['2FA', 'Segundo fator de autenticação: além da senha, um código de app autenticador ou uma chave de segurança física. O SMS é o mais fraco.'],
   ['Aporte', 'Cada compra periódica de bitcoin. No Hold BTC 100, R$ 100 por mês.'],
   ['Autocustódia', 'Você guarda as chaves dos seus bitcoins, sem intermediário.'],
-  ['BIP-39', 'Padrão das frases de recuperação de 12 ou 24 palavras.'],
+  ['BIP-39', 'Padrão das frases de recuperação de 12 a 24 palavras (12 ou 24, na maioria das carteiras).'],
   ['BIP-329', 'Padrão para exportar e importar etiquetas de endereços, transações e UTXOs entre carteiras.'],
   ['Bloco', 'Conjunto de transações adicionado à blockchain, em média a cada 10 minutos.'],
   ['Carteira fria', 'Chaves guardadas fora de aparelhos conectados, normalmente numa hardware wallet.'],
   ['Carteira quente', 'App de carteira em celular ou computador conectado à internet.'],
   ['Chave privada', 'Segredo que autoriza gastar bitcoins. É derivada da seed.'],
+  ['Coin Control', 'Escolher à mão quais UTXOs entram numa transação, para separar origens e pagar menos taxa.'],
   ['Confirmação', 'Cada bloco minerado depois do bloco que incluiu a sua transação.'],
   ['Consolidação', 'Transação que junta vários UTXOs seus em um só.'],
   ['Corretora', 'Empresa que compra e vende bitcoin e guarda os fundos da clientela enquanto estão lá.'],
+  ['CPFP', 'Child Pays For Parent: quem recebe gasta a transação parada com uma taxa alta, e a filha puxa a mãe para o bloco.'],
   ['DCA (preço médio)', 'Investir um valor fixo em intervalos regulares, sem tentar acertar o momento.'],
   ['Endereço', 'Onde você recebe bitcoin: bc1q…, bc1p…, 3… ou 1….'],
   ['Halving', 'Corte pela metade da emissão de novos bitcoins, a cada 210 mil blocos.'],
@@ -1247,11 +1538,15 @@ const GLOSSARY = [
   ['Lightning', 'Rede de pagamentos rápidos e baratos construída sobre o bitcoin.'],
   ['Mempool', 'A fila de transações esperando para entrar num bloco.'],
   ['Multisig', 'Carteira que exige mais de uma chave para gastar, por exemplo 2 de 3.'],
+  ['Nó', 'Computador com o software do bitcoin que baixa e confere todos os blocos. Com um nó próprio, a carteira consulta o saldo sem passar os endereços a terceiros.'],
   ['Passphrase', 'Palavra extra opcional que cria uma carteira diferente a partir da mesma seed.'],
   ['Poeira (dust)', 'UTXO tão pequeno que custa mais para gastar do que vale.'],
+  ['PSBT', 'Transação montada e ainda sem assinatura (BIP-174): um app monta, a hardware wallet confere e assina.'],
+  ['RBF', 'Replace-By-Fee: quem enviou troca uma transação ainda não confirmada por outra que paga mais taxa.'],
   ['Sat (satoshi)', 'A menor unidade do bitcoin: 1 BTC = 100.000.000 sats.'],
   ['sat/vB', 'Unidade da taxa de rede: satoshis por byte virtual da transação.'],
-  ['Seed', 'Frase de recuperação de 12 ou 24 palavras que recria a carteira.'],
+  ['Seed', 'Frase de recuperação de 12 a 24 palavras que recria a carteira.'],
+  ['SLIP-39', 'Padrão de seed de 20 palavras, o das Trezor Safe, que também divide o backup em várias partes (por exemplo, 2 de 3).'],
   ['Troco', 'UTXO novo que devolve a diferença quando você gasta um UTXO maior que o valor enviado.'],
   ['UTXO', 'Saída de transação não gasta: cada "moeda" que forma o seu saldo.'],
   ['xpub', 'Chave pública estendida. Mostra saldo e histórico, mas não permite gastar. Compartilhe com cuidado.']
@@ -1301,7 +1596,7 @@ const FALE = {
   t: 'Ficou com alguma dúvida? Fale\u00a0comigo',
   d: 'Tem alguma dúvida sobre criptomoedas, carteiras, segurança, DeFi, o app ou o projeto Hold BTC 100? Pode me chamar sem compromisso para trocar uma ideia.',
   c: 'Se quiser um acompanhamento passo a passo, também faço consultorias particulares pagas, por videochamada: configuração de carteiras, autocustódia, organização dos UTXOs.',
-  s: 'Nunca vou pedir suas 12 ou 24 palavras nem sua chave privada.',
+  s: 'Nunca vou pedir as palavras da sua seed nem a sua chave privada.',
   bts: [
     { k: 'tg', nome: 'Telegram', v: '@nicolasmaia42', rot: 'Telegram (@nicolasmaia42)', url: 'https://t.me/nicolasmaia42' },
     { k: 'wa', nome: 'WhatsApp', v: '(48) 99830-8857', rot: 'WhatsApp (48) 99830-8857', url: 'https://wa.me/5548998308857' },
@@ -1310,7 +1605,7 @@ const FALE = {
 };
 
 const KS_CARDS = {
-  steel: { marca: 'ksteel', url: KSTEEL_URL, t: 'KriptoSteel: sua seed à prova de fogo', d: 'Placa de aço para guardar as 12 ou 24 palavras longe do papel, que queima e molha.', cta: 'Ver KriptoSteel' },
+  steel: { marca: 'ksteel', url: KSTEEL_URL, t: 'KriptoSteel: sua seed à prova de fogo', d: 'Placa de aço para guardar as palavras da sua seed longe do papel, que queima e molha.', cta: 'Ver KriptoSteel' },
   hw: { marca: 'kbr', url: KRIPTOBR_URL, t: 'Hardware wallets com revenda oficial', d: 'Trezor, Ledger e outras marcas, novas e lacradas, vendidas pela KriptoBR desde 2017.', cta: 'Ver hardware wallets' },
   f2: { marca: 'fator2', url: FATOR2_URL, t: '2FA físico na sua corretora', d: 'Onde a corretora aceita, uma chave de segurança no login e no saque barra phishing e clonagem de chip.', cta: 'Ver chaves de segurança' },
   hoje: { marca: 'kriptohoje', url: KRIPTOHOJE_URL, t: 'Notícias do mercado, todo dia', d: 'Regulamentação, escândalos e oportunidades: o KriptoHoje acompanha o bitcoin e as criptomoedas no Brasil.', cta: 'Ler o KriptoHoje' }
@@ -1330,7 +1625,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.25';
+const APP_VERSION = '0.9.26';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -1453,11 +1748,11 @@ function curSym(c = cur()) { return c === 'BRL' ? 'R$' : c === 'USD' ? 'US$' : '
 function defaultState() {
   return {
     v: 2, createdAt: Date.now(), updatedAt: 0, demo: false,
-    settings: { offline: false  , currency: 'BRL', monthly: 100, day: 10, goalSats: 1000000, unit: 'sats', theme: 'auto', hide: false, utxo: false, feeRate: 2  , wdFee: 0, wdPct: 1, wdNotif: false, exchange: '', onboarded: false, pin: null, bio: null, lockMin: 5, gridAll: false, viewCur: null, bkAt: 0, bkSig: '', bkAdiar: 0, bkLembrar: true, grafModo: 'valor'  , trilhaTudo: false  , apGraf: false  , irExOutro: {}   },
+    settings: { offline: false  , currency: 'BRL', monthly: 100, day: 10, goalSats: 1000000, unit: 'sats', theme: 'auto', hide: false, utxo: false, feeRate: 2  , wdFee: 0, wdPct: 1, wdNotif: false, exchange: '', onboarded: false, pin: null, bio: null, lockMin: 5, gridAll: false, viewCur: null, bkAt: 0, bkSig: '', bkAdiar: 0, bkLembrar: true, grafModo: 'valor'  , apGraf: false  , irExOutro: {}   },
     aportes: [], saques: [], utxos: [], wallets: [], addresses: [], spends: [],
     corretoras: [],
     vinculos: [],
-    learn: { done: {}, quiz: {}, nivel: {}, qv: {} },
+    learn: { done: {}, quiz: {}, nivel: {}, qv: {}, trilha: TRILHA_V },
     price: { ...REF_PRICE }, fees: null, fxm: null
   };
 }
@@ -1486,7 +1781,7 @@ function camposDesconhecidos(o) {
   ver(o, new Set(Object.keys(d)), '');
   ver(o.settings, new Set([...Object.keys(d.settings), 'xiServer']), 'settings.');
   ver(o.price, new Set(['BRL', 'USD', 'EUR', 'at', 'src']), 'price.');
-  ver(o.learn, new Set(['done', 'quiz', 'nivel', 'qv']), 'learn.');
+  ver(o.learn, new Set(['done', 'quiz', 'nivel', 'qv', 'trilha']), 'learn.');
   for (const k of ['aportes', 'saques', 'utxos', 'wallets', 'addresses', 'spends'])
     for (const x of o[k] || []) { ver(x, SF_REG, k + '.'); if (x && Array.isArray(x.outputs)) for (const y of x.outputs) ver(y, SF_REG, k + '.outputs.'); }
   for (const x of Array.isArray(o.corretoras) ? o.corretoras : []) ver(x, COR_REG, 'corretoras.');
@@ -1542,7 +1837,7 @@ function sanitizeState(o) {
   o.corretoras = [...porNome.values()]; if (o.corretoras.length > COR_MAX) { o.corretoras = o.corretoras.slice(-COR_MAX); n++; }
   const s = o.settings, d = defaultState().settings;
   for (const k of ['monthly', 'day', 'goalSats', 'feeRate', 'wdFee', 'wdPct', 'lockMin', 'bkAt', 'bkAdiar']) if (s[k] != null) { const f = toNum(s[k]); if (!isNum(f)) { s[k] = d[k]; n++; } else if (f !== s[k]) { s[k] = f; n++; } }
-  for (const k of ['offline', 'hide', 'utxo', 'onboarded', 'gridAll', 'bkLembrar', 'trilhaTudo', 'apGraf', 'wdNotif']) if (s[k] != null && typeof s[k] !== 'boolean') { s[k] = !!s[k]; n++; }
+  for (const k of ['offline', 'hide', 'utxo', 'onboarded', 'gridAll', 'bkLembrar', 'apGraf', 'wdNotif']) if (s[k] != null && typeof s[k] !== 'boolean') { s[k] = !!s[k]; n++; }
   if (s.bkSig != null && !(typeof s.bkSig === 'string' && /^[0-9a-f]{0,16}$/.test(s.bkSig))) { s.bkSig = ''; n++; }
   const pick = (k, list, def) => { if (s[k] != null && !list.includes(s[k])) { s[k] = def; n++; } };
   pick('currency', ['BRL', 'USD', 'EUR'], 'BRL'); pick('unit', ['sats', 'btc'], 'sats'); pick('theme', ['auto', 'light', 'dark'], 'auto'); pick('viewCur', ['BRL', 'USD'], null); pick('grafModo', ['valor', 'pilha'], 'valor');
@@ -1562,6 +1857,7 @@ function sanitizeState(o) {
     const inteiro = k === 'nivel' || k === 'qv';
     for (const id of Object.keys(m)) if (!SAFE_ID.test(id) || !(inteiro ? Number.isInteger(m[id]) && m[id] >= 1 && m[id] <= 99 : isNum(m[id]) || typeof m[id] === 'boolean')) { delete m[id]; n++; }
   }
+  if (o.learn.trilha != null && !(Number.isInteger(o.learn.trilha) && o.learn.trilha >= 1 && o.learn.trilha <= 99)) { delete o.learn.trilha; n++; }
   for (const k of ['createdAt', 'updatedAt']) if (o[k] != null && !isNum(o[k])) { o[k] = k === 'createdAt' ? Date.now() : 0; n++; }
   if (o.demo != null && typeof o.demo !== 'boolean') { o.demo = !!o.demo; n++; }
   return n;
@@ -1569,7 +1865,7 @@ function sanitizeState(o) {
 function migrate(s) {
   const d = defaultState();
   if (!s || typeof s !== 'object') return d;
-  const o = { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) }, learn: { ...d.learn, ...(s.learn || {}) }, price: { ...d.price, ...(s.price || {}) } };
+  const o = { ...d, ...s, settings: { ...d.settings, ...(s.settings || {}) }, learn: { ...d.learn, trilha: null, ...(s.learn || {}) }, price: { ...d.price, ...(s.price || {}) } };
   for (const k of ['aportes', 'saques', 'utxos', 'wallets', 'addresses', 'spends']) if (!Array.isArray(o[k])) o[k] = [];
   for (const k of ['done', 'quiz', 'nivel', 'qv']) if (!o.learn[k]) o.learn[k] = {};
   if (!(o.price.at >= REF_PRICE.at)) o.price = { ...REF_PRICE };
@@ -1585,7 +1881,10 @@ const quizV = l => l.quiz.v || 1;
 const quizCerta = (l, v) => v === quizV(l) ? l.quiz.a : (l.quiz.antes || {})[v];
 const quizResp = l => { const k = state.learn.quiz[l.id]; return k != null && (state.learn.qv[l.id] || 1) === quizV(l) ? k : null; };
 const quizVelho = l => state.learn.quiz[l.id] != null && (state.learn.qv[l.id] || 1) !== quizV(l);
+
 function migrateLearn(o) {
+  delete o.settings.trilhaTudo;
+  if (o.learn.trilha !== TRILHA_V) { o.learn = { done: {}, quiz: {}, nivel: {}, qv: {}, trilha: TRILHA_V }; return; }
   for (const l of LESSONS) {
     const k = o.learn.quiz[l.id]; if (k == null || o.learn.nivel[l.id] >= 1) continue;
     if (k === quizCerta(l, o.learn.qv[l.id] || 1)) o.learn.nivel[l.id] = 1;
@@ -2305,8 +2604,8 @@ function viewHome() {
     ${goalBlock(c)}
   </section>`;
   if (set.utxo) h += `<section class="sec"><div class="sec-head"><h2 class="sec-t">Onde está sua pilha</h2><button class="link-btn" data-act="tab" data-tab="carteira">Abrir carteira</button></div>${splitBar(c)}${withdrawLine(c)}</section>`;
-  const next = LESSONS.find(l => !state.learn.done[l.id]);
-  if (next) h += `<section class="sec"><h2 class="sec-t">Continue aprendendo</h2>${lessonRow(next)}</section>`;
+  const next = proxTrilha();
+  if (next) h += `<section class="sec"><h2 class="sec-t">Continue aprendendo</h2><p class="small muted tm-onde">Trilha do holder · Módulo ${modN(next)}: ${esc(modDe(next).t)}</p>${lessonRow(next)}</section>`;
   h += `<section class="sec solo"><button class="tool" data-act="page" data-page="sim"><b>Se eu tivesse começado antes</b><span>Simule o aporte mensal desde 2015 com preços históricos</span><span class="chev" aria-hidden="true">›</span></button></section>`;
   if (state.aportes.length) h += `<section class="sec solo">${ksCard(set.utxo ? 'steel' : 'hw')}</section>`;
   return h;
@@ -2768,19 +3067,59 @@ function chartAportes(asc, avg, P) {
     <text x="0" y="${H - 5}">${fmtYM(asc[0].date.slice(0, 7))}</text><text x="${W}" y="${H - 5}" text-anchor="end">${fmtYM(asc[asc.length - 1].date.slice(0, 7))}</text>
   </svg>`;
 }
+
+const MOD_DE = {}; MODULOS.forEach((m, i) => m.licoes.forEach(id => { MOD_DE[id] = i; }));
+const modDe = l => MODULOS[MOD_DE[l.id] || 0], modN = l => (MOD_DE[l.id] || 0) + 1;
+const licoesDe = m => m.licoes.map(id => LESSONS.find(l => l.id === id)).filter(Boolean);
+const feitaL = l => !!state.learn.done[l.id];
+const proxTrilha = () => LESSONS.find(l => !feitaL(l)) || null;
+const modEst = (m, next) => licoesDe(m).every(feitaL) ? 'feito' : next && modDe(next) === m ? 'atual' : 'prox';
+const MOD_EST = { feito: 'Concluído', atual: 'Em andamento', prox: 'A seguir' };
+const pctL = (f, n) => (n ? 100 * f / n : 0).toFixed(1) + '%';
 function lessonRow(l, act = 'lesson') {
-  const i = LESSONS.indexOf(l) + 1, done = !!state.learn.done[l.id], novo = done && quizVelho(l);
+  const i = modDe(l).licoes.indexOf(l.id) + 1, done = feitaL(l), novo = done && quizVelho(l);
   return `<button class="lesson ${done ? 'done' : ''}" data-act="${act}" data-id="${l.id}"><span class="n">${done ? '✓' : i}</span><span class="t">${esc(l.title)}${novo ? ' <span class="tag">teste novo</span>' : ''}</span><span class="s">${esc(l.sum)}</span><span class="chev" aria-hidden="true">›</span></button>`;
+}
+function licCard(l, act, next) {
+  const k = modDe(l).licoes.indexOf(l.id) + 1, st = feitaL(l) ? 'feita' : next === l ? 'atual' : '', novo = st === 'feita' && quizVelho(l);
+  return `<button class="tm-lic ${st}" data-act="${act}" data-id="${l.id}"><span class="n" aria-hidden="true">${st === 'feita' ? I.ok : k}</span>
+    <span class="tm-lb"><span class="sr">Lição ${k}${st === 'feita' ? ', concluída' : ''}: </span>${st === 'atual' ? '<span class="tm-eb">Continue daqui</span>' : ''}<span class="t">${esc(l.title)}${novo ? ' <span class="tag">teste novo</span>' : ''}</span><span class="s">${esc(l.sum)}</span></span>
+    <span class="chev" aria-hidden="true">›</span></button>`;
+}
+
+function trilhaHero(next) {
+  const nf = LESSONS.filter(feitaL).length, total = LESSONS.length, m = next && modDe(next);
+  const seg = MODULOS.map(x => { const ls = licoesDe(x); return `<i style="--n:${ls.length};--p:${pctL(ls.filter(feitaL).length, ls.length)}"><b></b></i>`; }).join('');
+  const leg = MODULOS.map((x, i) => `<span style="--n:${x.licoes.length}">${i + 1}</span>`).join('');
+  const status = next
+    ? `<span class="ic">${I.book}</span><span><small>Módulo ${modN(next)} · ${esc(m.t)} · ${nf ? 'próxima lição' : 'primeira lição'}</small><b>${esc(next.title)}</b></span>`
+    : `<span class="ic">${I.ok}</span><span><small>Trilha concluída</small><b>Você concluiu os ${MODULOS.length} módulos</b></span>`;
+  return `<section class="tm-hero-sec" aria-label="Seu progresso na Trilha do holder"><div class="hero tm-hero">
+    <p class="hero-label">Trilha do holder</p>
+    <p class="stack-num tm-num" style="--k:3"><span>${nf}</span><span class="u">de ${total} lições</span></p>
+    <div class="tm-seg" role="img" aria-label="${nf} de ${total} lições concluídas${next ? `; você está no Módulo ${modN(next)} de ${MODULOS.length}` : ''}">${seg}</div>
+    <div class="tm-segleg" aria-hidden="true">${leg}</div>
+    <div class="hero-status tm-status">${status}</div>
+    ${next ? `<button class="btn btn-p block tm-cta" data-act="lesson" data-id="${next.id}">${nf ? 'Continuar a trilha' : 'Começar a trilha'}</button>`
+      : '<button class="btn btn-q block tm-cta" data-act="page" data-page="licoes">Ver as lições concluídas</button>'}</div></section>`;
+}
+function modCard(m, i, next) {
+  const ls = licoesDe(m), f = ls.filter(feitaL).length, n = ls.length, est = modEst(m, next);
+  const chip = est === 'feito' ? '<span class="tm-chip ok"><i aria-hidden="true">✓</i>Concluído</span>' : `<span class="tm-chip ${est === 'atual' ? 'at' : 'px'}">${MOD_EST[est]}</span>`;
+  return `<button class="tm-mod ${est}" data-act="page" data-page="modulo" data-id="${m.id}" aria-label="Módulo ${i + 1}, ${esc(m.t)}: ${MOD_EST[est].toLowerCase()}, ${f} de ${n} lições${est === 'atual' ? `. Próxima lição: ${esc(next.title)}` : ''}">
+    <span class="tm-badge" aria-hidden="true">${est === 'feito' ? I.ok : i + 1}</span>
+    <span class="tm-body"><span class="tm-top"><span class="tm-k">Módulo ${i + 1}</span>${chip}</span><span class="tm-t">${esc(m.t)}</span><span class="tm-d">${esc(m.d)}</span>
+    <span class="tm-bar"><span class="meter"><i style="width:${pctL(f, n)}"></i></span><span>${f} de ${n}</span></span>${est === 'atual' ? `<span class="tm-next"><small>Próxima lição</small><b>${esc(next.title)}</b></span>` : ''}</span>
+    <span class="chev" aria-hidden="true">›</span></button>`;
 }
 function viewAprender() {
   setTimeout(mpStart, 0);
-  const done = LESSONS.filter(l => state.learn.done[l.id]).length, pct = done / LESSONS.length, C = 2 * Math.PI * 27;
-  const feitas = LESSONS.filter(l => state.learn.done[l.id]), lista = S().trilhaTudo ? LESSONS : LESSONS.filter(l => !state.learn.done[l.id]);
-  const trilha = lista.length ? lista.map(l => lessonRow(l)).join('') : `<div class="trilha-fim"><b>Trilha concluída</b><p class="small muted">Você concluiu as ${LESSONS.length} lições. Elas ficam em Lições concluídas, para rever quando quiser.</p><button class="btn btn-q btn-s" data-act="page" data-page="licoes">Ver as lições concluídas</button></div>`;
+  const next = proxTrilha(), nf = LESSONS.filter(feitaL).length;
   const more = (arr, key, n) => { const open = ui[key]; const list = open ? arr : arr.slice(0, n); return `<div class="links">${list.map(([t, u]) => extLink(u, `<b>${esc(t)}</b><span class="ext">${I.ext}</span>`)).join('')}</div>${arr.length > n ? `<p><button class="link-btn" data-act="toggle-ui" data-k="${key}">${open ? 'Mostrar menos' : `Ver todos (${arr.length})`}</button></p>` : ''}`; };
-  return `${mempoolHTML()}<section class="sec"><div class="progress"><svg class="ring" viewBox="0 0 64 64" role="img" aria-label="${done} de ${LESSONS.length} lições concluídas"><circle class="bgc" cx="32" cy="32" r="27"/>${done ? `<circle class="fgc" cx="32" cy="32" r="27" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/>` : ''}<text x="32" y="38" text-anchor="middle">${done}</text></svg><div><h1 class="sec-t" style="font-size:28px;margin:0">Aprender</h1><p class="muted small" style="margin:0">${done} de ${LESSONS.length} lições da trilha do hold</p></div></div></section>
+  return `<h1 class="sr">Aprender</h1>${mempoolHTML()}${trilhaHero(next)}
   ${faleCard()}
-  <section class="sec"><div class="sec-head"><h2 class="sec-t">Trilha do hold</h2>${feitas.length ? `<button class="link-btn" data-act="page" data-page="licoes">Concluídas (${feitas.length})</button>` : ''}</div>${trilha}</section>
+  <section class="sec"><div class="sec-head"><h2 class="sec-t">Trilha do holder</h2>${nf ? `<button class="link-btn" data-act="page" data-page="licoes">Concluídas (${nf})</button>` : ''}</div>
+    <div class="tm-mods">${MODULOS.map((m, i) => modCard(m, i, next)).join('')}</div></section>
   <section class="sec"><h2 class="sec-t">Ferramentas</h2>
     <button class="tool" data-act="page" data-page="sim"><b>Se eu tivesse começado antes</b><span>Aporte mensal desde 2015, com preços históricos</span><span class="chev" aria-hidden="true">›</span></button>
     <button class="tool" data-act="ir-menu"><b>Relatório para o IR</b><span>Custo de aquisição e quantidade em 31/12</span><span class="chev" aria-hidden="true">›</span></button>
@@ -2852,6 +3191,7 @@ function pageHead(t) { return `<div class="page-head"><button class="icon-btn" d
 function renderPage() {
   if (ui.page === 'lesson') return pageLesson();
   if (ui.page === 'licoes') return pageLicoes();
+  if (ui.page === 'modulo') return pageModulo();
   if (ui.page === 'sim') return pageSim();
   if (ui.page === 'ir') return pageIR();
   if (ui.page === 'glossary') return pageGlossary();
@@ -2867,8 +3207,8 @@ function leiaHTML(l) {
   return ls.length ? `<div class="leia"><h3>Para se aprofundar</h3><ul>${ls.map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a><small>${esc(x.f)}</small></li>`).join('')}</ul></div>` : '';
 }
 function pageLesson() {
-  const l = LESSONS.find(x => x.id === ui.arg) || LESSONS[0], i = LESSONS.indexOf(l);
-  const ans = quizResp(l), done = !!state.learn.done[l.id], next = proxLicao(l);
+  const l = LESSONS.find(x => x.id === ui.arg) || LESSONS[0], m = modDe(l), k = m.licoes.indexOf(l.id) + 1;
+  const ans = quizResp(l), done = feitaL(l), next = proxLicao(l);
   const body = l.body.map(b => b.p ? `<p>${b.p}</p>` : b.h ? `<h3>${esc(b.h)}</h3>` : b.list ? `<ul>${b.list.map(x => `<li>${x}</li>`).join('')}</ul>` : b.tip ? `<div class="tip">${b.tip}${b.act ? `<br><button class="btn btn-q btn-s" data-act="${b.act}">${esc(b.actLabel)}</button>` : ''}</div>` : b.ks ? ksCard(b.ks) : '').join('');
   const q = l.quiz;
   const opts = q.o.map((o, k) => { let cls = 'opt'; if (ans != null) { if (k === q.a) cls += ' right'; else if (k === ans) cls += ' wrong'; } return `<button class="${cls}" data-act="quiz" data-id="${l.id}" data-k="${k}" ${ans != null ? 'aria-disabled="true"' : ''}>${esc(o)}</button>`; }).join('');
@@ -2879,26 +3219,33 @@ function pageLesson() {
     ? `<div class="quiz-feito"><span class="ic novo" aria-hidden="true">↻</span><span class="t"><b>Lição concluída</b><small>O teste desta lição foi atualizado.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Fazer o teste novo</button></div>`
     : `<div class="quiz"><h3>Teste rápido</h3><p style="font-weight:600">${esc(q.q)}</p>${opts}${ans != null ? `<p class="why"><b class="${acertou ? 'pos' : 'neg'}">${acertou ? 'Isso mesmo.' : 'Não exatamente.'}</b> ${esc(q.why)}</p>` : ''}</div>
     ${done ? `<p class="pos" style="font-weight:700">Lição concluída.</p>` : `<button class="btn btn-p block" data-act="lesson-done" data-id="${l.id}" ${ans == null ? 'disabled' : ''}>${ans == null ? 'Responda o teste para concluir' : 'Concluir lição'}</button>`}`;
-  return `${pageHead('Lição ' + (i + 1) + ' de ' + LESSONS.length)}<article class="article"><h2 class="lt">${esc(l.title)}</h2><p class="ls">${esc(l.sum)}</p>${body}${leiaHTML(l)}
+  return `${pageHead('Lição ' + k + ' de ' + m.licoes.length)}<article class="article"><p class="tm-k at tm-lk">Módulo ${modN(l)} · ${esc(m.t)}</p><h2 class="lt">${esc(l.title)}</h2><p class="ls">${esc(l.sum)}</p>${body}${leiaHTML(l)}
     ${quiz}
     ${ans != null || done ? ksConvite() : ''}
-    ${next ? `<button class="btn btn-o block" style="margin-top:10px" data-act="${ui.revisao ? 'lesson-prox' : 'lesson'}" data-id="${next.id}">${ui.revisao ? 'Próxima concluída' : 'Próxima'}: ${esc(next.title)}</button>`
-      : !ui.revisao && LESSONS.every(x => state.learn.done[x.id]) ? '<button class="btn btn-o block" style="margin-top:10px" data-act="page" data-page="licoes">Ver as lições concluídas</button>' : ''}</article>`;
+    ${next ? `<button class="btn btn-o block" style="margin-top:10px" data-act="${ui.revisao ? 'lesson-prox' : 'lesson-seg'}" data-id="${next.id}">${ui.revisao ? 'Próxima concluída' : 'Próxima'}: ${esc(next.title)}</button>`
+      : !ui.revisao && LESSONS.every(feitaL) ? '<button class="btn btn-o block" style="margin-top:10px" data-act="page" data-page="licoes">Ver as lições concluídas</button>' : ''}</article>`;
 }
 
 function proxLicao(l) {
-  const i = LESSONS.indexOf(l), feita = x => !!state.learn.done[x.id];
-  if (ui.revisao) return LESSONS.slice(i + 1).find(feita) || null;
-  if (S().trilhaTudo) return LESSONS[i + 1] || null;
-  return LESSONS.slice(i + 1).find(x => !feita(x)) || LESSONS.slice(0, i).find(x => !feita(x)) || null;
+  const i = LESSONS.indexOf(l);
+  if (ui.revisao) return LESSONS.slice(i + 1).find(feitaL) || null;
+  return LESSONS[i + 1] || LESSONS.find(x => x !== l && !feitaL(x)) || null;
+}
+
+function pageModulo() {
+  const i = Math.max(0, MODULOS.findIndex(x => x.id === ui.arg)), m = MODULOS[i], ls = licoesDe(m), n = ls.length, f = ls.filter(feitaL).length, next = proxTrilha(), est = modEst(m, next);
+  return `${pageHead('Módulo ' + (i + 1) + ' de ' + MODULOS.length)}<section class="tm-hero-sec"><div class="hero tm-mhero">
+    <p class="tm-k${est === 'prox' ? '' : ' at'}">${MOD_EST[est]} · ${f} de ${n} lições</p><h2 class="tm-mt">${esc(m.t)}</h2><p class="tm-md">${esc(m.d)}</p>
+    <span class="tm-bar"><span class="meter" role="img" aria-label="${f} de ${n} lições concluídas"><i style="width:${pctL(f, n)}"></i></span><span>${f} de ${n}</span></span></div></section>
+    <section class="sec"><div class="tm-lics">${ls.map(l => licCard(l, 'lesson-mod', next)).join('')}</div></section>`;
 }
 
 function pageLicoes() {
-  const feitas = LESSONS.filter(l => state.learn.done[l.id]), resp = feitas.filter(l => quizResp(l) != null).length, tudo = !!S().trilhaTudo;
+  const feitas = LESSONS.filter(feitaL), resp = feitas.filter(l => quizResp(l) != null).length;
+  const grupos = MODULOS.map((m, i) => { const ls = licoesDe(m).filter(feitaL); return ls.length ? `<p class="tm-k tm-gk">Módulo ${i + 1}</p><h2 class="tm-gt">${esc(m.t)}</h2><div class="tm-lics">${ls.map(l => licCard(l, 'lesson-rev', null)).join('')}</div>` : ''; }).join('');
   return `${pageHead('Lições concluídas')}<section class="sec">
-    <p class="muted" style="margin:0 0 6px">${feitas.length} de ${LESSONS.length} lições da trilha do hold.${feitas.length ? ' Toque numa delas para rever.' : ''}</p>
-    ${feitas.length ? feitas.map(l => lessonRow(l, 'lesson-rev')).join('') : '<p class="note">Nenhuma lição concluída ainda. Elas aparecem aqui quando você conclui cada uma.</p>'}
-    <div class="switch"><span><span class="t">Mostrar também na trilha</span><br><span class="d">As concluídas voltam para a lista do Aprender, com o ✓.</span></span><button class="tog ${tudo ? 'on' : ''}" data-act="trilha-tudo" aria-pressed="${tudo}" aria-label="Mostrar as lições concluídas também na trilha"></button></div>
+    <p class="muted" style="margin:0 0 6px">${feitas.length} de ${LESSONS.length} lições da Trilha do holder.${feitas.length ? ' Toque numa delas para rever.' : ''}</p>
+    ${feitas.length ? grupos : '<p class="note">Nenhuma lição concluída ainda. Elas aparecem aqui quando você conclui cada uma.</p>'}
     ${resp ? `<p class="refazer-testes"><span class="small muted">${resp === 1 ? '1 teste já respondido.' : `${resp} testes já respondidos.`}</span><button class="link-btn" data-act="quiz-refazer-todos">Refazer os testes</button></p>` : ''}
   </section>`;
 }
@@ -4741,11 +5088,12 @@ const ACT = {
   'lesson': el => { guardaTopo(); ui.stack = []; ui.hl = null; ui.page = 'lesson'; ui.arg = el.dataset.id; ui.quizAberto = null; ui.revisao = false; closeSheet(true); render(); window.scrollTo(0, 0); },
   'lesson-rev': el => { ui.revisao = true; ui.quizAberto = null; openPage('lesson', el.dataset.id); },
   'lesson-prox': el => { ui.arg = el.dataset.id; ui.quizAberto = null; render(); window.scrollTo(0, 0); },
-  'trilha-tudo': () => { S().trilhaTudo = !S().trilhaTudo; save(); render(); toast(S().trilhaTudo ? 'As lições concluídas também aparecem na trilha' : 'A trilha mostra só as lições que faltam'); },
+  'lesson-mod': el => { ui.revisao = false; ui.quizAberto = null; openPage('lesson', el.dataset.id); },
+  'lesson-seg': el => { const l = LESSONS.find(x => x.id === el.dataset.id); if (!l) return; const t = ui.stack[ui.stack.length - 1]; if (t && t.page === 'modulo' && t.arg !== modDe(l).id) { t.arg = modDe(l).id; t.top = 0; } ui.arg = l.id; ui.quizAberto = null; render(); window.scrollTo(0, 0); },
   'quiz': el => { const id = el.dataset.id, l = LESSONS.find(x => x.id === id); if (!l || quizResp(l) != null) return; const k = +el.dataset.k; state.learn.quiz[id] = k; state.learn.qv[id] = quizV(l); if (k === l.quiz.a && !(state.learn.nivel[id] >= 1)) state.learn.nivel[id] = 1; ui.quizAberto = id; save(); render(); const q = $('.quiz'); if (q) q.scrollIntoView({ block: 'nearest' }); },
   'quiz-refazer': el => { const id = el.dataset.id; delete state.learn.quiz[id]; delete state.learn.qv[id]; ui.quizAberto = id; save(); render(); const q = $('.quiz'); if (q) q.scrollIntoView({ block: 'center' }); const o = $('.quiz .opt'); if (o) o.focus({ preventScroll: true }); },
   'quiz-refazer-todos': () => confirmSheet('Refazer os testes?', 'As respostas dos testes rápidos são apagadas e os testes voltam a aparecer nas lições. As lições continuam concluídas.', 'Refazer os testes', () => { state.learn.quiz = {}; state.learn.qv = {}; ui.quizAberto = null; save(); closeSheet(); render(); toast('Pronto: os testes voltaram para as lições'); }),
-  'lesson-done': el => { state.learn.done[el.dataset.id] = Date.now(); ui.quizAberto = null; save(); render(); toast('Lição concluída'); const f = $('.quiz-feito'); if (f) f.scrollIntoView({ block: 'nearest' }); },
+  'lesson-done': el => { const l = LESSONS.find(x => x.id === el.dataset.id); if (!l) return; state.learn.done[l.id] = Date.now(); ui.quizAberto = null; save(); render(); toast(LESSONS.every(feitaL) ? 'Lição concluída. Trilha do holder completa' : licoesDe(modDe(l)).every(feitaL) ? `Lição concluída. Módulo ${modN(l)} completo` : 'Lição concluída'); const f = $('.quiz-feito'); if (f) f.scrollIntoView({ block: 'nearest' }); },
   'toggle-ui': el => { ui[el.dataset.k] = !ui[el.dataset.k]; render(); },
   'edit-aporte': el => { closeSheet(true); sheetAporte(el.dataset.id); },
   'save-aporte': saveAporte,
@@ -7510,7 +7858,7 @@ function xiHTML() {
       <li>Para descobrir quais endereços já foram usados, o app consulta um servidor da rede bitcoin. <b>Quem opera o servidor fica sabendo que esses endereços são da mesma pessoa</b> e vê o seu IP. O padrão é o blockstream.info, da Blockstream; o ideal é usar o seu próprio nó (Esplora ou mempool). Se o servidor não responder, o app oferece continuar no mempool.space, só se você tocar.</li>
       <li>O app <b>não guarda a chave nem pedaços dela</b>: ela só gera os endereços e sai da memória do app logo depois, também se você fechar esta tela. Neste aparelho ficam só os endereços, os UTXOs e, se você escolher, o histórico de transações que você confirmar.</li>
       <li>Se você copiou a chave de outro app, ela pode continuar na área de transferência do celular, fora do alcance deste app: depois de importar, copie outro texto por cima.</li>
-      <li>Nunca digite aqui uma chave privada (xprv) nem as 12 ou 24 palavras. Nenhum app de acompanhamento precisa delas.</li></ul></div>
+      <li>Nunca digite aqui uma chave privada (xprv) nem as palavras da seed (de 12 a 24). Nenhum app de acompanhamento precisa delas.</li></ul></div>
     <button class="btn btn-p block" data-act="xi-ok">Entendi, continuar</button>`;
   if (f.step === 'scan') return `<h2>${f.phase === 'hist' ? 'Buscando o histórico…' : 'Buscando endereços…'}</h2><p class="sub" id="xi-prog">${esc(f.prog || 'Preparando…')}</p><div class="xi-bar" aria-hidden="true"><span></span></div>
     <p class="xi-wait" id="xi-wait"${f.wait ? '' : ' hidden'}>${esc(f.wait || '')}</p>
