@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zopznZ1rlhu7mIEnOrj9s7SG7dk3M8xwpDJcQWX9O/E='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dl1H6gxtqZRpWp8ugJM+72I38wabg3ZOf+/9JI7CGWc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -307,7 +307,7 @@ p.tx-redes{margin:-2px 0 12px}
 .tm-mod,.tm-lic{position:relative;display:flex;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:18px;color:var(--ink);transition:transform .12s}
 .tm-mod:active,.tm-lic:active{transform:scale(.985)}
 .tm-mod{align-items:flex-start;padding:14px 10px 14px 12px}
-.tm-mod.atual,.tm-lic.atual,#view[data-tela="home"] > .sec.tm-continue:not(.months-card):not(.solo){border-color:var(--hero-borda);background:radial-gradient(120% 90% at 100% 0%,var(--brilho) 0%,rgba(247,147,26,0) 58%),var(--surface);box-shadow:0 0 0 1.5px var(--orange) inset,var(--c-sombra)}
+.tm-mod.atual,.tm-lic.atual,.lprox,#view[data-tela="home"] > .sec.tm-continue:not(.months-card):not(.solo){border-color:var(--hero-borda);background:radial-gradient(120% 90% at 100% 0%,var(--brilho) 0%,rgba(247,147,26,0) 58%),var(--surface);box-shadow:0 0 0 1.5px var(--orange) inset,var(--c-sombra)}
 .tm-badge{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--fc);font-weight:800;font-size:19px;color:var(--muted);background:var(--surface)}
 .tm-badge svg{width:20px;height:20px}
 .tm-mod.feito .tm-badge,.tm-lic.feita .n{background:var(--orange);border-color:var(--orange);color:#000}
@@ -339,6 +339,10 @@ p.tx-redes{margin:-2px 0 12px}
 .tm-lic.feita:not(:last-child)::after{background:var(--orange)}
 .tm-lb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .tm-eb{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--orange-txt)}
+.tm-tags{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:2px}
+.tm-pr{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 6px;border-radius:8px;background:var(--surface-2);color:var(--ink);font-size:12.5px;font-weight:700;line-height:1.6}
+.tm-pr i{font-style:normal;font-size:13px;line-height:1}
+.tm-lic.pratica .n{border-radius:12px}
 .tm-lic .t{font-weight:700;line-height:1.3}
 .tm-lic .t .tag{margin-left:4px;vertical-align:1px;white-space:nowrap}
 .tm-lic .s{font-size:13.5px;color:var(--muted);line-height:1.4}
@@ -647,6 +651,7 @@ button.io:active{background:var(--surface-2)}
 .xi-wait{font-size:13.5px;color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:8px 10px;margin:2px 0 10px}
 .xi-alt{margin:0 0 4px}.xi-alt .hint{margin:6px 2px 0}
 .xi-esq{margin:0 0 14px;box-shadow:inset 4px 0 0 var(--orange);padding-left:16px}
+.xi-cb:empty{margin:0}
 .xi-esc{border:0;margin:0 0 14px;padding:0;min-width:0}
 .xi-esc legend{font-weight:700;font-size:15.5px;margin:0 0 8px;padding:0}
 .xi-op{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:12px 14px;margin:0 0 8px;border-radius:14px;background:var(--surface-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -706,6 +711,8 @@ button.io:active{background:var(--surface-2)}
 .mp-blk.mined{background:linear-gradient(#9339f4,#105fb0)}
 .mp-sep{align-self:stretch;border-left:2px dashed var(--muted);opacity:.5;margin-top:22px}
 .mp-leg{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px;font-size:11.5px;color:var(--muted);text-align:center}
+.mp-cv{display:flex;flex-direction:column;align-items:center;margin-top:7px;padding-right:8px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp-cv small{font-size:11px;font-weight:600;color:var(--muted)}
 
 
 .months-card{margin:14px 14px 0;padding:14px 14px 12px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
@@ -866,6 +873,21 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .quiz-feito .ic.novo{background:var(--surface-2);color:var(--ink);font-size:19px;font-weight:800;line-height:1}
 .lesson .t .tag{margin-left:4px;vertical-align:1px;white-space:nowrap}
 @media (max-width:359px){.quiz-feito{grid-template-columns:auto minmax(0,1fr)}.quiz-feito .btn{grid-column:1/-1}}
+.lnota{margin:18px 0;padding:13px 16px;border-width:1px;border-style:solid;border-radius:18px;font-size:15.5px;line-height:1.55}
+.lnota>b:first-child{display:block;font-family:var(--fc);font-size:17px;line-height:1.25;margin:0 0 3px}
+.article code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.86em;background:var(--surface-2);border-radius:6px;padding:1px 5px;overflow-wrap:anywhere;word-break:break-all}
+.ops{margin:12px 0 8px;padding:14px 16px;border-width:1px;border-style:solid;border-radius:18px}
+.article .ops .ops-t{font-family:var(--fc);font-weight:800;font-size:18px;line-height:1.2;margin:0 0 4px}
+.article .ops p{font-size:15px;line-height:1.5;margin:0 0 10px}
+.lprox{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin:26px 0 0;padding:14px 10px 14px 16px;text-align:left;border-width:1px;border-style:solid;border-radius:18px;color:var(--ink);font:inherit;transition:transform .12s}
+.lprox:active{transform:scale(.985)}
+.lprox-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lprox b{font-family:var(--fc);font-weight:800;font-size:19px;line-height:1.15;text-wrap:balance}
+.lprox small{font-size:13px;font-weight:600;color:var(--muted);line-height:1.3}
+.lprox .chev{flex:none;color:var(--muted);font-size:22px;line-height:1}
+.lprox+.quiz-feito{margin-top:10px}
+.quiz-feito .lf-desf{align-self:start;justify-self:end;font-size:13.5px;padding:2px 2px 6px 6px;min-height:28px}
+@media (max-width:359px){.quiz-feito.lf-auto{grid-template-columns:auto minmax(0,1fr) auto}}
 .ap-lista .row-btn .b:not(.r){grid-column:1/-1}
 .ap-lista .row-btn .hj{font-size:13.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
 .ap-hoje{margin:2px 0 4px}
@@ -990,7 +1012,7 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .pin-f{font-weight:700}.pin-f.fraco{color:var(--neg)}.pin-f.medio{color:var(--warn)}.pin-f.forte{color:var(--pos-ink)}
 
 #view[data-tela="home"] > .sec:not(.months-card):not(.solo):not(.tm-continue),#view[data-tela="aportes"] > .sec.graf,
-.months-card,.panel,.bk-card,.fale,.quiz-feito,.set-accs,.tool,.links,.wgroup,.tm-mod:not(.atual):not(.feito),.tm-lic:not(.atual):not(.feita){
+.months-card,.panel,.bk-card,.fale,.quiz-feito,.ops,.lnota,.set-accs,.tool,.links,.wgroup,.tm-mod:not(.atual):not(.feito),.tm-lic:not(.atual):not(.feita){
   background:var(--c-fundo);border-color:var(--c-borda);border-top-color:var(--c-borda-topo);box-shadow:var(--c-sombra)}
 .stats{border-color:var(--c-borda);border-top-color:var(--c-borda-topo);box-shadow:var(--c-sombra)}
 .tm-mod.feito,.tm-lic.feita{background:transparent;border-color:var(--c-assent);box-shadow:none}
@@ -1060,7 +1082,7 @@ const MODULOS = [
   { id: 'm0', t: 'Introdução ao Bitcoin', d: 'O que é bitcoin, a história, como funciona na prática, as primeiras palavras, a soberania financeira e os sats: o ponto de partida.', licoes: ['bitcoin', 'historia', 'funciona', 'conceitos', 'soberania', 'porque'] },
   { id: 'm1', t: 'Iniciante e corretora', d: 'O método do app, o preço médio, quedas e FUD, a compra e o KYC, a pilha no app, a conta na corretora e os golpes, declarar e o IR e a autocustódia.', licoes: ['hold', 'dca', 'quedas', 'fud', 'comprar', 'kyc', 'pilha', 'conta', 'golpes', 'declarar', 'ir', 'chaves'] },
   { id: 'm2', t: 'Carteira', d: 'Sua primeira carteira, no celular ou no computador, antes da hardware wallet: seed, endereço novo, a gestão de carteira e quando sacar no app, taxas e transações.', licoes: ['celular', 'seed', 'endereco', 'gestao', 'sacar', 'tipos', 'importar', 'taxas', 'mempool', 'txid', 'rbf', 'lightning'] },
-  { id: 'm3', t: 'P2P e privacidade', d: 'A rede P2P, a Prova de Trabalho e o White Paper; compra sem cadastro, UTXOs, etiquetas, Mapa dos sats, Coin Control, poeira, o controle de UTXOs no app e OpSec.', licoes: ['p2p', 'pow', 'whitepaper', 'utxo', 'privacidade', 'mapa', 'coin', 'poeira', 'moedas', 'opsec'] },
+  { id: 'm3', t: 'P2P e privacidade', d: 'A rede P2P, a Prova de Trabalho, o White Paper e o Bitcoin Core; compra sem cadastro, UTXOs, etiquetas, Mapa dos sats, Coin Control, poeira e o controle de UTXOs no app; mixers, Lightning e OpSec.', licoes: ['p2p', 'pow', 'whitepaper', 'core', 'utxo', 'privacidade', 'mapa', 'coin', 'poeira', 'moedas', 'mixers', 'opsec'] },
   { id: 'm4', t: 'Hardware wallet', d: 'A pilha a frio: backup físico, passphrase, a hardware wallet só leitura no app, a proteção e o backup do app, PSBT e herança.', licoes: ['carteiras', 'backup', 'passphrase', 'hwapp', 'protecao', 'psbt', 'heranca'] },
   { id: 'm5', t: 'Expert', d: 'Endereços e xpub, a transação por dentro, a emissão, o rastro on-chain, multisig, nó próprio, o IR no app e a computação quântica.', licoes: ['enderecos', 'xpub', 'transacao', 'emissao', 'rastro', 'multisig', 'no', 'irapp', 'quantica'] }
 ];
@@ -1073,7 +1095,7 @@ const LESSONS = [
       { p: 'O <b>bitcoin</b> é um dinheiro digital: dá para guardar, enviar e receber pela internet, para qualquer lugar do mundo, a qualquer hora. A diferença está em quem cuida das contas: <b>não há banco, empresa ou governo no meio</b>.' },
       { p: 'No lugar do banco, milhares de computadores, os <b>nós</b>, guardam uma cópia do mesmo registro de todas as transações, a <b>blockchain</b>, e conferem cada uma pelas mesmas regras. Quem tenta trapacear tem a transação recusada pelos outros.' },
       { h: 'O que o torna diferente' },
-      { list: ['<b>Sem dono:</b> nenhuma pessoa, empresa ou governo controla a rede, e as regras só mudam com a adesão de quase toda ela.', '<b>Escasso:</b> nunca vão existir mais de 21 milhões de bitcoins.', '<b>Aberto:</b> qualquer pessoa pode usar, sem pedir licença e sem conta em banco.', '<b>Público:</b> as transações ficam visíveis na blockchain, sem nomes, só com endereços e valores.'] },
+      { list: ['<b>Sem dono:</b> nenhuma pessoa, empresa ou governo controla a rede, e as regras só mudam com a adesão de quase toda ela.', '<b>Auditável:</b> o código é aberto e as regras são públicas: qualquer pessoa pode ver, conferir e saber como tudo funciona.', '<b>Escasso:</b> nunca vão existir mais de 21 milhões de bitcoins.', '<b>Aberto:</b> qualquer pessoa pode usar, sem pedir licença e sem conta em banco.', '<b>Público:</b> as transações ficam visíveis na blockchain, sem nomes, só com endereços e valores.'] },
       { p: 'Nas corretoras, a sigla é <b>BTC</b>. E ninguém precisa comprar um bitcoin inteiro: ele se divide em 100 milhões de partes, os <b>sats</b>.' },
       { tip: 'Você não precisa entender tudo de uma vez: a trilha vai do básico ao avançado, uma lição por tema. A próxima conta como tudo começou, em 2008.' }
     ],
@@ -1085,9 +1107,11 @@ const LESSONS = [
     body: [
       { p: 'Em <b>31 de outubro de 2008</b>, no meio da crise financeira, alguém sob o nome <b>Satoshi Nakamoto</b> publicou numa lista de discussão sobre criptografia um texto de nove páginas: o <i>white paper</i> do bitcoin, um dinheiro eletrônico de pessoa para pessoa, sem banco no meio.' },
       { p: 'Em <b>3 de janeiro de 2009</b>, a rede começou a funcionar com o primeiro bloco, o bloco gênese. Dentro dele ficou gravada a manchete de um jornal britânico daquele dia, sobre um novo socorro do governo aos bancos.' },
+      { nota: '<b>Bitcoin é informação.</b> Na essência, é informação que passa de pessoa para pessoa (<i>peer-to-peer</i>), pela rede, e fica registrada na blockchain. Por isso dá para gravar dados junto, como a manchete do jornal no bloco gênese: ela está lá até hoje, e qualquer pessoa pode conferir.' },
       { h: 'Marcos do caminho' },
       { list: ['<b>2010:</b> a primeira compra conhecida com bitcoin, duas pizzas por 10 mil BTC, em 22 de maio. A data virou o <i>Bitcoin Pizza Day</i>.', '<b>De 2010 a 2011:</b> Satoshi Nakamoto se afasta e deixa o projeto com outras pessoas. A identidade por trás do nome nunca foi revelada.', '<b>2012, 2016, 2020 e 2024:</b> os quatro halvings até aqui: a emissão de bitcoins novos cai pela metade a cada 210 mil blocos, cerca de quatro anos.', '<b>2024:</b> fundos de bitcoin à vista começam a ser negociados nas bolsas dos Estados Unidos.'] },
-      { p: 'Quem criou o bitcoin saiu de cena, e a rede seguiu sem dono: as regras ficam no programa que milhares de nós rodam e conferem. E o limite continua o do primeiro dia: 21 milhões de bitcoins, no máximo.' },
+      { nota: '<b>Ninguém manda mais que ninguém.</b> Satoshi saiu de cena, e o bitcoin continuou funcionando. A saída mostra que ninguém na rede tem mais poder do que qualquer outra pessoa, nem quem criou o bitcoin.' },
+      { p: 'A rede seguiu sem dono: as regras ficam no programa que milhares de nós rodam e conferem. E o limite continua o do primeiro dia: 21 milhões de bitcoins, no máximo.' },
       { tip: 'O white paper tem lição própria no Módulo 3, junto com a Prova de Trabalho, que mantém a rede de pé.' }
     ],
     quiz: { q: 'O que o bitcoin propõe desde o white paper de 2008?', o: ['Um dinheiro eletrônico de pessoa para pessoa, sem banco no meio', 'Uma moeda digital emitida por um banco central, com cotação fixa', 'Uma ação de uma empresa de tecnologia, negociada na bolsa'], a: 0, why: 'O white paper descreve um dinheiro eletrônico que vai direto de uma pessoa para outra, sem intermediário financeiro. Ninguém emite bitcoin por vontade própria: a emissão segue regras fixas, que toda a rede confere.' }
@@ -1101,9 +1125,9 @@ const LESSONS = [
       { list: ['<b>Assinar:</b> a carteira monta a transação, com o endereço de destino e o valor, e assina.', '<b>Espalhar:</b> a transação vai para a rede, e cada nó, antes de passar adiante, confere a assinatura e se aqueles bitcoins ainda não foram gastos.', '<b>Esperar na fila:</b> ela entra na <b>mempool</b>, a fila de espera. Quem paga mais taxa passa na frente.', '<b>Entrar num bloco:</b> em média a cada 10 minutos, um bloco novo junta transações da fila e entra na blockchain. É a primeira confirmação.', '<b>Ganhar confirmações:</b> cada bloco seguinte soma uma. Quanto mais confirmações, mais difícil desfazer.'] },
       { p: 'Quem monta os blocos é a <b>mineração</b>: computadores que gastam energia numa competição para achar o próximo bloco e recebem, em troca, os bitcoins novos e as taxas. Essa energia protege o histórico, como o Módulo 3 mostra.' },
       { p: 'Confirmada, a transação não volta: não existe estorno nem central de atendimento. Por isso, confira o endereço de destino antes de enviar.' },
-      { tip: 'Com a conexão ligada, o Status da mempool, no topo do Aprender, mostra a fila de agora e quanto custa entrar no próximo bloco. O Módulo 2 ensina a escolher a taxa.' }
+      { tip: 'No aplicativo do Hold BTC 100 com a conexão ligada, ou seja, com o aparelho online, o Status da mempool, no topo do Aprender, mostra a fila de agora e quanto custa entrar no próximo bloco, em sat/vB e por transação, em reais ou em dólares. O Módulo 2 ensina a escolher a taxa.' }
     ],
-    quiz: { q: 'Uma transação acabou de entrar num bloco. O que isso quer dizer?', o: ['Ela tem a primeira confirmação, e cada bloco seguinte soma mais uma', 'Ela ainda pode ser estornada pelo banco, como uma compra no cartão', 'Ela só passa a valer no fim do mês, quando a rede fecha o balanço'], a: 0, why: 'Ao entrar num bloco, a transação ganha a primeira confirmação. Cada bloco que vem depois soma outra e deixa a transação mais difícil de desfazer.' }
+    quiz: { q: 'Uma transação acabou de entrar num bloco minerado. O que isso quer dizer?', o: ['Ela tem a primeira confirmação, e cada bloco seguinte soma mais uma', 'Ela ainda pode ser estornada pelo banco, como uma compra no cartão', 'Ela só passa a valer no fim do mês, quando a rede fecha o balanço'], a: 0, v: 2, antes: { 1: 0 }, why: 'Ao entrar num bloco, a transação ganha a primeira confirmação. Cada bloco que vem depois soma outra e deixa a transação mais difícil de desfazer.' }
   },
   {
     id: 'conceitos', title: 'As primeiras palavras: carteira, chave, seed e sats', sum: 'Um vocabulário curto para seguir a trilha sem tropeçar nos termos.',
@@ -1139,13 +1163,14 @@ const LESSONS = [
       { p: 'Só vão existir <b>21 milhões de bitcoins</b>, e mais de 20 milhões já foram emitidos: a marca foi passada em março de 2026. Ninguém pode imprimir mais: as regras são conferidas por milhares de computadores no mundo todo.' },
       { h: 'O halving' },
       { p: 'A emissão nova cai pela metade a cada 210 mil blocos, mais ou menos a cada quatro anos. Em abril de 2024, a recompensa por bloco caiu para 3,125 BTC. No próximo halving, previsto para 2028 (bloco 1.050.000), cai para 1,5625 BTC. A emissão termina por volta de 2140.' },
+      { nota: '<b>E depois do último bitcoin minerado, como ter mais?</b> Da mesma forma que hoje: comprando de quem já tem. As próximas lições explicam com mais detalhes.' },
       { h: 'Divisível até o sat' },
       { p: '<b>1 BTC = 100 milhões de satoshis</b> (sats). Você não precisa comprar um bitcoin inteiro: com R$ 100 você já compra milhares de sats.' },
       { h: 'Na conta' },
       { list: ['1 sat = 0,00000001 BTC', '100 mil sats = 0,001 BTC', '1 milhão de sats = 0,01 BTC', '<b>100.000.000 sats (100 milhões) = 1 BTC</b>'] },
-      { tip: 'No app, a pilha aparece em sats, e cada aporte soma, mesmo quando é pequeno.' }
+      { tip: 'No app, a pilha aparece em BTC ou em sats: escolha a <b>Unidade principal</b> em <b>Configurações</b> ou toque no número da pilha, no Início. Cada aporte soma, mesmo quando é pequeno.' }
     ],
-    quiz: { q: 'Quantos satoshis existem em 1 bitcoin?', o: ['1 milhão', '100 milhões', '21 milhões'], a: 1, why: '1 BTC = 100.000.000 sats. O app mostra sua pilha em sats para facilitar a leitura de valores pequenos.' }
+    quiz: { q: 'Quantos satoshis existem em 1 bitcoin?', o: ['1 milhão', '100 milhões', '21 milhões'], a: 1, why: '1 BTC = 100.000.000 sats. No app, a pilha pode aparecer em sats, que facilitam a leitura de valores pequenos, ou em BTC.' }
   },
   {
     id: 'hold', title: 'O que é o Hold BTC 100', sum: 'Um valor fixo em bitcoin todo mês, registrado e guardado no longo prazo.',
@@ -1200,7 +1225,7 @@ const LESSONS = [
       { p: 'Você pode comprar em corretoras brasileiras, em apps de bitcoin ou diretamente de outra pessoa (P2P, com os cuidados do Módulo 3). Corretoras exigem cadastro com documentos, o KYC da próxima lição.' },
       { h: 'O custo real de uma compra' },
       { list: ['Taxa de compra anunciada.', 'Spread: a diferença entre a cotação de mercado e a que você paga.', 'Taxa de saque para a sua carteira.'] },
-      { p: 'Prefira plataformas que permitam sacar para a sua própria carteira: bitcoin que não pode sair da plataforma não é seu de verdade. É o caso dos <b>ETFs de bitcoin</b>, negociados na bolsa: eles acompanham o preço, mas não entregam o bitcoin, e não dá para sacar para a sua carteira. No Imposto de Renda, seguem as regras da bolsa, sem a isenção de R$ 35 mil das vendas de bitcoin.' },
+      { p: 'Prefira plataformas que permitam sacar para a sua própria carteira: bitcoin que não pode sair da plataforma não é seu de verdade. É o caso dos <b>ETFs de bitcoin</b>, negociados na bolsa: eles acompanham o preço, mas não entregam o bitcoin, e não dá para sacar para a sua carteira.' },
       { h: 'Sinais de golpe' },
       { list: ['"Gerente de conta" que chama você no WhatsApp ou Telegram.', 'Promessa de rendimento fixo ou garantido.', 'Site com endereço parecido com o oficial.', 'Pressa: "a oferta acaba hoje".'] },
       { tip: 'Logo depois de comprar, registre o aporte no app com o valor pago e a cotação (ou os sats recebidos) do comprovante, a corretora com o CNPJ e a caixa KYC, marcada quando a compra teve cadastro.' }
@@ -1214,7 +1239,8 @@ const LESSONS = [
       { p: '<b>KYC</b> é a sigla em inglês para "conheça a sua clientela" (<i>Know Your Customer</i>): o cadastro com documento, CPF, endereço e, quase sempre, uma selfie, que as corretoras pedem antes da primeira compra.' },
       { p: 'Não é escolha da empresa. A lei contra a lavagem de dinheiro (Lei 9.613/1998) vale para quem presta serviços de ativos virtuais desde a Lei 14.478/2022, e as regras do Banco Central para essas empresas estão em vigor desde fevereiro de 2026. A corretora precisa saber com quem negocia, guardar os registros e comunicar operações suspeitas ao Coaf.' },
       { h: 'O que fica ligado ao seu CPF' },
-      { list: ['Cada compra e cada venda, com data, valor e cotação.', 'Cada saque, com o endereço que recebeu. Como a blockchain é pública, dali dá para seguir os sats para a frente.', 'O que a Receita recebe: as corretoras do Brasil informam todo mês as operações de cada pessoa, desde julho de 2026 pela DeCripto.'] },
+      { list: ['Cada compra e cada venda, com data, valor e cotação.', 'O que a Receita recebe: as corretoras do Brasil informam todo mês as operações de cada pessoa, desde julho de 2026 pela DeCripto.', 'Cada saque, com o endereço que recebeu. Como a blockchain é pública, dali dá para seguir os sats para a frente.'] },
+      { nota: '<b>Rastro não é certeza.</b> Na blockchain, ninguém consegue afirmar com certeza absoluta a quem pertence cada bitcoin: há muitas soluções e fatores no caminho, de mixers e CoinJoin à própria dinâmica das transações. Os próximos módulos explicam.' },
       { p: 'Dados guardados podem vazar. Em maio de 2025, a Coinbase, nos Estados Unidos, revelou que pessoas do atendimento, subornadas, passaram nomes, endereços, telefones e imagens de documentos de parte da clientela. Com esses dados, vieram as ligações de falso suporte, pedindo para "proteger" os fundos numa carteira "segura".' },
       { h: 'Com e sem cadastro' },
       { p: 'Sacar para a sua carteira tira os sats do alcance da empresa, mas não apaga o cadastro: o caminho até a carteira continua registrado. Comprar <b>P2P</b>, direto de outra pessoa, dispensa o cadastro em empresa e é legal, mas não é isento: compra e venda contam na DeCripto, a venda segue as regras do Imposto de Renda, e a compra pede os cuidados do Módulo 3.' },
@@ -1320,7 +1346,7 @@ const LESSONS = [
     body: [
       { p: 'A seed é um conjunto de <b>12 a 24 palavras</b>, numa ordem exata, que recria a sua carteira em qualquer dispositivo compatível. Se o celular quebrar ou a hardware wallet sumir, é a seed que recupera tudo.' },
       { h: 'Os dois padrões' },
-      { list: ['<b>BIP-39:</b> 12 ou 24 palavras, o padrão da maioria das carteiras (existem também 15, 18 e 21).', '<b>SLIP-39:</b> 20 palavras, o padrão das Trezor Safe ao criar uma carteira nova (backup de uma parte só).', '<b>SLIP-39 em várias partes:</b> cada parte tem 20 palavras, e a carteira volta com um número mínimo delas, por exemplo 2 de 3.'] },
+      { list: ['<b>BIP-39:</b> 12 ou 24 palavras, o padrão da maioria das carteiras (existem também 15, 18 e 21).', '<b>SLIP-39:</b> 20 palavras, o padrão das Trezor Safe ao criar uma carteira nova (backup de uma parte só). A Trezor também aceita o BIP-39, de 12 ou 24 palavras: é só escolher o formato do backup na criação.', '<b>SLIP-39 em várias partes:</b> cada parte tem 20 palavras, e a carteira volta com um número mínimo delas, por exemplo 2 de 3.'] },
       { p: 'Os padrões não se misturam: uma seed SLIP-39 só restaura em carteiras compatíveis com SLIP-39. Para trocar de padrão, crie uma carteira nova e passe os sats para ela. Anote junto do backup o padrão e a carteira em que ele foi criado.' },
       { h: 'Nunca' },
       { list: ['Tirar foto ou print.', 'Guardar na nuvem, no e-mail ou em notas do celular.', 'Digitar em sites, apps ou formulários.', 'Mostrar para "suporte". Nenhum suporte de verdade pede a sua seed, nem este app.'] },
@@ -1334,7 +1360,7 @@ const LESSONS = [
     id: 'endereco', title: 'Um endereço novo a cada recebimento', sum: 'Reutilizar endereço junta todo o seu histórico numa página pública.',
     aprofundaEm: 'enderecos',
     body: [
-      { p: 'Tudo o que entra e sai de um endereço fica na blockchain, que qualquer pessoa consulta, por exemplo no mempool.space. Quem souber um endereço seu vê o saldo e o histórico dele.' },
+      { p: 'Tudo o que entra e sai de um endereço fica na blockchain, que qualquer pessoa consulta, por exemplo no <a href="https://mempool.space/" target="_blank" rel="noopener noreferrer">mempool.space</a>. Quem souber um endereço seu vê o saldo e o histórico dele.' },
       { p: 'Se você recebe sempre no mesmo endereço, todos os recebimentos ficam juntos numa página só: os saques da corretora, os pagamentos, quanto você tem. Com um endereço novo a cada vez, cada recebimento fica separado.' },
       { h: 'Na prática' },
       { list: ['As carteiras geram um endereço novo a cada recebimento, sozinhas. Use sempre o que ela mostra na hora.', 'Antes de enviar, confira o endereço de destino do começo ao fim. No <b>envenenamento de endereço</b>, quem aplica o golpe manda um valor mínimo de um endereço parecido nas pontas, para ele aparecer no seu histórico.', 'Nunca copie um endereço do histórico de transações: gere de novo na carteira de destino.'] },
@@ -1347,7 +1373,7 @@ const LESSONS = [
     desbloqueia: { id: 'gestao', nome: 'Gestão de carteira' },
     body: [
       { p: 'A <b>gestão de carteira</b> é opcional. Ligada, ela separa o registro do que está na corretora do que já está em autocustódia, no celular ou numa hardware wallet. O app guarda só nomes, endereços públicos e valores: nada que dê acesso aos seus bitcoins.' },
-      { missao: ['Na aba <b>Carteira</b>, toque em <b>Ativar gestão de carteira</b>.', 'Em <b>Carteiras e endereços</b>, toque em <b>Nova carteira</b>: só um nome e o tipo, como <b>App no celular</b>. Nada de chaves.', 'Na carteira, toque em <b>Novo endereço</b> e cole um endereço de recebimento que a sua carteira mostrou. Um endereço novo a cada recebimento, como na lição anterior.', 'Sacou da corretora? Toque em <b>Registrar saque</b> e informe a corretora, a carteira, o endereço que recebeu, o valor recebido e a taxa de saque. Se tiver o TXID, anote também.'] },
+      { missao: ['Na aba <b>Carteira</b>, toque em <b>Ativar gestão de carteira</b>.', 'Em <b>Carteiras e endereços</b>, toque em <b>Nova carteira</b>: só um nome e o tipo, como <b>App no celular</b>. Nada de chaves.', 'Na carteira, toque em <b>Novo endereço</b> e dê um nome a ele. Qualquer nome serve, como <i>Endereço 1</i>, <i>Endereço 2</i> ou <i>Endereço 3</i>: usar o próprio endereço de recebimento é só uma sugestão. Colar o endereço que a sua carteira mostrou é opcional, e com ele o app reconhece quando um endereço se repete.', 'Sacou da corretora? Toque em <b>Registrar saque</b> e informe a corretora, a carteira, o endereço que recebeu, o valor recebido e a taxa de saque. Se tiver o TXID, anote também.'] },
       { p: 'Com o saque registrado, o topo da aba mostra lado a lado o saldo na corretora e o que está em autocustódia, e cada carteira mostra o seu. O preço médio não muda: sacar para a sua carteira não é vender.' },
       { p: 'Os recursos avançados, como o Mapa dos sats, as etiquetas e a escolha das moedas, ficam para os próximos módulos. Dá para começar só com o saque, e a missão "Quando sacar", logo a seguir, já usa a gestão.' },
       { tip: 'Ao desativar a gestão, nos Ajustes da carteira, nada é apagado: só fica oculto.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
@@ -1369,7 +1395,8 @@ const LESSONS = [
     id: 'tipos', title: 'Tipos de endereço no dia a dia', sum: 'Quanto custa gastar, onde é aceito e em que conta da carteira os sats aparecem.',
     aprofundaEm: 'enderecos',
     body: [
-      { p: 'O começo do endereço diz o tipo: <b>1…</b> (legado, BIP-44), <b>3…</b> (SegWit compatível, BIP-49), <b>bc1q…</b> (SegWit nativo, BIP-84) ou <b>bc1p…</b> (Taproot, BIP-86). O app lê os quatro, e o tipo muda três coisas do dia a dia: quanto custa gastar, onde o endereço é aceito e em que conta da carteira os sats aparecem.' },
+      { p: 'O começo do endereço diz o tipo: <b>1…</b> (legado, BIP-44), <b>3…</b> (SegWit compatível, BIP-49), <b>bc1q…</b> (SegWit nativo, BIP-84) ou <b>bc1p…</b> (Taproot, BIP-86). O app lê os quatro, e o tipo muda três coisas do dia a dia: quanto custa gastar, onde o endereço é aceito e em que conta da carteira os sats aparecem. Um exemplo de cada, tirado dos testes oficiais dos BIPs (de uma seed pública: nunca envie sats para eles):' },
+      { list: ['<b>1…</b> legado: <code>1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA</code>', '<b>3…</b> SegWit compatível: <code>37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf</code>', '<b>bc1q…</b> SegWit nativo: <code>bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu</code>', '<b>bc1p…</b> Taproot: <code>bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr</code>'] },
       { h: 'Quanto custa gastar' },
       { p: 'Cada recebimento que você gasta ocupa espaço na transação, e o espaço depende do tipo: gastar de um endereço legado (1…) custa mais que o dobro de um bc1q…, e o Taproot (bc1p…) é o mais barato. Na hora de receber, quem paga é quem envia, e a diferença é pequena: para quem faz hold, o custo que pesa é o de gastar e juntar recebimentos. Os números de cada tipo estão em "O que cada endereço mostra", no Módulo 5.' },
       { h: 'Onde é aceito' },
@@ -1386,10 +1413,10 @@ const LESSONS = [
     desbloqueia: { id: 'importar', nome: 'Importação pela chave pública' },
     body: [
       { p: 'Cada conta da sua carteira tem uma <b>chave pública mestra</b>: a xpub, a ypub ou a zpub, conforme o tipo de endereço da lição anterior. Ela só serve para ver: gera os endereços da conta e mostra os saldos, mas não gasta nada. Nas carteiras, costuma ficar nos detalhes da conta, como "chave pública" ou "xpub".' },
-      { missao: ['Na aba <b>Carteira</b>, toque em <b>Importar pela chave pública mestra</b> e leia o aviso de privacidade.', 'Cole a chave, ou o descritor, e dê um nome à nova carteira.', 'Em <b>O que importar</b>, escolha os endereços com saldo e movimentações, só os endereços com saldo ou só os endereços, sem consultar a internet.', 'Toque em <b>Buscar endereços e saldos</b>, revise, dê nome aos endereços, indique a origem das entradas (<b>Da corretora</b> ou <b>De terceiros</b>) e importe. No modo 100% offline, o app só gera os endereços, sem os saldos.'] },
+      { missao: ['Na aba <b>Carteira</b>, toque em <b>Importar pela chave pública mestra</b> e leia o aviso de privacidade.', 'Cole a chave, ou o descritor, e dê um nome à nova carteira.', 'Em <b>O que importar</b>, escolha: <b>Endereços com saldo e movimentações</b> e <b>Só os endereços com saldo</b> consultam a rede para trazer os saldos; <b>Só os endereços, sem consultar</b> só gera os endereços, sem internet. No modo 100% offline, essa é a única opção.', 'Com a busca, toque em <b>Buscar endereços e saldos</b>, revise e dê nome aos endereços. Depois, indique a origem de cada entrada: <b>Da corretora</b> é um saque seu, e o valor sai do saldo daquela corretora; <b>De terceiros</b> soma sats novos à pilha e, com o valor pago informado, vira um aporte novo, direto na carteira. Por fim, importe.'] },
       { h: 'O que acontece com a chave' },
       { p: 'O app usa a chave só durante a busca e a <b>descarta</b> assim que ela termina, antes da tela de revisão: ela não fica gravada no aparelho nem no backup do app. O servidor da consulta recebe só os endereços, nunca a chave.' },
-      { tip: 'Depois de colar a chave, copie outro texto por cima: a área de transferência do celular fica fora do alcance do app. Por que proteger a xpub, você vê no Módulo 5.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+      { tip: 'Ao colar a chave, o app tenta limpar a área de transferência do celular. Se o navegador não deixar, ele avisa: aí, copie outro texto por cima. Por que proteger a xpub, você vê no Módulo 5.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
     ],
     quiz: { q: 'Depois da importação, onde fica guardada a sua chave pública mestra no app?', o: ['Em lugar nenhum: o app a descarta assim que a busca termina', 'No backup do app, para atualizar os saldos na próxima vez', 'No servidor que consultou os saldos, junto com os endereços'], a: 0, why: 'A chave só gera os endereços e consulta os saldos durante a importação. Depois, o app a descarta: ela não fica no aparelho nem no backup, e o servidor recebe só os endereços.' }
   },
@@ -1400,8 +1427,9 @@ const LESSONS = [
       { p: 'A taxa é medida em <b>sat/vB</b>: satoshis por byte virtual. Enviar 1 BTC ou 10 mil sats custa o mesmo se as transações tiverem o mesmo tamanho.' },
       { p: 'O que aumenta o tamanho é a quantidade de entradas, ou seja, de recebimentos usados, e o tipo de endereço deles, como em "Tipos de endereço no dia a dia".' },
       { p: 'A taxa por vbyte depende da fila de transações (mempool). Em dias calmos, 1 sat/vB ou menos resolve: desde 2025, a maior parte da rede aceita a partir de 0,1 sat/vB. Em picos, pode passar de 100.' },
-      { h: 'Exemplo' },
-      { p: 'Juntar 10 recebimentos bc1q… num só dá cerca de 722 vB. A 50 sat/vB custa uns 36 mil sats. A 2 sat/vB, uns 1,4 mil sats.' }
+      { h: 'Exemplos' },
+      { list: ['<b>Uma transação comum</b>, de uns 140 vB (uma entrada e duas saídas bc1q…): a 1 sat/vB, custa 140 sats (0,0000014 BTC), cerca de R$ 0,56; a 100 sat/vB, 14 mil sats (0,00014 BTC), cerca de R$ 56.', '<b>Juntar 10 recebimentos</b> bc1q… num só dá cerca de 722 vB: a 50 sat/vB, uns 36 mil sats; a 2 sat/vB, uns 1,4 mil sats.'] },
+      { p: 'Os valores em reais usam o bitcoin a R$ 400 mil, uma cotação de referência só para a conta. O que vale é o custo em sats: em reais, ele muda com a cotação do dia.' }
     ],
     quiz: { q: 'O que mais pesa no custo de uma transação?', o: ['O valor enviado e a cotação do bitcoin no momento', 'A quantidade de recebimentos usados e a taxa por vbyte', 'O horário do envio e a distância até quem recebe'], a: 1, why: 'Tamanho (entradas e saídas) vezes taxa por vbyte. O valor enviado não muda o custo.' }
   },
@@ -1441,6 +1469,7 @@ const LESSONS = [
       { p: 'No <b>RBF</b> (<i>Replace-By-Fee</i>), a carteira que enviou cria outra versão da mesma transação, com taxa maior, e a nova toma o lugar da antiga. Desde o Bitcoin Core 28.0, de outubro de 2024, a maior parte dos nós aceita a troca mesmo sem o aviso de RBF na transação original (<i>full-RBF</i>).' },
       { h: 'CPFP: quem recebe puxa' },
       { p: 'No <b>CPFP</b> (<i>Child Pays For Parent</i>), quem recebe gasta o recebimento ainda não confirmado numa transação nova, para si, com taxa alta. A filha só entra num bloco junto com a mãe, e a taxa das duas somadas puxa as duas.' },
+      { nota: '<b>Sem gasto duplo.</b> Trocar a transação pelo RBF ou puxar pelo CPFP nunca deixa gastar os mesmos sats duas vezes. Mesmo com as duas versões transmitidas, só uma entra num bloco, e a outra deixa de valer.' },
       { list: ['No saque da corretora, quem envia é ela: o que está nas suas mãos é o CPFP, pela sua carteira.', 'O RBF só vale para transação ainda não confirmada: depois que ela entra num bloco, nada a desfaz.', 'Sem nada feito, os nós costumam descartar a transação depois de 14 dias, e os sats continuam onde estavam.'] },
       { tip: 'O mempool.space mostra a taxa paga e a da fila. Com a taxa certa desde o início, nada disso é preciso.' }
     ],
@@ -1451,7 +1480,8 @@ const LESSONS = [
     body: [
       { p: 'A Lightning é uma rede construída sobre o bitcoin para pagamentos instantâneos e baratos. É ótima para valores do dia a dia e algumas plataformas permitem sacar por ela com taxa baixa.' },
       { p: 'Para a poupança de longo prazo, o mais comum é guardar <b>on-chain</b>, em autocustódia, numa carteira fria. Saldo em carteira Lightning de app costuma ficar com terceiros ou num aparelho conectado.' },
-      { p: 'O app acompanha só o bitcoin on-chain: registre o saque quando os sats chegarem a um endereço da sua carteira on-chain, com o valor que chegou, e não quando saírem da corretora pela Lightning.' },
+      { p: 'O app não tem um fluxo próprio para a Lightning, mas dá para acompanhar o saldo dela: na gestão de carteira, crie uma carteira comum com o nome <b>Carteira Lightning</b>, ou outro que preferir, e registre nela o saque, com o valor que chegou. Quando os sats passarem para a sua carteira on-chain, registre a transferência entre as duas.' },
+      { nota: '<b>A taxa é outra conta.</b> Na Lightning, a taxa não segue o sat/vB da rede on-chain: cada pagamento tem a sua, em geral pequena. Por isso, o custo de gastar que o app calcula pela taxa da rede não vale para o saldo da Carteira Lightning.' },
       { tip: 'Se você saca pela Lightning, depois pode transferir para a sua carteira on-chain quando juntar um valor maior.' }
     ],
     quiz: { q: 'Para o seu hold de longo prazo, o mais indicado é…', o: ['Deixar tudo numa carteira Lightning de app', 'Guardar on-chain, em autocustódia', 'Deixar na corretora'], a: 1, why: 'On-chain, numa carteira fria com backup da seed, é o padrão para guardar por anos.' }
@@ -1494,6 +1524,19 @@ const LESSONS = [
       { tip: 'O e-book da KriptoBR traz o white paper em português. O link está em "Para se aprofundar", logo abaixo.' }
     ],
     quiz: { q: 'Que problema do dinheiro digital o white paper resolve sem um intermediário?', o: ['O gasto duplo: a mesma moeda paga duas vezes', 'A falta de internet em boa parte do mundo', 'A cobrança de impostos sobre cada pagamento'], a: 0, why: 'Um arquivo digital pode ser copiado. O white paper resolve o gasto duplo com a rede P2P, as assinaturas digitais e a Prova de Trabalho, sem banco nem empresa no meio.' }
+  },
+  {
+    id: 'core', title: 'Bitcoin Core: o programa de referência', sum: 'O software de código aberto que confere cada regra do bitcoin, bloco por bloco, e deixa qualquer pessoa rodar o próprio nó.',
+    body: [
+      { p: 'O <b>Bitcoin Core</b> é o programa de referência do bitcoin: o software que implementa as <b>regras de consenso</b>, aquelas que todo nó confere, como as assinaturas, a Prova de Trabalho e o limite de 21 milhões. Ele descende do código que Satoshi Nakamoto publicou em janeiro de 2009 e tem esse nome desde 2014.' },
+      { h: 'O que ele faz' },
+      { list: ['<b>Baixa e confere tudo:</b> cada bloco e cada transação, desde o bloco gênese, sem confiar em ninguém. Bloco que quebra uma regra é recusado, venha de onde vier.', '<b>Roda um nó completo</b> (<i>full node</i>): guarda a sua cópia da blockchain, passa adiante as transações e os blocos válidos e mantém a sua própria mempool.', '<b>Responde só a você:</b> a carteira ligada ao seu nó consulta saldos e transações sem perguntar a servidores de terceiros.'] },
+      { h: 'Código aberto, regras públicas' },
+      { p: 'O código é aberto e gratuito, com a licença MIT: qualquer pessoa pode ler, compilar e auditar. As mudanças são propostas em público e revisadas por desenvolvedores do mundo todo antes de entrar. Uma versão principal nova sai a cada seis ou sete meses.' },
+      { p: 'Atualizar o programa não muda as regras de quem não atualiza: cada pessoa escolhe a versão que roda. Mudança nas regras de consenso, como o SegWit em 2017 e o Taproot em 2021, só entra em vigor com o apoio de quase toda a rede. E o Bitcoin Core não é o único: há outros programas compatíveis, que seguem as mesmas regras.' },
+      { tip: 'O que um nó próprio pede de disco, de internet e de tempo, você vê no Módulo 5, em "Seu próprio nó".' }
+    ],
+    quiz: { q: 'O que um nó com o Bitcoin Core faz com cada bloco que recebe?', o: ['Confere sozinho todas as regras e recusa o bloco que quebra alguma', 'Pergunta a uma empresa central se o bloco é válido antes de aceitar', 'Aceita qualquer bloco que pague a maior taxa nas suas transações'], a: 0, why: 'O nó não confia em ninguém: confere a Prova de Trabalho, as assinaturas, o limite de emissão e cada outra regra. O bloco que quebra uma regra é recusado, venha de onde vier.' }
   },
   {
     id: 'utxo', title: 'O que são UTXOs', sum: 'Seu saldo não é um número: é um conjunto de moedas.',
@@ -1567,6 +1610,20 @@ const LESSONS = [
       { tip: 'Ao registrar o envio ou a consolidação, o app guarda a taxa e o troco. A transação de verdade continua montada e assinada na sua carteira.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
     ],
     quiz: { q: 'Um UTXO aparece como "poeira" na lista do app. O que isso quer dizer?', o: ['Gastar custaria mais do que ele vale, na taxa da rede de agora', 'A rede vai apagar esse UTXO se ele ficar parado', 'Ele ainda não tem confirmação e pode sumir da lista'], a: 0, why: 'Poeira é a moeda cuja taxa para gastar passa do próprio valor. Congele e espere uma consolidação com taxa baixa, ou deixe de fora dos envios.' }
+  },
+  {
+    id: 'mixers', title: 'Privacidade, mixers e Lightning Network', sum: 'Como o CoinJoin, os mixers e a Lightning quebram o rastro na blockchain, e o que continua valendo: o cuidado e o imposto.',
+    body: [
+      { p: 'Na blockchain, a pista mais usada é a das <b>entradas juntas</b>: UTXOs gastos na mesma transação parecem ser da mesma carteira. Somada ao KYC, ela liga endereços a pessoas. Há técnicas para quebrar esse rastro, cada uma com o seu custo.' },
+      { h: 'CoinJoin e mixers' },
+      { list: ['<b>CoinJoin:</b> várias pessoas juntam moedas numa transação só, com saídas de valores iguais. De fora, não dá para saber qual saída é de quem, e cada pessoa assina só a própria entrada: ninguém entrega as moedas a ninguém.', '<b>Mixer centralizado:</b> você envia os sats a um serviço e recebe outros de volta. É preciso confiar que ele devolva e que não guarde a ligação entre as duas pontas; já houve calotes, e vários serviços assim foram fechados pela polícia.', '<b>Depois da mistura:</b> juntar as moedas misturadas com as outras, numa consolidação, desfaz o trabalho. E o troco do CoinJoin continua ligado à origem.'] },
+      { h: 'Lightning como camada do meio' },
+      { p: 'Os pagamentos na Lightning não ficam na blockchain. Quando os sats entram na Lightning por um caminho e voltam para a blockchain por outro, as duas pontas não se ligam ali. Mas quem fica no meio, a carteira de app ou o serviço de troca (<i>swap</i>), vê os dois lados.' },
+      { h: 'Privacidade não é sonegação' },
+      { p: 'Proteger a privacidade contra o rastreamento público é legítimo, mas não isenta de nada: a DeCripto, o Imposto de Renda e as regras contra a lavagem de dinheiro valem do mesmo jeito. As corretoras seguem a origem dos depósitos e podem travar ou recusar moedas que passaram por mistura. Guarde os registros de cada compra: são eles que provam de onde veio o dinheiro.' },
+      { tip: 'O básico protege mais que qualquer técnica: um endereço novo a cada recebimento e os UTXOs com e sem KYC separados, com o Coin Control. No app, ao registrar uma transação, a saída <b>Para mim</b> pode ficar sem KYC, que continua só no troco.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+    ],
+    quiz: { q: 'Num CoinJoin, várias pessoas juntam moedas numa transação só. Que pista da análise de cadeia isso atrapalha?', o: ['A das entradas juntas, que deixam de apontar uma carteira só', 'A do imposto: a venda deixa de entrar na declaração anual', 'A da taxa: a rede deixa de cobrar pelo tamanho da transação'], a: 0, why: 'Entradas gastas juntas costumam ser da mesma carteira. No CoinJoin, cada entrada é de uma pessoa, e as saídas de valores iguais não mostram de quem é cada uma. O imposto e a DeCripto continuam valendo.' }
   },
   {
     id: 'opsec', title: 'OpSec: privacidade no dia a dia', sum: 'Quatro hábitos que protegem você e a sua pilha fora da blockchain.',
@@ -1686,7 +1743,7 @@ const LESSONS = [
       { p: 'A xpub também pesa na computação quântica: com ela, as chaves públicas de toda a conta ficam conhecidas, mesmo as dos endereços que nunca gastaram. A última lição explica.' },
       { h: 'O que fazer' },
       { list: ['Lembre onde a sua xpub já foi colada: apps, sites, planilhas, mensagens. Cada lugar é alguém que pode ver a sua conta.', 'Nunca exporte a chave privada de um endereço avulso: com a xpub por perto, ela abre a conta toda.', 'Receba sempre num endereço novo; no mempool.space, um endereço que recebeu mais de uma vez mostra todos os recebimentos.', 'Se a xpub circulou mais do que você queria, abra uma conta nova na carteira para os próximos aportes.'] },
-      { tip: 'No Hold BTC 100, a xpub só gera os endereços e consulta os saldos durante a importação; assim que a busca termina, o app solta a chave, antes mesmo da tela de revisão. Ela não é gravada no aparelho nem no backup, e o servidor recebe só os endereços. A área de transferência e o teclado do celular ficam fora do alcance do app: depois de colar, copie outro texto por cima.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
+      { tip: 'No Hold BTC 100, a xpub só gera os endereços e consulta os saldos durante a importação; assim que a busca termina, o app solta a chave, antes mesmo da tela de revisão. Ela não é gravada no aparelho nem no backup, e o servidor recebe só os endereços. Ao colar a chave, o app tenta limpar a área de transferência do celular; o histórico de cópias do teclado fica fora do alcance dele: se a chave ficar ali, apague e copie outro texto por cima.', act: 'goto-carteira', actLabel: 'Ver a aba Carteira' }
     ],
     quiz: { q: 'Alguém conseguiu a sua zpub. O que essa pessoa consegue fazer só com ela?', o: ['Gastar os seus bitcoins, assinando os envios com a própria zpub', 'Ver o saldo, o histórico e os próximos endereços da conta, sem gastar nada', 'Nada: sem a seed, a zpub não mostra saldo, histórico nem endereço'], a: 1, why: 'A xpub (ou ypub, zpub) só serve para ver, mas a privacidade da conta se perde para sempre. E, junto com uma única chave privada de um endereço da conta, ela abre a conta inteira.' }
   },
@@ -1790,7 +1847,7 @@ const TRILHA_RETOMA = Object.freeze(LESSONS.reduce((m, l) => { if (l.aprofundaEm
 
 
 const LEITURA_PPM = 200;
-const palavrasLicao = l => [...l.body.flatMap(b => b.p || b.h || b.tip || b.list || b.missao || []), l.quiz.q, ...l.quiz.o]
+const palavrasLicao = l => [...l.body.flatMap(b => b.p || b.h || b.nota || b.tip || b.list || b.missao || []), l.quiz.q, ...l.quiz.o]
   .join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(w => /[0-9A-Za-zÀ-ÿ]/.test(w)).length;
 const TRILHA_MIN = Object.freeze(Object.fromEntries(LESSONS.map(l => [l.id, Math.max(1, Math.ceil(palavrasLicao(l) / LEITURA_PPM))])));
 
@@ -1865,6 +1922,7 @@ const GLOSSARY = [
   ['Autocustódia', 'Você guarda as chaves dos seus bitcoins, sem intermediário.'],
   ['BIP-39', 'Padrão das frases de recuperação de 12 a 24 palavras (12 ou 24, na maioria das carteiras).'],
   ['BIP-329', 'Padrão para exportar e importar etiquetas de endereços, transações e UTXOs entre carteiras.'],
+  ['Bitcoin Core', 'O programa de referência do bitcoin, de código aberto: confere todas as regras, bloco por bloco, e roda um nó completo.'],
   ['Blockchain', 'O registro público de todas as transações, em blocos encadeados, que cada nó guarda e confere.'],
   ['Bloco', 'Conjunto de transações adicionado à blockchain, em média a cada 10 minutos.'],
   ['Carteira fria', 'Chaves guardadas fora de aparelhos conectados, normalmente numa hardware wallet.'],
@@ -1872,6 +1930,7 @@ const GLOSSARY = [
   ['Chave privada', 'Segredo que autoriza gastar bitcoins. É derivada da seed.'],
   ['Chave pública', 'Sai da chave privada e gera os endereços. Mostra, mas não gasta.'],
   ['Coin Control', 'Escolher à mão quais UTXOs entram numa transação, para separar origens e pagar menos taxa.'],
+  ['CoinJoin', 'Transação em que várias pessoas juntam moedas, com saídas de valores iguais, para quebrar a pista das entradas juntas. Cada pessoa assina só a própria entrada.'],
   ['Confirmação', 'Cada bloco minerado depois do bloco que incluiu a sua transação.'],
   ['Consolidação', 'Transação que junta vários UTXOs seus em um só.'],
   ['Corretora', 'Empresa que compra e vende bitcoin e guarda os fundos da clientela enquanto estão lá.'],
@@ -1890,6 +1949,7 @@ const GLOSSARY = [
   ['Lightning', 'Rede de pagamentos rápidos e baratos construída sobre o bitcoin.'],
   ['Mempool', 'A fila de transações esperando para entrar num bloco.'],
   ['Mineração', 'Montar blocos e gastar energia para achar a Prova de Trabalho. Quem minera recebe os bitcoins novos e as taxas do bloco.'],
+  ['Mixer', 'Serviço que recebe bitcoin e devolve outro, para cortar o rastro na blockchain. O centralizado fica com as moedas no meio do caminho: exige confiança e já teve calotes.'],
   ['Multisig', 'Carteira que exige mais de uma chave para gastar, por exemplo 2 de 3.'],
   ['Nó', 'Computador com o software do bitcoin que baixa e confere todos os blocos. Com um nó próprio, a carteira consulta o saldo sem passar os endereços a terceiros.'],
   ['OpSec', 'Segurança operacional: o cuidado com o que você mostra e com quem sabe o quê, para não virar alvo.'],
@@ -1983,7 +2043,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.34';
+const APP_VERSION = '0.9.35';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -2115,7 +2175,7 @@ function defaultState() {
   };
 }
 let state = defaultState();
-const ui = { tab: 'home', page: null, arg: null, sel: new Set(), selMode: false, showSpent: false, sheet: null, form: {}, locked: false, hiddenAt: 0, sim: null, irYear: null, gl: '', stack: [], hl: null, tabTop: {}, setSec: null, quizAberto: null, revisao: false };
+const ui = { tab: 'home', page: null, arg: null, sel: new Set(), selMode: false, showSpent: false, sheet: null, form: {}, locked: false, hiddenAt: 0, sim: null, irYear: null, gl: '', stack: [], hl: null, tabTop: {}, setSec: null, quizAberto: null, revisao: false, autoFeita: null, festaMod: null };
 const caps = { downloads: null };
 const cur = () => state.settings.currency;
 const S = () => state.settings;
@@ -2126,7 +2186,7 @@ const SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/, SAFE_URL = /^(https:\/\/[^\s"'<>`\\]+|h
 const SF = {
   ids: new Set(['id', 'wallet', 'address', 'utxoId', 'txId', 'spendId', 'spendId0', 'aporteId', 'saqueId', 'saleId', 'utxo', 'out', 'key']),
   nums: new Set(['fiat', 'price', 'sats', 'fee', 'feeSats', 'dolar', 'vsize', 'outSats', 'sent']),
-  bools: new Set(['kyc', 'frozen', 'spent', 'rem', 'vsizeReal', 'sale', 'entrada', 'fora']),
+  bools: new Set(['kyc', 'frozen', 'spent', 'rem', 'vsizeReal', 'sale', 'entrada', 'fora', 'semKyc']),
   texts: new Set(['note', 'ex', 'name', 'label', 'addr', 'razao']),
   opts: new Set(['type', 'kind', 'role', 'origin', 'dest', 'src', 'moeda', 'dono', 'lm']),
   dates: new Set(['date', 'spentAt'])
@@ -3466,9 +3526,10 @@ function lessonRow(l, act = 'lesson') {
   return `<button class="lesson ${done ? 'done' : ''}" data-act="${act}" data-id="${l.id}"><span class="n">${done ? '✓' : i}</span><span class="t">${esc(l.title)}${novo ? ' <span class="tag">teste novo</span>' : ''}</span><span class="s">${esc(l.sum)}</span><span class="chev" aria-hidden="true">›</span></button>`;
 }
 function licCard(l, act, next) {
-  const k = modDe(l).licoes.indexOf(l.id) + 1, st = feitaL(l) ? 'feita' : next === l ? 'atual' : '', novo = st === 'feita' && quizVelho(l);
-  return `<button class="tm-lic ${st}" data-act="${act}" data-id="${l.id}"><span class="n" aria-hidden="true">${st === 'feita' ? I.ok : k}</span>
-    <span class="tm-lb"><span class="sr">Lição ${k}${st === 'feita' ? ', concluída' : ''}: </span>${st === 'atual' ? '<span class="tm-eb">Continue daqui</span>' : ''}<span class="t">${esc(l.title)}${novo ? ' <span class="tag">teste novo</span>' : ''}</span><span class="s">${esc(l.sum)}</span><span class="tm-min">${TRILHA_MIN[l.id]} min de leitura</span></span>
+  const k = modDe(l).licoes.indexOf(l.id) + 1, st = feitaL(l) ? 'feita' : next === l ? 'atual' : '', novo = st === 'feita' && quizVelho(l), pr = !!l.desbloqueia;
+  const tags = st === 'atual' || pr ? `<span class="tm-tags">${st === 'atual' ? '<span class="tm-eb">Continue daqui</span>' : ''}${pr ? '<span class="tm-pr" aria-hidden="true"><i>🎯</i>Prática do app</span>' : ''}</span>` : '';
+  return `<button class="tm-lic ${st}${pr ? ' pratica' : ''}" data-act="${act}" data-id="${l.id}"><span class="n" aria-hidden="true">${st === 'feita' ? I.ok : k}</span>
+    <span class="tm-lb"><span class="sr">Lição ${k}${pr ? ', prática do app' : ''}${st === 'feita' ? ', concluída' : ''}: </span>${tags}<span class="t">${esc(l.title)}${novo ? ' <span class="tag">teste novo</span>' : ''}</span><span class="s">${esc(l.sum)}</span><span class="tm-min">${TRILHA_MIN[l.id]} min de leitura</span></span>
     <span class="chev" aria-hidden="true">›</span></button>`;
 }
 
@@ -3611,22 +3672,52 @@ function vincHTML(l) {
 }
 function pageLesson() {
   const l = LESSONS.find(x => x.id === ui.arg) || LESSONS[0], m = modDe(l), k = m.licoes.indexOf(l.id) + 1;
-  const ans = quizResp(l), done = feitaL(l), next = proxLicao(l);
-  const body = l.body.map(b => b.p ? `<p>${b.p}</p>` : b.h ? `<h3>${esc(b.h)}</h3>` : b.list ? `<ul>${b.list.map(x => `<li>${x}</li>`).join('')}</ul>` : b.tip ? `<div class="tip">${b.tip}${b.act ? `<br><button class="btn btn-q btn-s" data-act="${b.act}">${esc(b.actLabel)}</button>` : ''}</div>` : b.ks ? ksCard(b.ks) : b.missao ? missaoHTML(b.missao) : '').join('');
+  const ans = quizResp(l), done = feitaL(l), next = proxLicao(l), rev = ui.revisao;
+  const body = l.body.map(b => b.p ? `<p>${b.p}</p>` : b.h ? `<h3>${esc(b.h)}</h3>` : b.list ? `<ul>${b.list.map(x => `<li>${x}</li>`).join('')}</ul>` : b.tip ? `<div class="tip">${b.tip}${b.act ? `<br><button class="btn btn-q btn-s" data-act="${b.act}">${esc(b.actLabel)}</button>` : ''}</div>` : b.ks ? ksCard(b.ks) : b.missao ? missaoHTML(b.missao) : b.nota ? `<div class="lnota">${b.nota}</div>` : '').join('');
   const q = l.quiz;
   const opts = ordemQuiz(l).map(k => { const o = q.o[k]; let cls = 'opt'; if (ans != null) { if (k === q.a) cls += ' right'; else if (k === ans) cls += ' wrong'; } return `<button class="${cls}" data-act="quiz" data-id="${l.id}" data-k="${k}" ${ans != null ? 'aria-disabled="true"' : ''}>${esc(o)}</button>`; }).join('');
   const acertou = ans === q.a, aberto = ui.quizAberto === l.id, fechado = done && ans != null && !aberto, mudou = done && ans == null && quizVelho(l) && !aberto;
-  const quiz = fechado
-    ? `<div class="quiz-feito"><span class="ic ${acertou ? 'ok' : 'nok'}" aria-hidden="true">${acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b><small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button></div>`
-    : mudou
-    ? `<div class="quiz-feito"><span class="ic novo" aria-hidden="true">↻</span><span class="t"><b>Lição concluída</b><small>O teste desta lição foi atualizado.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Fazer o teste novo</button></div>`
-    : `<div class="quiz"><h3>Teste rápido</h3><p style="font-weight:600">${esc(q.q)}</p>${opts}${ans != null ? `<p class="why"><b class="${acertou ? 'pos' : 'neg'}">${acertou ? 'Isso mesmo.' : 'Não exatamente.'}</b> ${esc(q.why)}</p>` : ''}</div>
-    ${done ? `<p class="pos" style="font-weight:700">Lição concluída.</p>` : `<button class="btn btn-p block" data-act="lesson-done" data-id="${l.id}" ${ans == null ? 'disabled' : ''}>${ans == null ? 'Responda o teste para concluir' : 'Concluir lição'}</button>`}`;
+  const quiz = fechado || mudou ? '' : `<div class="quiz"><h3>Teste rápido</h3><p style="font-weight:600">${esc(q.q)}</p>${opts}${ans != null ? `<p class="why"><b class="${acertou ? 'pos' : 'neg'}">${acertou ? 'Isso mesmo.' : 'Não exatamente.'}</b> ${esc(q.why)}</p>` : ''}</div>${ans != null && !acertou ? opsHTML() : ''}`;
+  const desf = done && aberto && ui.autoFeita === l.id;
+  const feito = !done ? ''
+    : fechado ? `<div class="quiz-feito"><span class="ic ${acertou ? 'ok' : 'nok'}" aria-hidden="true">${acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b><small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button></div>`
+    : mudou ? `<div class="quiz-feito"><span class="ic novo" aria-hidden="true">↻</span><span class="t"><b>Lição concluída</b><small>O teste desta lição foi atualizado.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Fazer o teste novo</button></div>`
+    : `<div class="quiz-feito${desf ? ' lf-auto' : ''}"><span class="ic ${ans == null || acertou ? 'ok' : 'nok'}" aria-hidden="true">${ans == null || acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b>${ans != null ? `<small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small>` : ''}</span>${desf ? `<button class="link-btn lf-desf" data-act="lesson-desfazer" data-id="${l.id}" aria-label="Desfazer a conclusão da lição">Desfazer</button>` : ''}</div>`;
+  const concluir = done ? '' : `<button class="btn btn-p block" data-act="lesson-done" data-id="${l.id}" ${ans == null ? 'disabled' : ''}>${ans == null ? 'Responda o teste para concluir' : 'Concluir lição'}</button>`;
+  const convite = ans != null || done ? ksConvite() : '';
+  const prox = next ? (rev ? `<button class="btn btn-o block" style="margin-top:10px" data-act="lesson-prox" data-id="${next.id}">Próxima concluída: ${esc(next.title)}</button>`
+      : done ? proxCard(next) : `<button class="btn btn-o block" style="margin-top:10px" data-act="lesson-seg" data-id="${next.id}">Próxima: ${esc(next.title)}</button>`)
+    : !rev && LESSONS.every(feitaL) ? '<button class="btn btn-o block" style="margin-top:10px" data-act="page" data-page="licoes">Ver as lições concluídas</button>' : '';
   return `${pageHead('Lição ' + k + ' de ' + m.licoes.length)}<article class="article"><p class="tm-k at tm-lk">Módulo ${modN(l)} · ${esc(m.t)}</p>${praticaHTML(l)}<h2 class="lt">${esc(l.title)}</h2><p class="ls">${esc(l.sum)}</p>${videoHTML(l)}${body}${vincHTML(l)}${leiaHTML(l)}
-    ${quiz}
-    ${ans != null || done ? ksConvite() : ''}
-    ${next ? `<button class="btn btn-o block" style="margin-top:10px" data-act="${ui.revisao ? 'lesson-prox' : 'lesson-seg'}" data-id="${next.id}">${ui.revisao ? 'Próxima concluída' : 'Próxima'}: ${esc(next.title)}</button>`
-      : !ui.revisao && LESSONS.every(feitaL) ? '<button class="btn btn-o block" style="margin-top:10px" data-act="page" data-page="licoes">Ver as lições concluídas</button>' : ''}</article>`;
+    ${quiz}${done && !rev ? prox + feito + convite : feito + concluir + convite + prox}</article>`;
+}
+
+function proxCard(n) {
+  const m = modDe(n), k = m.licoes.indexOf(n.id) + 1;
+  return `<button class="lprox" data-act="lesson-seg" data-id="${n.id}"><span class="lprox-b"><span class="tm-eb">Próxima lição</span><b>${esc(n.title)}</b><small>Módulo ${modNum(m)} · Lição ${k}${n.desbloqueia ? ' · prática do app' : ''} · ${feitaL(n) ? 'concluída' : `${TRILHA_MIN[n.id]} min de leitura`}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
+}
+
+const opsHTML = () => '<div class="ops"><p class="ops-t">Ops, não é bem isso</p><p>Precisa de uma assessoria ou quer só uma conversa informal, sem compromisso? Fala comigo.</p><button class="btn btn-q btn-s" data-act="goto-fale">Fale comigo</button></div>';
+
+function concluiLicao(l) {
+  state.learn.done[l.id] = Date.now();
+  const m = modDe(l);
+  return licoesDe(m).every(feitaL) ? () => modFesta(m, LESSONS.every(feitaL)) : null;
+}
+
+function modFesta(m, trilha) { ui.form = {}; ui.festaMod = { id: m.id, trilha }; openSheet('modulo', modFestaHTML, { label: trilha ? 'Trilha do holder concluída' : `Módulo ${modNum(m)} concluído`, onOpen: metaConfete }); }
+function modFestaHTML() {
+  const f = ui.festaMod || {}, m = MODULOS.find(x => x.id === f.id) || MODULOS[0], p = proxTrilha();
+  if (f.trilha || !p) return `<p class="festa-emoji" aria-hidden="true">🏆</p><h2>Trilha do holder concluída!</h2>
+    <p class="sub">Você concluiu os ${MODULOS.length} módulos e as ${LESSONS.length} lições da trilha.</p>
+    <p class="festa-dica">Agora é seguir o plano, aporte a aporte.</p>
+    <button class="btn btn-p block" data-act="festa-licoes">Ver as lições concluídas</button>
+    <button class="btn btn-q block" data-act="close-sheet">Fechar</button>`;
+  return `<p class="festa-emoji" aria-hidden="true">🎉</p><h2>Módulo ${modNum(m)} concluído!</h2>
+    <p class="sub">Você concluiu as ${m.licoes.length} lições de <b>${esc(m.t)}</b>.</p>
+    <p class="festa-dica">Próxima lição: ${esc(p.title)}</p>
+    <button class="btn btn-p block" data-act="festa-seg" data-id="${p.id}">Continuar a trilha</button>
+    <button class="btn btn-q block" data-act="close-sheet">Fechar</button>`;
 }
 
 function proxLicao(l) {
@@ -5479,9 +5570,10 @@ async function obConclui() {
 }
 function obImportou() { setSwOffline(S().offline === true); netStart(); }
 let deferredInstall = null;
-function irSecao(sel) {
+
+function irSecao(sel, aba = 'aportes') {
   const ir = () => { const s = $(sel); if (!s) return; const hd = $('.top'), off = hd ? hd.getBoundingClientRect().height + 8 : 0; window.scrollTo({ top: Math.max(0, s.getBoundingClientRect().top + window.scrollY - off), behavior: 'smooth' }); };
-  if (ui.tab !== 'aportes' || ui.page) { ACT.tab({ dataset: { tab: 'aportes' } }); setTimeout(ir, 60); } else ir();
+  if (ui.tab !== aba || ui.page) { ACT.tab({ dataset: { tab: aba } }); setTimeout(ir, 60); } else ir();
 }
 const ACT = {
   'tab': el => { guardaTopo(); ui.stack = []; ui.hl = null; ui.tab = el.dataset.tab; ui.page = null; ui.selMode = false; ui.sel.clear(); render(); window.scrollTo(0, 0); },
@@ -5489,6 +5581,7 @@ const ACT = {
   'goto-carteira': () => ACT.tab({ dataset: { tab: 'carteira' } }),
   'ver-vendas': () => irSecao('#vendas-sec'),
   'ver-conta': () => irSecao('#conta-sec'),
+  'goto-fale': () => irSecao('.fale-sec', 'aprender'),
   'lesson': el => { guardaTopo(); ui.stack = []; ui.hl = null; ui.page = 'lesson'; ui.arg = el.dataset.id; ui.quizAberto = null; ui.revisao = false; closeSheet(true); render(); window.scrollTo(0, 0); },
   'lesson-rev': el => { ui.revisao = true; ui.quizAberto = null; openPage('lesson', el.dataset.id); },
   'lesson-prox': el => { ui.arg = el.dataset.id; ui.quizAberto = null; render(); window.scrollTo(0, 0); },
@@ -5497,10 +5590,19 @@ const ACT = {
   'open-glossario': () => openPage('glossary'),
   'open-sim': () => openPage('sim'),
   'lesson-seg': el => { const l = LESSONS.find(x => x.id === el.dataset.id); if (!l) return; const t = ui.stack[ui.stack.length - 1]; if (t && t.page === 'modulo' && t.arg !== modDe(l).id) { t.arg = modDe(l).id; t.top = 0; } ui.arg = l.id; ui.quizAberto = null; render(); window.scrollTo(0, 0); },
-  'quiz': el => { const id = el.dataset.id, l = LESSONS.find(x => x.id === id); if (!l || quizResp(l) != null) return; const k = +el.dataset.k; state.learn.quiz[id] = k; state.learn.qv[id] = quizV(l); if (k === l.quiz.a && !(state.learn.nivel[id] >= 1)) state.learn.nivel[id] = 1; ui.quizAberto = id; save(); render(); const q = $('.quiz'); if (q) q.scrollIntoView({ block: 'nearest' }); },
-  'quiz-refazer': el => { const id = el.dataset.id; delete state.learn.quiz[id]; delete state.learn.qv[id]; ui.quizAberto = id; save(); render(); const q = $('.quiz'); if (q) q.scrollIntoView({ block: 'center' }); const o = $('.quiz .opt'); if (o) o.focus({ preventScroll: true }); },
+  'quiz': el => {
+    const id = el.dataset.id, l = LESSONS.find(x => x.id === id); if (!l || quizResp(l) != null) return;
+    const k = +el.dataset.k; state.learn.quiz[id] = k; state.learn.qv[id] = quizV(l); ui.quizAberto = id; ui.autoFeita = null; let festa = null;
+    if (k === l.quiz.a) { if (!(state.learn.nivel[id] >= 1)) state.learn.nivel[id] = 1; if (!feitaL(l)) { festa = concluiLicao(l); ui.autoFeita = id; } }
+    save(); render(); const q = $(ui.autoFeita === id ? '.quiz-feito' : '.ops') || $('.quiz'); if (q) q.scrollIntoView({ block: 'nearest' });
+    if (festa) festa();
+  },
+  'quiz-refazer': el => { const id = el.dataset.id; delete state.learn.quiz[id]; delete state.learn.qv[id]; ui.quizAberto = id; ui.autoFeita = null; save(); render(); const q = $('.quiz'); if (q) q.scrollIntoView({ block: 'center' }); const o = $('.quiz .opt'); if (o) o.focus({ preventScroll: true }); },
   'quiz-refazer-todos': () => confirmSheet('Refazer os testes?', 'As respostas dos testes rápidos são apagadas e os testes voltam a aparecer nas lições. As lições continuam concluídas.', 'Refazer os testes', () => { state.learn.quiz = {}; state.learn.qv = {}; ui.quizAberto = null; save(); closeSheet(); render(); toast('Pronto: os testes voltaram para as lições'); }),
-  'lesson-done': el => { const l = LESSONS.find(x => x.id === el.dataset.id); if (!l) return; state.learn.done[l.id] = Date.now(); ui.quizAberto = null; save(); render(); toast(LESSONS.every(feitaL) ? 'Lição concluída. Trilha do holder completa' : licoesDe(modDe(l)).every(feitaL) ? `Lição concluída. Módulo ${modN(l)} completo` : 'Lição concluída'); const f = $('.quiz-feito'); if (f) f.scrollIntoView({ block: 'nearest' }); },
+  'lesson-done': el => { const l = LESSONS.find(x => x.id === el.dataset.id); if (!l) return; const festa = feitaL(l) ? null : concluiLicao(l); ui.quizAberto = null; ui.autoFeita = null; save(); render(); if (festa) festa(); else toast('Lição concluída'); const f = $('.quiz-feito'); if (f) f.scrollIntoView({ block: 'nearest' }); },
+  'lesson-desfazer': el => { const id = el.dataset.id; if (!state.learn.done[id]) return; delete state.learn.done[id]; ui.autoFeita = null; save(); render(); toast('Conclusão desfeita'); const b = $('#view [data-act="lesson-done"]'); if (b) { b.scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: true }); } },
+  'festa-seg': el => { const id = el.dataset.id; closeSheet(false, false); ACT['lesson-seg']({ dataset: { id } }); },
+  'festa-licoes': () => { closeSheet(false, false); ACT.page({ dataset: { page: 'licoes' } }); },
   'toggle-ui': el => { ui[el.dataset.k] = !ui[el.dataset.k]; render(); },
   'edit-aporte': el => { closeSheet(true); sheetAporte(el.dataset.id); },
   'save-aporte': saveAporte,
@@ -6153,7 +6255,7 @@ function sheetEditUtxo(id) {
   const onAddr = ui.page === 'addr' && ui.arg === u.address;
   openSheet('utxo-edit', () => `<h2>◈ ${AMT(u.sats)}</h2><p class="sub">${esc(src.t)} · recebido em ${fmtDate(u.date)}${u.spent ? ` · gasto em ${fmtDate(u.spentAt || u.date)}` : ''}</p>
     <div class="btn-row" style="margin-bottom:14px">${sp ? `<button class="btn btn-q btn-s" data-act="open-tx" data-id="${sp.id}">Transação que gastou</button>` : ''}${!u.spent ? `<button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="move">Transferir</button><button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="send">Enviar</button><button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="sale">Vender</button><button class="btn btn-q btn-s" data-act="tx-from-utxo" data-id="${u.id}" data-k="dep">Para a corretora</button>` : ''}${onAddr ? '' : `<button class="btn btn-q btn-s" data-act="open-addr" data-id="${u.address}" data-hl="${u.id}">Ver o endereço</button>`}<button class="btn btn-q btn-s" data-act="mapa-utxo" data-id="${u.id}">Ver no mapa</button></div>
-    ${kycDif ? `<p class="note warn" style="margin:0 0 12px">O KYC deste UTXO não bate com o das entradas da transação que o criou (${kycDif.para ? 'uma delas tem KYC' : 'nenhuma tem KYC'}). <button class="link-btn" data-act="utxo-kyc">Corrigir o KYC</button></p>` : ''}
+    ${kycDif ? `<p class="note warn" style="margin:0 0 12px">${kycDif.sem ? 'O KYC deste UTXO não bate com o da transação que o criou: ela registrou esta saída sem KYC.' : `O KYC deste UTXO não bate com o das entradas da transação que o criou (${kycDif.para ? 'uma delas tem KYC' : 'nenhuma tem KYC'}).`} <button class="link-btn" data-act="utxo-kyc">Corrigir o KYC</button></p>` : ''}
     ${origemHTML(u)}${origemLotesHTML(u)}
     <div class="field"><label for="e-l">Etiqueta</label><input class="inp" id="e-l" name="label" autocomplete="off" value="${esc(u.label)}" placeholder="${esc(a ? a.label : '')}"></div>
     ${u.origin === 'externo' ? `<div class="field"><label for="e-s">Valor (${unitName()})</label><input class="inp" id="e-s" name="sats" ${amtAttrs()} value="${amtIn(u.sats)}"></div>
@@ -6269,7 +6371,7 @@ function txEdit(id, opts = {}) {
   const sp = byId(state.spends, id); if (!sp) return;
   const src = (byId(state.utxos, sp.inputs[0]) || {}).wallet, sale = sp.saleId ? byId(state.aportes, sp.saleId) : null;
   const sv0 = saidaVenda(sp);
-  const form = o => { if (o.kind === 'ex') return { key: o.key || uid(), kind: 'ex', ex: o.ex || '', fora: !!o.fora, depAddr: o.addr || '', sats: amtIn(o.sats) }; if (o.kind === 'ext') return { key: o.key || uid(), kind: 'ext', extAddr: o.addr || '', sats: amtIn(o.sats), sale: o === sv0 }; const u = byId(state.utxos, o.utxo); return { key: o.key || uid(), kind: 'own', utxo: o.utxo, wallet: u ? u.wallet : src, address: u ? u.address : '__new', newLabel: '', newAddr: '', newWallet: '', sats: amtIn(o.sats) }; };
+  const form = o => { if (o.kind === 'ex') return { key: o.key || uid(), kind: 'ex', ex: o.ex || '', fora: !!o.fora, depAddr: o.addr || '', sats: amtIn(o.sats) }; if (o.kind === 'ext') return { key: o.key || uid(), kind: 'ext', extAddr: o.addr || '', sats: amtIn(o.sats), sale: o === sv0 }; const u = byId(state.utxos, o.utxo); return { key: o.key || uid(), kind: 'own', utxo: o.utxo, wallet: u ? u.wallet : src, address: u ? u.address : '__new', newLabel: '', newAddr: '', newWallet: '', sats: amtIn(o.sats), semKyc: !!o.semKyc }; };
   const ch = sp.outputs.find(o => isChangeOut(sp, o)), cu = ch ? byId(state.utxos, ch.utxo) : null;
   const outputs = sp.outputs.filter(o => o !== ch).map(o => { const f = form(o); if (!sale && opts.venda != null && o === sp.outputs[opts.venda] && o.kind === 'ext') f.sale = true; if (opts.corretora != null && o === sp.outputs[opts.corretora] && o.kind === 'ext' && o !== sv0) Object.assign(f, { kind: 'ex', sale: false, ex: exLembrada(), fora: false, depAddr: o.addr || '' }); return f; });
   const sv = sale ? { fiat: fmtInput(sale.fiat, 2, cur()), fee: sale.fee > 0 ? fmtInput(sale.fee, 2, cur()) : '', feeU: 'fiat', ex: isDefEx(sale.ex) ? '' : sale.ex } : txSvVazio();
@@ -6351,6 +6453,7 @@ function consSheetHTML() {
     <div class="field"><label for="tx-fee">Taxa total (sats)</label><input class="inp" id="tx-fee" name="fee" inputmode="numeric" autocomplete="off" data-num="int" value="${esc(t.fee ? fmtSats(parseIntSafe(t.fee)) : '')}" data-inp="tx"></div></div>
     <div class="field"><label for="tx-vs">Tamanho real (vB, opcional)</label><input class="inp" id="tx-vs" name="vsize" inputmode="decimal" autocomplete="off" data-num="dec" value="${t.vsizeReal ? esc(fmtNum(t.vsizeReal)) : ''}" data-inp="tx"><p class="hint">Em branco, o app usa a estimativa.</p></div>
     <div class="field"><label for="o0_s">Valor do novo UTXO (${unitName()})</label><input class="inp big" id="o0_s" name="o0_sats" ${amtAttrs()} autocomplete="off" value="${esc(o.sats || '')}" data-inp="tx"><p class="hint" id="cons-hint">É o total das entradas menos a taxa.</p>${edit ? '' : `<p class="hint" style="margin-top:4px"><button class="link-btn small" data-act="tx-parte">${many ? 'Consolidar só uma parte' : 'Transferir só uma parte'}</button>: o resto volta como troco para a carteira de origem.</p>`}</div>
+    ${txSemKycHTML(o, 0)}
     <div class="calc-line" id="tx-sum" aria-live="polite"></div>
     <div class="two"><div class="field"><label for="tx-d">Data</label><input class="inp" id="tx-d" name="date" type="date" value="${t.date}" max="${todayISO()}"></div><div class="field"><label for="tx-n">Nota</label><input class="inp" id="tx-n" name="note" autocomplete="off" value="${esc(t.note || '')}" placeholder="Opcional"></div></div>
     <div class="field"><label for="tx-t">TXID (opcional)</label><input class="inp mono" id="tx-t" name="txid" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(t.txid || '')}"></div>
@@ -6402,7 +6505,14 @@ function txOutBlock(o, i, total) {
   const head = `<div class="out-head"><b>Saída ${i + 1}</b>${total > 1 ? `<button class="link-btn small" data-act="tx-del" data-i="${i}">Remover</button>` : ''}</div>`;
   const kind = `<div class="seg" role="group" aria-label="O que foi a saída ${i + 1}" style="margin:0 0 6px">${TX_OUT_KINDS.map(([v, t]) => `<button class="${k === v ? 'on' : ''}" data-act="tx-kind" data-i="${i}" data-k="${v}" aria-pressed="${k === v}"${v === 'sale' && outra >= 0 ? ' disabled' : ''}>${t}</button>`).join('')}</div><p class="hint" style="margin:0 0 12px">${txKindHint(k, outra)}</p>`;
   const where = ext ? txExtField(o, i) : dep ? txDepField(o, i) : `${addrPicker(p, o.wallet, o.address, { addrLabel: 'Endereço de destino', newLabel: o.newLabel, newAddr: o.newAddr, newWallet: o.newWallet, exclude: o.utxo || '', drafts: txDrafts(i) })}<div id="${p}merge"></div>`;
-  return `<div class="out${sale ? ' venda' : ''}">${head}${kind}${where}<div class="field"><label for="${p}s">Valor ${sale ? 'vendido' : ext ? 'enviado' : dep ? 'enviado à corretora' : 'transferido'} (${unitName()})</label><input class="inp big" id="${p}s" name="${p}sats" ${amtAttrs()} autocomplete="off" placeholder="Obrigatório" value="${esc(o.sats || '')}" data-inp="tx">${total === 1 ? `<p class="hint" style="margin:6px 0 0"><button class="link-btn small" data-act="tx-max">Usar o máximo</button> <span id="tx-maxv"></span></p>` : ''}</div>${sale ? txSaleBlock() : ''}</div>`;
+  return `<div class="out${sale ? ' venda' : ''}">${head}${kind}${where}<div class="field"><label for="${p}s">Valor ${sale ? 'vendido' : ext ? 'enviado' : dep ? 'enviado à corretora' : 'transferido'} (${unitName()})</label><input class="inp big" id="${p}s" name="${p}sats" ${amtAttrs()} autocomplete="off" placeholder="Obrigatório" value="${esc(o.sats || '')}" data-inp="tx">${total === 1 ? `<p class="hint" style="margin:6px 0 0"><button class="link-btn small" data-act="tx-max">Usar o máximo</button> <span id="tx-maxv"></span></p>` : ''}</div>${sale ? txSaleBlock() : ''}${k === 'own' ? txSemKycHTML(o, i) : ''}</div>`;
+}
+
+const txDaKyc = () => txInputs().some(u => u.kyc) || ui.form.tx.outputs.some(o => o.kind === 'ex');
+function txSemKycHTML(o, i) {
+  if (!txDaKyc()) return '';
+  const on = !o.semKyc;
+  return `<div class="switch"><span><span class="t">KYC nesta saída</span><br><span class="d" id="o${i}_kd">${on ? 'Com KYC, como o resto da transação. Se esta saída passou por um CoinJoin ou outra mistura, desligue: o KYC fica só no troco, se houver.' : 'Sem KYC: o KYC desta transação fica só no troco, se houver.'}</span></span><button class="tog ${on ? 'on' : ''}" data-act="tx-semkyc" data-i="${i}" aria-pressed="${on}" aria-label="KYC na saída ${i + 1}" aria-describedby="o${i}_kd"></button></div>`;
 }
 function txExtField(o, i) {
   const p = `o${i}_`, sale = !!o.sale;
@@ -6592,9 +6702,10 @@ function txSave() {
       if (o.kind === 'ext') { const sale = !!sv && i === sv.i; outs.push({ key: o.key || uid(), kind: 'ext', addr: o.extAddr || (sale ? `Venda${sv.ex && !isDefEx(sv.ex) ? ' · ' + sv.ex : ''}` : ''), sats, rem: false, sale }); return; }
       const r = resolvePicker(`o${i}_`, n.ins.length > 1 ? `Consolidação ${ym}` : `Transferência ${ym}`, 'recebimento', { wallet: walletFor(o) }); if (r.err) throw new Error(r.err);
       const a = addrById(r.aid); let u = o.utxo ? byId(state.utxos, o.utxo) : null;
-      if (u) Object.assign(u, { address: a.id, wallet: a.wallet, type: a.type, date: t.date, txid: t.txid || u.txid, sats, role: 'destino', kyc });
-      else { u = { id: uid(), sats, address: a.id, wallet: a.wallet, type: a.type, label: '', date: t.date, txid: t.txid, vout: '', origin: 'tx', txId: sid, role: 'destino', kyc, frozen: false, spent: false }; state.utxos.push(u); }
-      outs.push({ key: o.key || uid(), kind: 'own', utxo: u.id, sats, rem: false });
+      const sem = kyc && !!o.semKyc, kycO = kyc && !sem;
+      if (u) Object.assign(u, { address: a.id, wallet: a.wallet, type: a.type, date: t.date, txid: t.txid || u.txid, sats, role: 'destino', kyc: kycO });
+      else { u = { id: uid(), sats, address: a.id, wallet: a.wallet, type: a.type, label: '', date: t.date, txid: t.txid, vout: '', origin: 'tx', txId: sid, role: 'destino', kyc: kycO, frozen: false, spent: false }; state.utxos.push(u); }
+      outs.push({ key: o.key || uid(), kind: 'own', utxo: u.id, sats, rem: false, ...(sem ? { semKyc: true } : {}) });
     });
     if (n.change > 0) {
       const r = resolvePicker('ch_', wid => nextChangeLabel(wid), 'troco'); if (r.err) throw new Error(r.err);
@@ -6685,7 +6796,7 @@ function pageTx() {
     if (o.kind === 'ex') return `<div class="io"><span class="k">Para a corretora · ${esc(o.ex || 'Corretora')}${o.fora ? ' <span class="tag">no exterior</span>' : ''}${o.addr ? `<small class="mono">${esc(shortAddr(o.addr))}</small>` : ''}</span><span class="v">${AMT(o.sats)}</span></div>`;
     if (o.kind === 'ext') { const v = o === sv0; return `<div class="io"><span class="k">${v ? 'Venda · para quem comprou' : 'Envio para terceiros'}${o.addr ? `<small class="mono">${esc(shortAddr(o.addr))}</small>` : ''}${!sale ? `<small><button class="link-btn small" data-act="tx-venda" data-id="${sp.id}" data-i="${j}">Foi uma venda? Registrar</button></small>` : ''}${!v ? `<small><button class="link-btn small" data-act="tx-corretora" data-id="${sp.id}" data-i="${j}">Foi para a corretora? Registrar</button></small>` : ''}</span><span class="v">${AMT(o.sats)}</span></div>`; }
     const u = byId(state.utxos, o.utxo), a = u ? addrById(u.address) : null;
-    return `<button class="io" data-act="open-addr" data-id="${u ? u.address : ''}" data-hl="${o.utxo}"><span class="k">${esc(a ? a.label : 'Endereço')}${o.rem ? ' · troco' : ''}${a && addrInfo(a).reused ? ' <span class="tag r">reutilizado</span>' : ''}<small>${esc(u ? walletName(u.wallet) : '')}${u && u.spent ? ` · gasto em ${fmtDate(u.spentAt)}` : ' · disponível'}</small></span><span class="v">${AMT(o.sats)}</span></button>`;
+    return `<button class="io" data-act="open-addr" data-id="${u ? u.address : ''}" data-hl="${o.utxo}"><span class="k">${esc(a ? a.label : 'Endereço')}${o.rem ? ' · troco' : ''}${a && addrInfo(a).reused ? ' <span class="tag r">reutilizado</span>' : ''}${o.semKyc ? ' <span class="tag">sem KYC</span>' : ''}<small>${esc(u ? walletName(u.wallet) : '')}${u && u.spent ? ` · gasto em ${fmtDate(u.spentAt)}` : ' · disponível'}</small></span><span class="v">${AMT(o.sats)}</span></button>`;
   };
   const ganho = sale ? ((fxOn() ? ledger(state.aportes.map(apV)) : ledger()).info[sale.id] || null) : null, sg = v => `${v >= 0 ? '+' : '−'}${MV(Math.abs(v))}`;
   return `${pageHead('Transação')}<div class="article">
@@ -7430,7 +7541,7 @@ function kycDifs() {
   for (const sp of spendsEmOrdem()) {
     const ins = sp.inputs.filter(id => k.has(id)); if (!ins.length) continue;
     const esp = ins.some(id => k.get(id)) || sp.outputs.some(o => o.kind === 'ex');
-    for (const o of sp.outputs) if (o.kind === 'own' && o.utxo && k.has(o.utxo) && k.get(o.utxo) !== esp) { difs.push({ id: o.utxo, para: esp, tx: sp.id }); k.set(o.utxo, esp); }
+    for (const o of sp.outputs) { const e = esp && !o.semKyc; if (o.kind === 'own' && o.utxo && k.has(o.utxo) && k.get(o.utxo) !== e) { difs.push({ id: o.utxo, para: e, tx: sp.id, sem: esp && !!o.semKyc }); k.set(o.utxo, e); } }
   }
   return difs;
 }
@@ -7903,6 +8014,7 @@ Object.assign(ACT, {
   },
   'tx-venda': el => { closeSheet(true); txEdit(el.dataset.id, { venda: +el.dataset.i }); },
   'tx-fora': el => { txRead(); const o = ui.form.tx.outputs[+el.dataset.i]; if (!o) return; o.fora = !o.fora; txRerender(); },
+  'tx-semkyc': el => { txRead(); const o = ui.form.tx.outputs[+el.dataset.i]; if (!o) return; o.semKyc = !o.semKyc; txRerender(); },
   'tx-corretora': el => { closeSheet(true); txEdit(el.dataset.id, { corretora: +el.dataset.i }); },
   'tx-max': () => {
     txRead(); const t = ui.form.tx; if (!t || t.outputs.length !== 1) return;
@@ -8275,7 +8387,7 @@ function xiHTML() {
       <li>A chave pública mestra (xpub, ypub ou zpub) <b>não move</b> seus bitcoins, mas mostra <b>todos</b> os endereços da carteira, o histórico e o saldo. Trate como informação sensível e não compartilhe.</li>
       <li>Para descobrir quais endereços já foram usados, o app consulta um servidor da rede bitcoin. <b>Quem opera o servidor fica sabendo que esses endereços são da mesma pessoa</b> e vê o seu IP. O padrão é o blockstream.info, da Blockstream; o ideal é usar o seu próprio nó (Esplora ou mempool). Se o servidor não responder, o app oferece continuar no mempool.space, só se você tocar.</li>
       <li>O app <b>não guarda a chave nem pedaços dela</b>: ela só gera os endereços e sai da memória do app logo depois, também se você fechar esta tela. Neste aparelho ficam só os endereços, os UTXOs e, se você escolher, o histórico de transações que você confirmar.</li>
-      <li>Se você copiou a chave de outro app, ela pode continuar na área de transferência do celular, fora do alcance deste app: depois de importar, copie outro texto por cima.</li>
+      <li>Ao colar a chave, o app tenta limpar a área de transferência do celular. Se o navegador não deixar, ele avisa: aí, depois de importar, copie outro texto por cima. O histórico de cópias do teclado fica fora do alcance deste app.</li>
       <li>Nunca digite aqui uma chave privada (xprv) nem as palavras da seed (de 12 a 24). Nenhum app de acompanhamento precisa delas.</li></ul></div>
     <button class="btn btn-p block" data-act="xi-ok">Entendi, continuar</button>`;
   if (f.step === 'scan') return `<h2>${f.phase === 'hist' ? 'Buscando o histórico…' : 'Buscando endereços…'}</h2><p class="sub" id="xi-prog">${esc(f.prog || 'Preparando…')}</p><div class="xi-bar" aria-hidden="true"><span></span></div>
@@ -8296,7 +8408,7 @@ function xiTela1HTML(f) {
   const op = (v, t, d) => `<label class="xi-op"><input type="radio" name="xescopo" value="${v}" data-inp="xi-escopo"${e === v ? ' checked' : ''}${!q && v !== 'end' ? ' disabled' : ''}><span><b>${t}</b><small>${d}</small></span></label>`;
   const semq = IN_CLAUDE ? 'Nesta prévia o app não acessa a internet' : { offline: 'No modo 100% offline o app não consulta a rede', escolha: 'Com a conexão ainda não escolhida (Configurações › Conexão), o app não consulta a rede', boasvindas: 'Antes do fim das boas-vindas o app não consulta a rede' }[semRede()];
   return `<h2>Chave pública mestra</h2><p class="sub">Cole a xpub, ypub ou zpub da conta, ou o descritor exportado pela carteira (Sparrow, Trezor Suite, Electrum).</p>
-    <div class="field"><label for="xi-k">Chave ou descritor</label><textarea class="inp mono" id="xi-k" name="xkey" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="zpub6r… ou wpkh([…]xpub…/<0;1>/*)" data-inp="xi-key">${esc(f.key)}</textarea><p class="hint" id="xi-kh">${esc(f.keyHint || '')}</p></div>
+    <div class="field"><label for="xi-k">Chave ou descritor</label><textarea class="inp mono" id="xi-k" name="xkey" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="zpub6r… ou wpkh([…]xpub…/<0;1>/*)" data-inp="xi-key">${esc(f.key)}</textarea><p class="hint" id="xi-kh">${esc(f.keyHint || '')}</p><p class="hint xi-cb" id="xi-cb" aria-live="polite"></p></div>
     <div class="note xi-esq" role="note"><b>A chave não fica no app.</b> Ela só gera os endereços: logo depois, sai da memória do app, e nada dela é gravado no aparelho, nem no nome da carteira. Fechar esta tela também apaga a chave.</div>
     ${ws.length ? `<div class="field"><label for="xi-w">Importar para a carteira</label><select class="inp" id="xi-w" name="xwallet" data-inp="xi-wallet">${ws.map(w => `<option value="${w.id}"${!nova && f.wsel === w.id ? ' selected' : ''}>${esc(w.name)}</option>`).join('')}<option value="__new"${nova ? ' selected' : ''}>+ Nova carteira…</option></select></div>` : ''}
     <div class="field" id="xi-nwf"${nova ? '' : ' hidden'}><label for="xi-wn">Nome da nova carteira</label><input class="inp" id="xi-wn" name="xwname" value="${esc(f.wname || xiNomeLivre())}" maxlength="40" autocomplete="off"><p class="hint">Nome genérico, sem nada da chave. Troque à vontade, agora ou depois, em Editar carteira.</p></div>
@@ -8326,6 +8438,21 @@ function xiAdvAtualiza() {
   const f = ui.form, s = $('#xi-adv-r'); if (!f || !s) return;
   s.textContent = xiAdvResumo({ ...f, type: fv('xtype') || f.type, server: (fv('xserver') || f.server).trim().replace(/\/+$/, ''), gap: +fv('xgap') || f.gap });
 }
+
+let xiCbVez = 0;
+const xiColou = (el, e) => { const n = (el.value || '').length, antes = +(el.dataset.n || 0); el.dataset.n = n; return !!e && (e.inputType === 'insertFromPaste' || (n - antes >= 20 && /^insert/.test(e.inputType || ''))); };
+function xiLimpaCb() {
+  const vez = ++xiCbVez, diz = ok => {
+    const p = $('#xi-cb'); if (vez !== xiCbVez || !p) return;
+    p.className = 'hint xi-cb ' + (ok ? 'pos' : 'warn');
+    p.textContent = ok ? 'Área de transferência limpa: a chave não fica copiada no celular.' : 'O navegador não deixou o app limpar a área de transferência: depois de importar, copie outro texto por cima.';
+  };
+  try {
+    const cb = navigator.clipboard;
+    if (!cb || typeof cb.writeText !== 'function') return diz(false);
+    cb.writeText('').then(() => diz(true), () => diz(false));
+  } catch (e) { diz(false); }
+}
 async function xiKeyInfo(s) {
   const d = XK.parseDescriptor(s), k = await XK.parse(d ? d.key : s);
   return { k, type: (d && d.type) || k.type, origin: d ? d.origin : '' };
@@ -8337,7 +8464,7 @@ async function xiKeyHint(el) {
     f.scan = null; const p = $('#xi-rs .xi-rs-p'), b = $('#sheet-body [data-act="xi-scan"]'); if (p) p.remove(); if (b) b.textContent = 'Buscar endereços e saldos';
     const bx = $('#xi-rs'); if (bx && !bx.querySelector('button')) bx.remove();
   }
-  if (/^[xyztuv]prv/i.test(s)) { el.value = ''; h.innerHTML = '<span class="neg">Isso é uma chave PRIVADA e foi apagada do campo. Ela dá acesso aos seus bitcoins: não digite em nenhum app.</span>'; return; }
+  if (/^[xyztuv]prv/i.test(s)) { el.value = ''; el.dataset.n = 0; h.innerHTML = '<span class="neg">Isso é uma chave PRIVADA e foi apagada do campo. Ela dá acesso aos seus bitcoins: não digite em nenhum app.</span>'; return; }
   if (s.length < 100) { h.textContent = ''; return; }
   try {
     const { k, type, origin } = await xiKeyInfo(s); if ((el.value || '').trim() !== s) return;
@@ -8950,7 +9077,7 @@ Object.assign(ACT, {
   'xi-apply': () => xiApply()
 });
 Object.assign(INP, {
-  'xi-key': el => xiKeyHint(el),
+  'xi-key': (el, e) => { if (xiColou(el, e)) xiLimpaCb(); xiKeyHint(el); },
   'xi-wallet': el => { const nf = $('#xi-nwf'); if (nf) nf.hidden = el.value !== '__new'; if (ui.form) ui.form.wsel = el.value; },
   'xi-escopo': el => {
     const f = ui.form; if (!f || f.kind !== 'xpub' || !el.checked) return;
@@ -9031,26 +9158,34 @@ function mpBtnHTML() {
   const tip = s === 'busy' ? 'Atualizando a mempool' : s === 'ok' ? `Mempool atualizada às ${mpHora(mp.at)}` : 'Atualizar a mempool agora';
   return `<button class="mp-btn${s ? ' ' + s : ''}" data-act="mp-refresh" aria-label="${esc(tip)}"${s === 'busy' ? ' aria-disabled="true" aria-busy="true"' : ''}>${s === 'ok' ? MP_IC.ok : MP_IC.spin}<span>${lab}</span></button>`;
 }
+
+const MP_TX_VB = 140;
+function mpCusto(f) {
+  const c = vcur(), p = state.price[c];
+  if (!(f > 0) || !(p > 0) || (!IN_CLAUDE && state.price.src === 'ref')) return '';
+  const v = f * MP_TX_VB * p / 1e8;
+  return `<span class="mp-cv">${v < 0.01 ? '&lt; ' + esc(fmtMoney(0.01, c)) : '~' + esc(fmtMoney(v, c, v >= 100 ? 0 : 2))}<small>por transação</small></span>`;
+}
 function mpBlockHTML(x, title, eta) {
   const fr = x.feeRange || [], lo = fr.length ? fr[0] : x.medianFee, hi = fr.length ? fr[fr.length - 1] : x.medianFee;
   return `<div class="mp-col"><span class="mp-top">${title}</span><div class="mp-blk" style="background:linear-gradient(${mpColor(hi)},${mpColor(lo)})">
-    <b>~${mpR(x.medianFee)} sat/vB</b><span>${mpR(lo)}–${mpR(hi)} sat/vB</span><span class="mp-n">${esc(fmtSats(x.nTx))} transações</span><span>${esc((x.blockVSize / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }))} MvB</span><span class="mp-eta">${eta}</span></div></div>`;
+    <b>~${mpR(x.medianFee)} sat/vB</b><span>${mpR(lo)}–${mpR(hi)} sat/vB</span><span class="mp-n">${esc(fmtSats(x.nTx))} transações</span><span>${esc((x.blockVSize / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 2 }))} MvB</span><span class="mp-eta">${eta}</span></div>${mpCusto(x.medianFee)}</div>`;
 }
 function mpMinedHTML(t) {
   const e = t.extras || {}, fr = e.feeRange || [], lo = fr.length ? fr[0] : null;
   return `<div class="mp-col"><span class="mp-top">#${esc(fmtSats(t.height))}</span><div class="mp-blk mined">
-    <b>~${mpR(e.medianFee)} sat/vB</b><span>mín. ${lo != null ? mpR(lo) : '—'} sat/vB</span><span class="mp-n">${esc(fmtSats(t.tx_count))} transações</span><span class="mp-eta">${mpAgo(t.timestamp)}</span>${e.pool && e.pool.name ? `<span class="mp-pool">${esc(e.pool.name)}</span>` : ''}</div></div>`;
+    <b>~${mpR(e.medianFee)} sat/vB</b><span>mín. ${lo != null ? mpR(lo) : '—'} sat/vB</span><span class="mp-n">${esc(fmtSats(t.tx_count))} transações</span><span class="mp-eta">${mpAgo(t.timestamp)}</span>${e.pool && e.pool.name ? `<span class="mp-pool">${esc(e.pool.name)}</span>` : ''}</div>${mpCusto(e.medianFee)}</div>`;
 }
 function mempoolHTML() {
   const head = extra => `<div class="sec-head"><h2 class="sec-t">Status da mempool</h2>${extra || ''}</div>`;
   if (!IN_CLAUDE && !NET()) return `<section class="sec" id="mempool">${head()}<p class="note">${{ offline: 'Modo 100% offline: o app não consulta a mempool.', escolha: 'Conexão ainda não escolhida: o app não consulta a mempool. Escolha em Configurações › Conexão.', boasvindas: 'O app consulta a mempool depois das boas-vindas.' }[semRede()]}</p></section>`;
   const d = IN_CLAUDE ? mpExample() : mp;
   if (!d.next || !d.tip) return `<section class="sec" id="mempool">${head(mpBtnHTML())}<p class="small muted">${mp.btn === 'busy' || !mp.err ? 'Carregando a mempool…' : esc(mp.err)}</p></section>`;
-  const [a, b] = d.next, old = !IN_CLAUDE && Date.now() - mp.at > 120000;
+  const [a, b] = d.next, old = !IN_CLAUDE && Date.now() - mp.at > 120000, custo = mpCusto(a.medianFee) ? ' Embaixo de cada bloco, o custo de uma transação comum (cerca de 140 vB) nessa taxa, pela cotação salva no aparelho.' : '';
   return `<section class="sec" id="mempool">${head(mpBtnHTML())}${IN_CLAUDE ? '<p class="mp-ex"><span class="tag">exemplo</span> dados ilustrativos desta prévia</p>' : ''}
     <div class="mp-row${mp.flash ? ' flash' : ''}">${b ? mpBlockHTML(b, '2º da fila', 'em ~20 min') : '<div></div>'}${mpBlockHTML(a, 'Próximo bloco', 'em ~10 min')}<div class="mp-sep" aria-hidden="true"></div>${mpMinedHTML(d.tip)}</div>
     <div class="mp-leg"><span>Na fila, ainda não minerados</span><span>Último minerado</span></div>
-    <p class="hint" style="margin-top:8px">${IN_CLAUDE ? 'Exemplo ilustrativo: nesta prévia o app não acessa a internet. No app instalado, os dados vêm do mempool.space e se atualizam sozinhos.' : `Dados do mempool.space · atualizado às ${esc(mpHora(mp.at))}${old ? ` (${esc(mpAgo(Math.floor(mp.at / 1000)))})` : ''}. O "~" é a taxa típica (mediana) de cada bloco.`}</p></section>`;
+    <p class="hint" style="margin-top:8px">${IN_CLAUDE ? 'Exemplo ilustrativo: nesta prévia o app não acessa a internet. No app instalado, os dados vêm do mempool.space e se atualizam sozinhos.' + custo : `Dados do mempool.space · atualizado às ${esc(mpHora(mp.at))}${old ? ` (${esc(mpAgo(Math.floor(mp.at / 1000)))})` : ''}. O "~" é a taxa típica (mediana) de cada bloco.${custo}`}</p></section>`;
 }
 ACT['mp-refresh'] = () => mpManual();
 
