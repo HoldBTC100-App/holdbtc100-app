@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dl1H6gxtqZRpWp8ugJM+72I38wabg3ZOf+/9JI7CGWc='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMA6+BlaCsWynEJuVDbOJbzm/MjjWH4vvTaI+v6lZ0s='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -879,6 +879,7 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .ops{margin:12px 0 8px;padding:14px 16px;border-width:1px;border-style:solid;border-radius:18px}
 .article .ops .ops-t{font-family:var(--fc);font-weight:800;font-size:18px;line-height:1.2;margin:0 0 4px}
 .article .ops p{font-size:15px;line-height:1.5;margin:0 0 10px}
+.ops,.lrefaz{scroll-margin-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .lprox{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin:26px 0 0;padding:14px 10px 14px 16px;text-align:left;border-width:1px;border-style:solid;border-radius:18px;color:var(--ink);font:inherit;transition:transform .12s}
 .lprox:active{transform:scale(.985)}
 .lprox-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -1083,7 +1084,7 @@ const MODULOS = [
   { id: 'm1', t: 'Iniciante e corretora', d: 'O método do app, o preço médio, quedas e FUD, a compra e o KYC, a pilha no app, a conta na corretora e os golpes, declarar e o IR e a autocustódia.', licoes: ['hold', 'dca', 'quedas', 'fud', 'comprar', 'kyc', 'pilha', 'conta', 'golpes', 'declarar', 'ir', 'chaves'] },
   { id: 'm2', t: 'Carteira', d: 'Sua primeira carteira, no celular ou no computador, antes da hardware wallet: seed, endereço novo, a gestão de carteira e quando sacar no app, taxas e transações.', licoes: ['celular', 'seed', 'endereco', 'gestao', 'sacar', 'tipos', 'importar', 'taxas', 'mempool', 'txid', 'rbf', 'lightning'] },
   { id: 'm3', t: 'P2P e privacidade', d: 'A rede P2P, a Prova de Trabalho, o White Paper e o Bitcoin Core; compra sem cadastro, UTXOs, etiquetas, Mapa dos sats, Coin Control, poeira e o controle de UTXOs no app; mixers, Lightning e OpSec.', licoes: ['p2p', 'pow', 'whitepaper', 'core', 'utxo', 'privacidade', 'mapa', 'coin', 'poeira', 'moedas', 'mixers', 'opsec'] },
-  { id: 'm4', t: 'Hardware wallet', d: 'A pilha a frio: backup físico, passphrase, a hardware wallet só leitura no app, a proteção e o backup do app, PSBT e herança.', licoes: ['carteiras', 'backup', 'passphrase', 'hwapp', 'protecao', 'psbt', 'heranca'] },
+  { id: 'm4', t: 'Hardware wallet', d: 'A pilha a frio: a hardware wallet e por que não um celular velho, backup físico, passphrase, a hardware wallet só leitura no app, a proteção e o backup do app, PSBT e herança.', licoes: ['carteiras', 'hotvelho', 'coldvelho', 'backup', 'passphrase', 'hwapp', 'protecao', 'psbt', 'heranca'] },
   { id: 'm5', t: 'Expert', d: 'Endereços e xpub, a transação por dentro, a emissão, o rastro on-chain, multisig, nó próprio, o IR no app e a computação quântica.', licoes: ['enderecos', 'xpub', 'transacao', 'emissao', 'rastro', 'multisig', 'no', 'irapp', 'quantica'] }
 ];
 
@@ -1134,7 +1135,7 @@ const LESSONS = [
     aprofundaEm: 'enderecos',
     body: [
       { p: 'Todo assunto novo tem o seu vocabulário. Estas são as palavras que aparecem em quase toda lição daqui em diante.' },
-      { list: ['<b>Blockchain:</b> o registro público de todas as transações, em blocos encadeados, que cada nó guarda e confere.', '<b>Carteira:</b> o app ou aparelho que guarda as chaves e assina as transações. Os bitcoins em si ficam registrados na blockchain.', '<b>Chave privada:</b> o segredo que autoriza gastar. Quem tem a chave tem os bitcoins.', '<b>Chave pública:</b> vem da chave privada, gera os endereços e confere a assinatura. Mostrar não põe os bitcoins em risco.', '<b>Seed:</b> as 12 a 24 palavras que geram as chaves e recuperam a carteira. Nunca se mostra a ninguém.', '<b>Endereço:</b> onde você recebe, um código que começa, por exemplo, com bc1q. Pode ser mostrado a quem vai pagar.', '<b>Sat:</b> a menor parte do bitcoin. 1 BTC = 100 milhões de sats.', '<b>Corretora:</b> a empresa que compra e vende bitcoin. Enquanto ele fica lá, as chaves são dela.'] },
+      { list: ['<b>Blockchain:</b> o registro público de todas as transações, em blocos encadeados, que cada nó guarda e confere.', '<b>Carteira:</b> o app ou aparelho que guarda as chaves e assina as transações. Os bitcoins em si ficam registrados na blockchain.', '<b>Chave privada:</b> o segredo que autoriza gastar. Quem tem a chave tem os bitcoins.', '<b>Chave pública:</b> vem da chave privada, gera os endereços e confere a assinatura. Mostrar não põe os bitcoins em risco.', '<b>Seed:</b> as 12 a 24 palavras que geram as chaves e recuperam a carteira. Nunca se mostra a ninguém.', '<b>Endereço:</b> onde você recebe, um código cujo começo mostra o tipo, como o Native SegWit (bc1q…). Pode ser mostrado a quem vai pagar.', '<b>Sat:</b> a menor parte do bitcoin. 1 BTC = 100 milhões de sats.', '<b>Corretora:</b> a empresa que compra e vende bitcoin. Enquanto ele fica lá, as chaves são dela.'] },
       { h: 'Duas comparações que ajudam' },
       { p: 'O <b>endereço</b> lembra a chave Pix: você mostra para receber. Com uma diferença: no bitcoin, o melhor é um endereço novo a cada recebimento, como o Módulo 2 explica. A <b>seed</b> é a senha do banco e o cartão juntos, mas sem gerente para recuperar: quem tem as palavras leva tudo.' },
       { tip: 'Esqueceu o que uma palavra quer dizer? O Glossário do app explica cada uma, sem complicação.', act: 'open-glossario', actLabel: 'Abrir o Glossário' }
@@ -1395,17 +1396,17 @@ const LESSONS = [
     id: 'tipos', title: 'Tipos de endereço no dia a dia', sum: 'Quanto custa gastar, onde é aceito e em que conta da carteira os sats aparecem.',
     aprofundaEm: 'enderecos',
     body: [
-      { p: 'O começo do endereço diz o tipo: <b>1…</b> (legado, BIP-44), <b>3…</b> (SegWit compatível, BIP-49), <b>bc1q…</b> (SegWit nativo, BIP-84) ou <b>bc1p…</b> (Taproot, BIP-86). O app lê os quatro, e o tipo muda três coisas do dia a dia: quanto custa gastar, onde o endereço é aceito e em que conta da carteira os sats aparecem. Um exemplo de cada, tirado dos testes oficiais dos BIPs (de uma seed pública: nunca envie sats para eles):' },
-      { list: ['<b>1…</b> legado: <code>1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA</code>', '<b>3…</b> SegWit compatível: <code>37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf</code>', '<b>bc1q…</b> SegWit nativo: <code>bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu</code>', '<b>bc1p…</b> Taproot: <code>bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr</code>'] },
+      { p: 'O começo do endereço diz o tipo: <b>Legacy (1…)</b>, do BIP-44; <b>Nested SegWit / SegWit compatível (3…)</b>, do BIP-49; <b>Native SegWit (bc1q…)</b>, do BIP-84; ou <b>Taproot (bc1p…)</b>, do BIP-86. O app lê os quatro, e o tipo muda três coisas do dia a dia: quanto custa gastar, onde o endereço é aceito e em que conta da carteira os sats aparecem. Um exemplo de cada, tirado dos testes oficiais dos BIPs (de uma seed pública: nunca envie sats para eles):' },
+      { list: ['<b>Legacy (1…):</b> <code>1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA</code>', '<b>Nested SegWit (3…):</b> <code>37VucYSaXLCAsxYyAPfbSi9eh4iEcbShgf</code>', '<b>Native SegWit (bc1q…):</b> <code>bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu</code>', '<b>Taproot (bc1p…):</b> <code>bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr</code>'] },
       { h: 'Quanto custa gastar' },
-      { p: 'Cada recebimento que você gasta ocupa espaço na transação, e o espaço depende do tipo: gastar de um endereço legado (1…) custa mais que o dobro de um bc1q…, e o Taproot (bc1p…) é o mais barato. Na hora de receber, quem paga é quem envia, e a diferença é pequena: para quem faz hold, o custo que pesa é o de gastar e juntar recebimentos. Os números de cada tipo estão em "O que cada endereço mostra", no Módulo 5.' },
+      { p: 'Cada recebimento que você gasta ocupa espaço na transação, e o espaço depende do tipo: gastar de um endereço Legacy (1…) custa mais que o dobro de um Native SegWit (bc1q…), e o Taproot (bc1p…) é o mais barato. Na hora de receber, quem paga é quem envia, e a diferença é pequena: para quem faz hold, o custo que pesa é o de gastar e juntar recebimentos. Os números de cada tipo estão em "O que cada endereço mostra", no Módulo 5.' },
       { h: 'Onde é aceito' },
-      { p: 'Os 1… e 3… funcionam em qualquer lugar, e o bc1q… é aceito por quase todas as corretoras e carteiras. O bc1p… ainda é recusado por alguns serviços: se a corretora não aceitar, use uma conta bc1q… para receber o saque. Os bc1… não misturam maiúsculas com minúsculas e evitam os caracteres que se confundem, o que ajuda a conferir e a ditar.' },
+      { p: 'Os Legacy (1…) e Nested SegWit (3…) funcionam em qualquer lugar, e o Native SegWit (bc1q…) é aceito por quase todas as corretoras e carteiras. O Taproot (bc1p…) ainda é recusado por alguns serviços: se a corretora não aceitar, use uma conta Native SegWit (bc1q…) para receber o saque. Os endereços Native SegWit (bc1q…) e Taproot (bc1p…) não misturam maiúsculas com minúsculas e evitam os caracteres que se confundem, o que ajuda a conferir e a ditar.' },
       { h: 'Uma conta para cada tipo' },
-      { p: 'A mesma seed gera endereços dos quatro tipos, cada um numa conta separada da carteira, com a sua chave pública: xpub no 1…, ypub no 3…, zpub no bc1q… e, no Taproot, a xpub ou um descritor tr(…). Ao restaurar a seed em outra carteira, se o saldo aparecer zerado, confira primeiro o tipo de conta: os sats costumam estar na do tipo que você usava.' },
-      { tip: 'Para o hold, o bc1q… costuma ser a escolha mais equilibrada: barato para gastar e aceito em quase todo lugar. O bc1p… é o mais barato para gastar, mas deixa a chave pública à mostra desde o recebimento, assunto do Módulo 5.' }
+      { p: 'A mesma seed gera endereços dos quatro tipos, cada um numa conta separada da carteira, com a sua chave pública: xpub no Legacy (1…), ypub no Nested SegWit (3…), zpub no Native SegWit (bc1q…) e, no Taproot (bc1p…), a xpub ou um descritor tr(…). Ao restaurar a seed em outra carteira, se o saldo aparecer zerado, confira primeiro o tipo de conta: os sats costumam estar na do tipo que você usava.' },
+      { tip: 'Para o hold, o Native SegWit (bc1q…) costuma ser a escolha mais equilibrada: barato para gastar e aceito em quase todo lugar. O Taproot (bc1p…) é o mais barato para gastar, mas deixa a chave pública à mostra desde o recebimento, assunto do Módulo 5.' }
     ],
-    quiz: { q: 'Você vai juntar 10 recebimentos numa transação só. Com qual tipo de endereço ela sai mais cara?', o: ['1… (legado)', 'bc1q… (SegWit nativo)', 'bc1p… (Taproot)'], a: 0, why: 'Cada entrada de um endereço legado ocupa uns 148 vB, mais que o dobro de um bc1q… (68 vB) e de um bc1p… (58 vB). Com 10 entradas, a diferença na taxa fica grande.' }
+    quiz: { q: 'Você vai juntar 10 recebimentos numa transação só. Com qual tipo de endereço ela sai mais cara?', o: ['Legacy (1…)', 'Native SegWit (bc1q…)', 'Taproot (bc1p…)'], a: 0, why: 'Cada entrada de um endereço Legacy (1…) ocupa uns 148 vB, mais que o dobro de um Native SegWit (bc1q…), com 68 vB, e de um Taproot (bc1p…), com 58 vB. Com 10 entradas, a diferença na taxa fica grande.' }
   },
   {
     id: 'importar', title: 'Missão: importar pela chave pública mestra', sum: 'A xpub, a ypub ou a zpub trazem os endereços e os saldos de uma vez, e o app descarta a chave logo depois.',
@@ -1428,7 +1429,7 @@ const LESSONS = [
       { p: 'O que aumenta o tamanho é a quantidade de entradas, ou seja, de recebimentos usados, e o tipo de endereço deles, como em "Tipos de endereço no dia a dia".' },
       { p: 'A taxa por vbyte depende da fila de transações (mempool). Em dias calmos, 1 sat/vB ou menos resolve: desde 2025, a maior parte da rede aceita a partir de 0,1 sat/vB. Em picos, pode passar de 100.' },
       { h: 'Exemplos' },
-      { list: ['<b>Uma transação comum</b>, de uns 140 vB (uma entrada e duas saídas bc1q…): a 1 sat/vB, custa 140 sats (0,0000014 BTC), cerca de R$ 0,56; a 100 sat/vB, 14 mil sats (0,00014 BTC), cerca de R$ 56.', '<b>Juntar 10 recebimentos</b> bc1q… num só dá cerca de 722 vB: a 50 sat/vB, uns 36 mil sats; a 2 sat/vB, uns 1,4 mil sats.'] },
+      { list: ['<b>Uma transação comum</b>, de uns 140 vB, com uma entrada e duas saídas Native SegWit (bc1q…): a 1 sat/vB, custa 140 sats (0,0000014 BTC), cerca de R$ 0,56; a 100 sat/vB, 14 mil sats (0,00014 BTC), cerca de R$ 56.', '<b>Juntar 10 recebimentos</b> Native SegWit (bc1q…) num só dá cerca de 722 vB: a 50 sat/vB, uns 36 mil sats; a 2 sat/vB, uns 1,4 mil sats.'] },
       { p: 'Os valores em reais usam o bitcoin a R$ 400 mil, uma cotação de referência só para a conta. O que vale é o custo em sats: em reais, ele muda com a cotação do dia.' }
     ],
     quiz: { q: 'O que mais pesa no custo de uma transação?', o: ['O valor enviado e a cotação do bitcoin no momento', 'A quantidade de recebimentos usados e a taxa por vbyte', 'O horário do envio e a distância até quem recebe'], a: 1, why: 'Tamanho (entradas e saídas) vezes taxa por vbyte. O valor enviado não muda o custo.' }
@@ -1642,11 +1643,34 @@ const LESSONS = [
     body: [
       { p: 'A carteira do celular, do Módulo 2, fica num aparelho conectado. Quando o valor guardado cresce, o passo seguinte é a <b>carteira fria</b>: normalmente uma <b>hardware wallet</b>, um dispositivo dedicado que guarda as chaves e assina as transações sem expor as chaves ao computador ou ao celular.' },
       { p: 'O computador ou o celular só monta a transação e a transmite. A conferência do endereço e do valor e a assinatura acontecem na tela e nos botões do próprio aparelho.' },
+      { nota: '<b>Tela própria é imprescindível.</b> Num computador ou celular comprometido, um malware pode adulterar o que aparece na tela e trocar o endereço de destino ou o valor sem você perceber. A hardware wallet mostra no visor dela exatamente o endereço e o valor que vai assinar, e é ali que você confere antes de aprovar. Um dispositivo sem tela própria depende da tela do computador ou do celular e não dá essa garantia.' },
       { h: 'Cuidados na compra e no uso' },
-      { list: ['Compre o dispositivo novo, lacrado e de revenda oficial.', 'Nunca use um dispositivo que chegou com as palavras já preenchidas.', 'Confira o endereço de recebimento na tela do próprio dispositivo.', 'Mantenha o firmware atualizado pelo app oficial do fabricante.'] },
+      { list: ['Compre o dispositivo novo, lacrado e de revenda oficial.', 'Escolha um modelo com tela própria: é nela que você confere o que assina.', 'Nunca use um dispositivo que chegou com as palavras já preenchidas.', 'Confira o endereço de recebimento na tela do próprio dispositivo.', 'Mantenha o firmware atualizado pelo app oficial do fabricante.'] },
       { ks: 'hw' }
     ],
     quiz: { q: 'Sua hardware wallet chegou com uma folha de 24 palavras já preenchida. O que fazer?', o: ['Usar normalmente', 'Não usar: é golpe', 'Guardar a folha como backup extra'], a: 1, why: 'As palavras devem ser geradas pelo próprio dispositivo, na sua frente. Se vieram prontas, alguém já conhece as suas chaves.' }
+  },
+  {
+    id: 'hotvelho', title: 'Hot wallet no celular velho', sum: 'Celular sem atualização de segurança e ligado à internet: a maior superfície de ataque para as suas chaves.',
+    body: [
+      { p: 'Um celular antigo que deixou de receber <b>patches de segurança</b> roda, para sempre, um sistema com falhas abertas. Instalar nele uma carteira quente (<i>hot wallet</i>) põe a seed num aparelho conectado 24 horas por dia, exposto a dois tipos de <b>vetor de exploração</b>: o <i>zero-day</i>, a falha que ainda ninguém conhece, e o <i>n-day</i>, a falha já pública, com <i>exploit</i> circulando, que nesse aparelho nunca será corrigida.' },
+      { h: 'Uma superfície de ataque enorme' },
+      { list: ['<b>Sistema sem suporte:</b> navegador, Wi-Fi, Bluetooth, NFC, as bibliotecas que abrem imagens e vídeos e cada app instalado são portas de entrada, e nenhuma correção chega mais.', '<b>Chave fora de um chip seguro:</b> sem <i>Secure Element</i> nem TEE (<i>Trusted Execution Environment</i>) dedicados à carteira, a seed fica no armazenamento comum e, na hora de assinar, a chave privada passa pela memória volátil (RAM), de onde um malware com acesso <i>root</i> pode extraí-la.', '<b><i>Bootloader</i> vulnerável:</b> falhas na primeira etapa da inicialização deixam rodar código antes do próprio sistema, por baixo de qualquer proteção. Algumas estão gravadas no chip, e nenhuma atualização corrige, como a checkm8, de 2019, nos iPhones do 4S ao X.', '<b><i>Keyloggers</i>:</b> um teclado ou app malicioso registra cada palavra da seed no instante em que você digita.', '<b>Exfiltração de entropia:</b> o malware copia a entropia que gera a seed, ou a própria seed, e manda para fora em silêncio, sem nada mudar na tela.'] },
+      { nota: '<b>Basta uma falha.</b> Com a chave privada copiada, quem atacou assina uma transação que leva o saldo inteiro, de uma vez. A rede aceita, porque a assinatura é válida, e ninguém desfaz: no bitcoin, não há estorno.' },
+      { tip: 'Celular velho não guarda sats. Para o dia a dia, uma carteira num celular atualizado, com valores menores, como no Módulo 2; para guardar, a hardware wallet da primeira lição deste módulo.' }
+    ],
+    quiz: { q: 'Por que um celular antigo, sem atualizações e ligado à internet, é um lugar ruim para uma carteira de bitcoin?', o: ['As falhas descobertas nele nunca mais são corrigidas, e a chave privada passa pela memória, ao alcance de malware', 'A rede bitcoin recusa as transações assinadas em aparelhos com o sistema operacional desatualizado', 'A carteira deixa de mostrar o saldo quando o sistema do celular para de receber atualizações'], a: 0, why: 'Sem patches de segurança, cada falha vira porta aberta para sempre, e na hora de assinar a chave privada passa pela RAM, onde um malware pode copiá-la. A rede não sabe de que aparelho a transação veio: aceita qualquer assinatura válida.' }
+  },
+  {
+    id: 'coldvelho', title: 'Cold wallet no celular velho', sum: 'Tirar o chip e ligar o modo avião não faz de um smartphone uma carteira fria: ele continua um rádio.',
+    body: [
+      { p: 'Tirar o chip, ligar o modo avião e chamar o celular velho de <b>cold wallet</b> é improviso, não custódia a frio. Um smartphone é um <b>transceptor de radiofrequência</b> permanente: o modem da rede celular, o Wi-Fi, o Bluetooth, o NFC e o GPS continuam no hardware, e o modo avião é só um comando de software.' },
+      { h: 'Um ambiente hostil para guardar chaves' },
+      { list: ['<b>Superfície de ataque massiva:</b> um sistema operacional de propósito geral, Android ou iOS, com dezenas de milhões de linhas de código, serviços em segundo plano e APIs expostas. Uma hardware wallet roda um firmware mínimo, feito só para guardar a chave e assinar.', '<b>Sem isolamento criptográfico real:</b> falta um <i>Secure Element</i> dedicado e testado contra extração física e <b>ataques de canal lateral</b> (<i>side-channel</i>, que deduzem a chave pelo consumo de energia, pelo tempo de cada operação ou pelas emissões eletromagnéticas do chip). A chave privada fica na memória RAM e no armazenamento <i>flash</i>.', '<b>Exfiltração e telemetria oculta:</b> o modem de banda base (<i>baseband processor</i>) roda um firmware proprietário e fechado, e as pilhas de Wi-Fi e Bluetooth e a telemetria do fabricante operam no nível do hardware e do <i>kernel</i>: podem restabelecer a conectividade ou vazar dados sem o seu consentimento.', '<b>Entropia e assinaturas comprometidas:</b> se o gerador de números pseudoaleatórios (<b>PRNG</b>) falha, a seed nasce previsível, ou as assinaturas repetem números e entregam a chave privada. Um malware persistente no <i>bootloader</i> ou com acesso <i>root</i> lê a seed na criação e a cada assinatura.', '<b>Erro operacional fatal:</b> uma reativação acidental da rede, um backup automático na nuvem ou uma atualização do sistema bastam para a suposta <i>cold wallet</i> virar uma <i>hot wallet</i> vulnerável, pronta para a <b>drenagem instantânea</b> do saldo.'] },
+      { nota: '<b>Já aconteceu.</b> Em agosto de 2013, uma falha no gerador de números aleatórios do Android, o SecureRandom, deixou vulneráveis todas as carteiras de bitcoin criadas em celulares Android até então. Com assinaturas que repetiam o número secreto, deu para calcular chaves privadas a partir da blockchain e levar os sats.' },
+      { tip: 'Cold wallet de verdade é um aparelho dedicado: firmware mínimo, chave isolada e tela própria para conferir o que assina, como na primeira lição deste módulo. O celular velho fica para outra coisa, sem nenhum sat dentro.' }
+    ],
+    quiz: { q: 'Você tirou o chip e ligou o modo avião num celular velho para usar como cold wallet. Por que isso não basta?', o: ['Os rádios continuam no aparelho, e uma reativação, um backup na nuvem ou uma atualização expõem a chave', 'O modo avião apaga a seed depois de alguns dias, e a carteira some do celular sem nenhum aviso', 'A rede bitcoin só aceita assinaturas de aparelhos com chip de operadora ativo e conectado'], a: 0, why: 'O modo avião é só software: o modem, o Wi-Fi e o Bluetooth continuam no hardware. Um descuido, um backup automático ou uma atualização bastam para a cold wallet improvisada virar hot wallet.' }
   },
   {
     id: 'backup', title: 'Backup físico da seed', sum: 'Metal, lugar certo, cópias separadas e o teste de recuperação.',
@@ -1701,11 +1725,12 @@ const LESSONS = [
     id: 'psbt', title: 'Assinatura offline: o que é PSBT', sum: 'Monte num app, assine na hardware wallet, transmita: a chave nunca sai do aparelho.',
     body: [
       { p: 'A <b>PSBT</b> (<i>Partially Signed Bitcoin Transaction</i>, padrão BIP-174) é uma transação montada e ainda sem assinatura, num formato que as carteiras entendem. Ela separa quem monta de quem assina.' },
+      { p: 'No dia a dia, isso já acontece por baixo dos panos. Na <b>Ledger Wallet</b> (a antiga Ledger Live), o app de Bitcoin da Ledger assina no formato PSBT, na versão 2 do padrão (BIP-370). Na <b>Trezor Suite</b>, a lógica é a mesma, com um protocolo próprio da Trezor: o computador monta, e a Trezor mostra tudo na tela e assina. Carteiras como a Sparrow traduzem a PSBT para esse protocolo.' },
       { h: 'Os três passos' },
       { list: ['<b>Montar:</b> um app com a chave pública (a xpub) escolhe os UTXOs, o destino, o troco e a taxa, sem poder gastar nada.', '<b>Assinar:</b> a PSBT vai para a hardware wallet por cabo, cartão de memória ou QR code; ela mostra tudo na tela e assina com a chave privada, que nunca sai dela.', '<b>Transmitir:</b> a transação assinada volta para o app, que a envia para a rede.'] },
       { h: 'O que conferir na tela do aparelho' },
       { list: ['O endereço de destino, inteiro.', 'O valor enviado.', 'O troco, que deve voltar para um endereço da sua carteira.', 'A taxa, em sats e em sat/vB.'] },
-      { tip: 'É assim que carteiras como a Sparrow trabalham com hardware wallets: o computador vê e monta, e só o aparelho assina.' }
+      { tip: 'O mesmo padrão permite o fluxo desacoplado, sem cabo (<i>air-gapped</i>): você cria a transação sem assinatura num software, como a Sparrow, leva o arquivo ou o QR code até a hardware wallet, assina nela e importa o arquivo ou o QR code assinado de volta no software, que a transmite para a rede. O computador vê e monta; só o aparelho assina.' }
     ],
     quiz: { q: 'Na assinatura com PSBT, onde fica a chave privada?', o: ['Só na hardware wallet', 'No app que monta a transação', 'Dentro da própria PSBT'], a: 0, why: 'O app monta com a chave pública, e a PSBT viaja sem nenhuma chave privada. Quem assina é a hardware wallet, e a chave nunca sai dela.' }
   },
@@ -1723,16 +1748,17 @@ const LESSONS = [
   {
     id: 'enderecos', title: 'O que cada endereço mostra', sum: 'Quanto cada tipo ocupa, o que a blockchain revela de cada um e onde a xpub entra.',
     body: [
-      { p: 'Em números, o que "Tipos de endereço no dia a dia" resumiu: para gastar um recebimento, a entrada ocupa cerca de <b>148 vB</b> no legado (1…), <b>91 vB</b> no 3…, <b>68 vB</b> no bc1q… e <b>58 vB</b> no Taproot (bc1p…). Juntar 10 recebimentos num só, a 10 sat/vB, custa uns 15 mil sats no legado, 9,5 mil no 3…, 7,2 mil no bc1q… e 6,3 mil no Taproot. Ao receber, quem paga é quem envia, e a saída ocupa 31 vB num bc1q… e 43 vB num bc1p…, uma diferença pequena.' },
+      { p: 'Em números, o que "Tipos de endereço no dia a dia" resumiu. Ao receber, quem paga é quem envia, e a saída pesa pouco: 31 vB num Native SegWit (bc1q…) e 43 vB num Taproot (bc1p…). O que pesa é gastar: cada recebimento vira uma entrada, que ocupa conforme o tipo (e juntar 10 recebimentos num só, a 10 sat/vB, custa):' },
+      { list: ['<b>Legacy (1…):</b> cerca de 148 vB por entrada; juntar 10, uns 15 mil sats.', '<b>Nested SegWit / SegWit compatível (3…):</b> 91 vB; juntar 10, uns 9,5 mil sats.', '<b>Native SegWit (bc1q…):</b> 68 vB; juntar 10, uns 7,2 mil sats.', '<b>Taproot (bc1p…):</b> 58 vB; juntar 10, uns 6,3 mil sats.'] },
       { h: 'Hash ou chave à mostra' },
-      { p: 'Além do custo, o tipo de endereço muda o que a blockchain mostra antes do primeiro gasto, e isso conta para a privacidade e para a computação quântica, assunto da última lição. Nos endereços <b>1…</b>, <b>3…</b> e <b>bc1q…</b>, a blockchain guarda só um <b>hash</b> da chave pública: uma impressão digital de mão única, que não deixa voltar à chave. A chave pública só aparece na primeira vez que você gasta daquele endereço.' },
-      { p: 'No <b>Taproot (bc1p…)</b>, o endereço já é a chave pública, numa versão ajustada (<i>tweaked</i>), sem o hash na frente: ela fica à mostra desde o primeiro recebimento. Em troca, gastar de um bc1p ocupa menos espaço (e paga menos taxa), e transações de várias assinaturas ficam parecidas com as simples.' },
+      { p: 'Além do custo, o tipo de endereço muda o que a blockchain mostra antes do primeiro gasto, e isso conta para a privacidade e para a computação quântica, assunto da última lição. Nos endereços <b>Legacy (1…)</b>, <b>Nested SegWit (3…)</b> e <b>Native SegWit (bc1q…)</b>, a blockchain guarda só um <b>hash</b> da chave pública: uma impressão digital de mão única, que não deixa voltar à chave. A chave pública só aparece na primeira vez que você gasta daquele endereço.' },
+      { p: 'No <b>Taproot (bc1p…)</b>, o endereço já é a chave pública, numa versão ajustada (<i>tweaked</i>), sem o hash na frente: ela fica à mostra desde o primeiro recebimento. Em troca, gastar dele ocupa menos espaço (e paga menos taxa), e transações de várias assinaturas ficam parecidas com as simples.' },
       { p: '<b>Reutilizar endereço</b> tem o seu preço: depois do primeiro gasto, a chave pública daquele endereço fica na blockchain para sempre. Receber de novo nele deixa sats novos atrás de uma chave já exposta e liga todos esses recebimentos a você, como o Módulo 2 mostrou. Por isso as carteiras geram um endereço novo a cada recebimento.' },
       { h: 'E a xpub?' },
-      { p: 'Nenhum endereço sozinho revela a sua <b>xpub</b> (ou ypub, zpub). Mas quem tem a xpub calcula <b>todas</b> as chaves públicas e todos os endereços daquela conta, os usados e os que ainda virão, inclusive os 1…, 3… e bc1q… que nunca gastaram. Para essa pessoa, o hash deixa de esconder qualquer coisa. A próxima lição é sobre isso.' },
+      { p: 'Nenhum endereço sozinho revela a sua <b>xpub</b> (ou ypub, zpub). Mas quem tem a xpub calcula <b>todas</b> as chaves públicas e todos os endereços daquela conta, os usados e os que ainda virão, inclusive os Legacy (1…), Nested SegWit (3…) e Native SegWit (bc1q…) que nunca gastaram. Para essa pessoa, o hash deixa de esconder qualquer coisa. A próxima lição é sobre isso.' },
       { tip: 'Na hora de receber, use sempre o endereço novo que a carteira mostra, conferido na tela da hardware wallet.' }
     ],
-    quiz: { q: 'Em qual tipo de endereço a chave pública fica à mostra desde o primeiro recebimento?', o: ['bc1q… (SegWit nativo)', 'bc1p… (Taproot)', '3… (SegWit compatível)'], a: 1, why: 'No Taproot, o endereço é a própria chave pública ajustada. Nos 1…, 3… e bc1q…, a blockchain só vê o hash dela até o primeiro gasto.' }
+    quiz: { q: 'Em qual tipo de endereço a chave pública fica à mostra desde o primeiro recebimento?', o: ['Native SegWit (bc1q…)', 'Taproot (bc1p…)', 'Nested SegWit (3…)'], a: 1, why: 'No Taproot (bc1p…), o endereço é a própria chave pública ajustada. Nos Legacy (1…), Nested SegWit (3…) e Native SegWit (bc1q…), a blockchain só vê o hash dela até o primeiro gasto.' }
   },
   {
     id: 'xpub', title: 'Proteja a sua xpub', sum: 'Ela não gasta, mas mostra a conta inteira, para sempre.',
@@ -1753,7 +1779,7 @@ const LESSONS = [
       { p: 'Por fora, uma transação é "mandar sats para um endereço". Por dentro, ela gasta moedas inteiras: cada <b>entrada</b> aponta um UTXO seu e traz a assinatura que autoriza gastá-lo; cada <b>saída</b> cria um UTXO novo, com o valor e a regra para gastá-lo depois, quase sempre o endereço de quem recebe.' },
       { list: ['<b>Troco:</b> como o UTXO é gasto inteiro, o que sobra volta para você numa saída nova, num endereço de troco da sua própria carteira.', '<b>Taxa:</b> não tem campo próprio. É a diferença entre o total das entradas e o das saídas, e fica para quem minera o bloco.', '<b>Assinatura:</b> feita com a chave privada, sem revelá-la. Desde 2021, com o Taproot, as assinaturas Schnorr se juntaram às ECDSA, as clássicas.', '<b>TXID:</b> o código da transação, um hash dos dados dela. É ele que você cola no mempool.space para acompanhar.'] },
       { h: 'Tamanho e peso' },
-      { p: 'Desde o SegWit, de 2017, cada bloco comporta até 4 milhões de unidades de peso. Os dados das assinaturas pesam menos que o resto, e o tamanho virtual, em vB, é o peso dividido por 4: é por ele que a taxa se mede, em sat/vB. Por isso gastar de endereços bc1q e bc1p custa menos.' },
+      { p: 'Desde o SegWit, de 2017, cada bloco comporta até 4 milhões de unidades de peso. Os dados das assinaturas pesam menos que o resto, e o tamanho virtual, em vB, é o peso dividido por 4: é por ele que a taxa se mede, em sat/vB. Por isso gastar de endereços Native SegWit (bc1q…) e Taproot (bc1p…) custa menos.' },
       { h: 'O que cada nó confere' },
       { list: ['Cada UTXO gasto existe e ainda não foi gasto.', 'Cada assinatura cumpre a regra da saída que criou aquele UTXO.', 'As saídas não somam mais do que as entradas.'] },
       { p: 'Aprovada, a transação espera na mempool até entrar num bloco. Seis confirmações, cerca de uma hora, são a regra prática para valores grandes: desfazer exigiria refazer o trabalho de todos esses blocos.' },
@@ -1804,13 +1830,14 @@ const LESSONS = [
     quiz: { q: 'Para quem guarda bitcoin numa Trezor, sem dividir decisões com ninguém, qual é o equivalente pessoal ao 2 de 3 da multisig?', o: ['O Multi-share Backup: o backup dividido em partes, com um mínimo para recuperar', 'Anotar a seed em três papéis iguais e guardar cada um num lugar diferente', 'Dividir os sats em três carteiras, cada uma com a sua seed'], a: 0, why: 'No Multi-share Backup (SLIP-39), o backup vira partes, e com o mínimo delas, por exemplo 2 de 3, a carteira volta. Três cópias iguais da seed fazem o contrário: qualquer uma sozinha abre tudo.' }
   },
   {
-    id: 'no', title: 'Seu próprio nó', sum: 'Confira as regras e consulte a sua carteira sem contar a ninguém.',
+    id: 'no', title: 'Seu próprio nó', sum: 'Confira as regras, consulte a sua carteira e transmita as suas transações sem passar por terceiros.',
     body: [
       { p: 'Um <b>nó</b> é um computador com o software do bitcoin, como o Bitcoin Core, que baixa e confere todos os blocos, desde o primeiro. Ele não confia em ninguém: cada regra, inclusive o limite de 21 milhões, é conferida nele.' },
-      { p: 'Sem nó próprio, a sua carteira pergunta o saldo a um servidor de terceiros e conta a ele quais endereços são seus. Com o nó, a consulta fica em casa.' },
+      { p: 'Sem nó próprio, a sua carteira pergunta o saldo a um servidor de terceiros e conta a ele quais endereços são seus. Na hora de enviar, é esse servidor que transmite a sua transação para a rede e fica sabendo de onde ela saiu.' },
+      { nota: '<b>Nó próprio é uma grande solução de privacidade.</b> Com ele, a consulta fica em casa, e o <i>broadcast</i>, a transmissão da transação, sai direto da sua conexão para os outros nós, sem servidor de terceiros no meio para repassá-la. Para esconder também o IP de origem, combine o nó com o <b>Tor</b>: os outros nós recebem a transação, mas não veem o seu IP.' },
       { h: 'O que ele pede' },
-      { list: ['Uns 760 GB de disco para a blockchain inteira, ou uns 12 GB no modo podado (<i>pruned</i>), que apaga os blocos antigos depois de conferir.', 'Internet sem limite apertado de dados.', 'De algumas horas a alguns dias na primeira sincronização, conforme o aparelho.'] },
-      { tip: 'Carteiras como a Sparrow se ligam ao seu nó, que pode usar Tor para esconder o seu IP. Na importação pela chave pública, este app também consulta o seu nó, se ele tiver um servidor Esplora ou mempool.' }
+      { list: ['Uns 800 GB de disco para guardar a blockchain inteira, que cresce a cada bloco.', 'Ou uns 12 GB no <b>modo podado</b> (<i>pruned node</i>): ele baixa e valida a blockchain inteira, desde o bloco gênese, como qualquer nó completo, e apaga os blocos antigos depois de conferir.', 'Internet sem limite apertado de dados.', 'De algumas horas a alguns dias na primeira sincronização, conforme o aparelho.'] },
+      { tip: 'Carteiras como a Sparrow se ligam ao seu nó e transmitem por ele, e o Bitcoin Core pode usar o Tor. Na importação pela chave pública, este app também consulta o seu nó, se ele tiver um servidor Esplora ou mempool.' }
     ],
     quiz: { q: 'O que um nó próprio muda na consulta da sua carteira?', o: ['Os seus endereços não passam por terceiros', 'As taxas da rede ficam mais baratas', 'A carteira deixa de precisar de seed'], a: 0, why: 'Com o nó, a carteira consulta o saldo e as transações nele, em casa, sem contar a servidores de terceiros quais endereços são seus.' }
   },
@@ -1919,14 +1946,16 @@ const GLOSSARY = [
   ['2FA', 'Segundo fator de autenticação: além da senha, um código de app autenticador ou uma chave de segurança física. O SMS é o mais fraco.'],
   ['Análise de cadeia', 'Trabalho de juntar as pistas públicas da blockchain (entradas gastas juntas, troco, endereço reutilizado) para agrupar endereços e, com o KYC, ligá-los a pessoas.'],
   ['Aporte', 'Cada compra periódica de bitcoin. No Hold BTC 100, R$ 100 por mês.'],
+  ['Ataque de canal lateral', 'Ataque que deduz a chave privada pelo que o chip deixa escapar ao assinar: o consumo de energia, o tempo de cada operação ou as emissões eletromagnéticas (em inglês, side-channel). Os chips seguros das hardware wallets são testados contra ele.'],
   ['Autocustódia', 'Você guarda as chaves dos seus bitcoins, sem intermediário.'],
   ['BIP-39', 'Padrão das frases de recuperação de 12 a 24 palavras (12 ou 24, na maioria das carteiras).'],
   ['BIP-329', 'Padrão para exportar e importar etiquetas de endereços, transações e UTXOs entre carteiras.'],
   ['Bitcoin Core', 'O programa de referência do bitcoin, de código aberto: confere todas as regras, bloco por bloco, e roda um nó completo.'],
   ['Blockchain', 'O registro público de todas as transações, em blocos encadeados, que cada nó guarda e confere.'],
   ['Bloco', 'Conjunto de transações adicionado à blockchain, em média a cada 10 minutos.'],
-  ['Carteira fria', 'Chaves guardadas fora de aparelhos conectados, normalmente numa hardware wallet.'],
-  ['Carteira quente', 'App de carteira em celular ou computador conectado à internet.'],
+  ['Bootloader', 'O programa que dá a partida no aparelho, antes do sistema operacional. Uma falha nele roda código por baixo de qualquer proteção, e algumas estão gravadas no chip, sem correção.'],
+  ['Carteira fria', 'Chaves guardadas fora de aparelhos conectados, normalmente numa hardware wallet (em inglês, cold wallet).'],
+  ['Carteira quente', 'App de carteira em celular ou computador conectado à internet (em inglês, hot wallet).'],
   ['Chave privada', 'Segredo que autoriza gastar bitcoins. É derivada da seed.'],
   ['Chave pública', 'Sai da chave privada e gera os endereços. Mostra, mas não gasta.'],
   ['Coin Control', 'Escolher à mão quais UTXOs entram numa transação, para separar origens e pagar menos taxa.'],
@@ -1938,7 +1967,7 @@ const GLOSSARY = [
   ['CriptoJud', 'Sistema do CNJ que, desde 2025, leva as ordens da Justiça, como a de bloqueio, direto às corretoras. Na autocustódia, ninguém move os sats sem as chaves.'],
   ['DCA (preço médio)', 'Investir um valor fixo em intervalos regulares, sem tentar acertar o momento.'],
   ['DeCripto', 'Declaração de criptoativos da Receita, desde julho de 2026. As corretoras do Brasil informam todo mês; quem compra ou vende direto da carteira (P2P) ou usa corretora no exterior informa pelo e-CAC nos meses acima de R$ 35 mil. Não é imposto.'],
-  ['Endereço', 'Onde você recebe bitcoin: bc1q…, bc1p…, 3… ou 1….'],
+  ['Endereço', 'Onde você recebe bitcoin. O começo mostra o tipo: Native SegWit (bc1q…), Taproot (bc1p…), Nested SegWit (3…) ou Legacy (1…).'],
   ['FOMO', 'Sigla em inglês para o medo de ficar de fora: a euforia que empurra para comprar na alta, com pressa. É o contrário do FUD.'],
   ['FUD', 'Sigla em inglês para medo, incerteza e dúvida: a notícia ou o boato que assusta para provocar venda no susto.'],
   ['Gasto duplo', 'Gastar a mesma moeda duas vezes. No bitcoin, a ordem dos blocos, protegida pela Prova de Trabalho, impede.'],
@@ -1950,24 +1979,29 @@ const GLOSSARY = [
   ['Mempool', 'A fila de transações esperando para entrar num bloco.'],
   ['Mineração', 'Montar blocos e gastar energia para achar a Prova de Trabalho. Quem minera recebe os bitcoins novos e as taxas do bloco.'],
   ['Mixer', 'Serviço que recebe bitcoin e devolve outro, para cortar o rastro na blockchain. O centralizado fica com as moedas no meio do caminho: exige confiança e já teve calotes.'],
+  ['Modem de banda base', 'O processador do celular que cuida da rede da operadora (em inglês, baseband), com firmware próprio e fechado. Continua no aparelho com o modo avião ligado, que é só um comando de software.'],
   ['Multisig', 'Carteira que exige mais de uma chave para gastar, por exemplo 2 de 3.'],
   ['Nó', 'Computador com o software do bitcoin que baixa e confere todos os blocos. Com um nó próprio, a carteira consulta o saldo sem passar os endereços a terceiros.'],
+  ['Nó podado', 'Nó que baixa e confere a blockchain inteira, desde o bloco gênese, e depois apaga os blocos antigos (em inglês, pruned node): valida como um nó completo, com uns 12 GB de disco.'],
   ['OpSec', 'Segurança operacional: o cuidado com o que você mostra e com quem sabe o quê, para não virar alvo.'],
   ['Passphrase', 'Palavra extra opcional que cria uma carteira diferente a partir da mesma seed.'],
   ['Poeira (dust)', 'UTXO tão pequeno que custa mais para gastar do que vale.'],
+  ['PRNG', 'Gerador de números pseudoaleatórios: o programa que sorteia a seed e os números secretos das assinaturas. Se ele falha, a chave fica previsível, como no Android em 2013.'],
   ['Prova de Trabalho (PoW)', 'A energia gasta em cada bloco. Para reescrever um bloco, seria preciso refazer esse trabalho e o de todos os seguintes.'],
   ['PSBT', 'Transação montada e ainda sem assinatura (BIP-174): um app monta, a hardware wallet confere e assina.'],
   ['RBF', 'Replace-By-Fee: quem enviou troca uma transação ainda não confirmada por outra que paga mais taxa.'],
   ['Sat (satoshi)', 'A menor unidade do bitcoin: 1 BTC = 100.000.000 sats.'],
   ['sat/vB', 'Unidade da taxa de rede: satoshis por byte virtual da transação.'],
   ['Schnorr', 'Assinatura digital que chegou ao bitcoin com o Taproot, em 2021, ao lado da ECDSA, a clássica: mais curta e capaz de juntar várias chaves numa só.'],
+  ['Secure Element', 'Elemento seguro: chip feito para guardar chaves e resistir à extração física e aos ataques de canal lateral. Está em muitas hardware wallets; um celular velho costuma não ter um dedicado à carteira.'],
   ['Seed', 'Frase de recuperação de 12 a 24 palavras que recria a carteira.'],
   ['SLIP-39', 'Padrão de seed de 20 palavras, o das Trezor Safe, que também divide o backup em várias partes (por exemplo, 2 de 3).'],
   ['Subsídio do bloco', 'Os bitcoins novos que cada bloco cria e paga a quem o minerou, junto com as taxas. Cai pela metade a cada halving.'],
   ['Troco', 'UTXO novo que devolve a diferença quando você gasta um UTXO maior que o valor enviado.'],
   ['UTXO', 'Saída de transação não gasta: cada "moeda" que forma o seu saldo.'],
   ['White Paper', 'O texto de 2008, assinado por Satoshi Nakamoto, que descreve o bitcoin em nove páginas: dinheiro eletrônico de pessoa para pessoa.'],
-  ['xpub', 'Chave pública estendida. Mostra saldo e histórico, mas não permite gastar. Compartilhe com cuidado.']
+  ['xpub', 'Chave pública estendida. Mostra saldo e histórico, mas não permite gastar. Compartilhe com cuidado.'],
+  ['Zero-day', 'Falha de segurança que ainda ninguém conhece nem corrigiu. Num aparelho sem atualizações, até as falhas já públicas (n-day) ficam abertas para sempre.']
 ];
 
 const HOLDFLIX = [
@@ -2043,7 +2077,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.35';
+const APP_VERSION = '0.9.37';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -3682,8 +3716,9 @@ function pageLesson() {
   const feito = !done ? ''
     : fechado ? `<div class="quiz-feito"><span class="ic ${acertou ? 'ok' : 'nok'}" aria-hidden="true">${acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b><small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button></div>`
     : mudou ? `<div class="quiz-feito"><span class="ic novo" aria-hidden="true">↻</span><span class="t"><b>Lição concluída</b><small>O teste desta lição foi atualizado.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Fazer o teste novo</button></div>`
-    : `<div class="quiz-feito${desf ? ' lf-auto' : ''}"><span class="ic ${ans == null || acertou ? 'ok' : 'nok'}" aria-hidden="true">${ans == null || acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b>${ans != null ? `<small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small>` : ''}</span>${desf ? `<button class="link-btn lf-desf" data-act="lesson-desfazer" data-id="${l.id}" aria-label="Desfazer a conclusão da lição">Desfazer</button>` : ''}</div>`;
-  const concluir = done ? '' : `<button class="btn btn-p block" data-act="lesson-done" data-id="${l.id}" ${ans == null ? 'disabled' : ''}>${ans == null ? 'Responda o teste para concluir' : 'Concluir lição'}</button>`;
+    : `<div class="quiz-feito${desf ? ' lf-auto' : ''}"><span class="ic ${ans == null || acertou ? 'ok' : 'nok'}" aria-hidden="true">${ans == null || acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b>${ans != null ? `<small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small>` : ''}</span>${desf ? `<button class="link-btn lf-desf" data-act="lesson-desfazer" data-id="${l.id}" aria-label="Desfazer a conclusão da lição">Desfazer</button>` : ans != null && !acertou ? `<button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button>` : ''}</div>`;
+  const concluir = done ? '' : ans != null && !acertou ? `<button class="btn btn-p block lrefaz" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button>`
+    : `<button class="btn btn-p block" data-act="lesson-done" data-id="${l.id}" ${ans == null ? 'disabled' : ''}>${ans == null ? 'Responda o teste para concluir' : 'Concluir lição'}</button>`;
   const convite = ans != null || done ? ksConvite() : '';
   const prox = next ? (rev ? `<button class="btn btn-o block" style="margin-top:10px" data-act="lesson-prox" data-id="${next.id}">Próxima concluída: ${esc(next.title)}</button>`
       : done ? proxCard(next) : `<button class="btn btn-o block" style="margin-top:10px" data-act="lesson-seg" data-id="${next.id}">Próxima: ${esc(next.title)}</button>`)
@@ -5594,12 +5629,12 @@ const ACT = {
     const id = el.dataset.id, l = LESSONS.find(x => x.id === id); if (!l || quizResp(l) != null) return;
     const k = +el.dataset.k; state.learn.quiz[id] = k; state.learn.qv[id] = quizV(l); ui.quizAberto = id; ui.autoFeita = null; let festa = null;
     if (k === l.quiz.a) { if (!(state.learn.nivel[id] >= 1)) state.learn.nivel[id] = 1; if (!feitaL(l)) { festa = concluiLicao(l); ui.autoFeita = id; } }
-    save(); render(); const q = $(ui.autoFeita === id ? '.quiz-feito' : '.ops') || $('.quiz'); if (q) q.scrollIntoView({ block: 'nearest' });
+    save(); render(); const q = $(ui.autoFeita === id ? '.quiz-feito' : '.lrefaz') || $('.ops') || $('.quiz'); if (q) q.scrollIntoView({ block: 'nearest' });
     if (festa) festa();
   },
   'quiz-refazer': el => { const id = el.dataset.id; delete state.learn.quiz[id]; delete state.learn.qv[id]; ui.quizAberto = id; ui.autoFeita = null; save(); render(); const q = $('.quiz'); if (q) q.scrollIntoView({ block: 'center' }); const o = $('.quiz .opt'); if (o) o.focus({ preventScroll: true }); },
   'quiz-refazer-todos': () => confirmSheet('Refazer os testes?', 'As respostas dos testes rápidos são apagadas e os testes voltam a aparecer nas lições. As lições continuam concluídas.', 'Refazer os testes', () => { state.learn.quiz = {}; state.learn.qv = {}; ui.quizAberto = null; save(); closeSheet(); render(); toast('Pronto: os testes voltaram para as lições'); }),
-  'lesson-done': el => { const l = LESSONS.find(x => x.id === el.dataset.id); if (!l) return; const festa = feitaL(l) ? null : concluiLicao(l); ui.quizAberto = null; ui.autoFeita = null; save(); render(); if (festa) festa(); else toast('Lição concluída'); const f = $('.quiz-feito'); if (f) f.scrollIntoView({ block: 'nearest' }); },
+  'lesson-done': el => { const l = LESSONS.find(x => x.id === el.dataset.id); if (!l || quizResp(l) !== l.quiz.a) return; const festa = feitaL(l) ? null : concluiLicao(l); ui.quizAberto = null; ui.autoFeita = null; save(); render(); if (festa) festa(); else toast('Lição concluída'); const f = $('.quiz-feito'); if (f) f.scrollIntoView({ block: 'nearest' }); },
   'lesson-desfazer': el => { const id = el.dataset.id; if (!state.learn.done[id]) return; delete state.learn.done[id]; ui.autoFeita = null; save(); render(); toast('Conclusão desfeita'); const b = $('#view [data-act="lesson-done"]'); if (b) { b.scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: true }); } },
   'festa-seg': el => { const id = el.dataset.id; closeSheet(false, false); ACT['lesson-seg']({ dataset: { id } }); },
   'festa-licoes': () => { closeSheet(false, false); ACT.page({ dataset: { page: 'licoes' } }); },
@@ -9181,11 +9216,10 @@ function mempoolHTML() {
   if (!IN_CLAUDE && !NET()) return `<section class="sec" id="mempool">${head()}<p class="note">${{ offline: 'Modo 100% offline: o app não consulta a mempool.', escolha: 'Conexão ainda não escolhida: o app não consulta a mempool. Escolha em Configurações › Conexão.', boasvindas: 'O app consulta a mempool depois das boas-vindas.' }[semRede()]}</p></section>`;
   const d = IN_CLAUDE ? mpExample() : mp;
   if (!d.next || !d.tip) return `<section class="sec" id="mempool">${head(mpBtnHTML())}<p class="small muted">${mp.btn === 'busy' || !mp.err ? 'Carregando a mempool…' : esc(mp.err)}</p></section>`;
-  const [a, b] = d.next, old = !IN_CLAUDE && Date.now() - mp.at > 120000, custo = mpCusto(a.medianFee) ? ' Embaixo de cada bloco, o custo de uma transação comum (cerca de 140 vB) nessa taxa, pela cotação salva no aparelho.' : '';
+  const [a, b] = d.next;
   return `<section class="sec" id="mempool">${head(mpBtnHTML())}${IN_CLAUDE ? '<p class="mp-ex"><span class="tag">exemplo</span> dados ilustrativos desta prévia</p>' : ''}
     <div class="mp-row${mp.flash ? ' flash' : ''}">${b ? mpBlockHTML(b, '2º da fila', 'em ~20 min') : '<div></div>'}${mpBlockHTML(a, 'Próximo bloco', 'em ~10 min')}<div class="mp-sep" aria-hidden="true"></div>${mpMinedHTML(d.tip)}</div>
-    <div class="mp-leg"><span>Na fila, ainda não minerados</span><span>Último minerado</span></div>
-    <p class="hint" style="margin-top:8px">${IN_CLAUDE ? 'Exemplo ilustrativo: nesta prévia o app não acessa a internet. No app instalado, os dados vêm do mempool.space e se atualizam sozinhos.' + custo : `Dados do mempool.space · atualizado às ${esc(mpHora(mp.at))}${old ? ` (${esc(mpAgo(Math.floor(mp.at / 1000)))})` : ''}. O "~" é a taxa típica (mediana) de cada bloco.${custo}`}</p></section>`;
+    <div class="mp-leg"><span>Na fila, ainda não minerados</span><span>Último minerado</span></div></section>`;
 }
 ACT['mp-refresh'] = () => mpManual();
 
