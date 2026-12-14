@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HMA6+BlaCsWynEJuVDbOJbzm/MjjWH4vvTaI+v6lZ0s='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-APtswBh7Wu+CWpAT6G2lnMRjgVz1XGXoH8paaZ6oMYU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -777,6 +777,16 @@ a.set-row{color:inherit;text-decoration:none}
 .ob-pin .ob-t+.btn{margin-top:14px}
 .note.bio-beta{background:var(--warn-bg);margin:0 0 12px}
 @media (max-width:340px){#ov .ob-imp+.btn{padding:0 10px}}
+#ov .seg.seg-s[aria-labelledby="ob-l-modo"]{display:flex}
+#ov .seg.seg-s[aria-labelledby="ob-l-modo"] button{flex:1 1 0;min-width:0;padding:0 8px}
+#ov .ob-modo-h{margin:6px 0 16px}
+.set-trilha{margin-top:14px}.set-trilha .seg{display:flex}.set-trilha .seg button{flex:1 1 0;min-width:0}
+.convite .tm-k{margin:0 0 6px}
+.convite .cv-p{margin:0 0 16px;font-size:15px;line-height:1.5;text-wrap:pretty}
+.sheet .convite .cv-p{color:var(--muted);font-size:14.5px}
+.convite .btn+.btn{margin-top:10px}
+.convite-tr{margin:16px 0 0;padding:14px 16px;border-width:1px;border-style:solid;border-radius:18px}
+.convite-tr .cv-p{margin-bottom:14px}
 .btn,.set-row,.switch .t,.sheet h2,.tool b{text-wrap:balance}
 .switch .t{display:block}.switch .t+br{display:none}
 .ptx-coin{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 2px;text-align:left;font-size:15px;color:var(--ink)}
@@ -1013,7 +1023,7 @@ h1,h2,h3,p,li,b,strong,small,label,.k,.v,.t,.d,.sub,.lead,.note,.hint,.tool b,.t
 .pin-f{font-weight:700}.pin-f.fraco{color:var(--neg)}.pin-f.medio{color:var(--warn)}.pin-f.forte{color:var(--pos-ink)}
 
 #view[data-tela="home"] > .sec:not(.months-card):not(.solo):not(.tm-continue),#view[data-tela="aportes"] > .sec.graf,
-.months-card,.panel,.bk-card,.fale,.quiz-feito,.ops,.lnota,.set-accs,.tool,.links,.wgroup,.tm-mod:not(.atual):not(.feito),.tm-lic:not(.atual):not(.feita){
+.months-card,.panel,.bk-card,.fale,.quiz-feito,.ops,.lnota,.convite-tr,.set-accs,.tool,.links,.wgroup,.tm-mod:not(.atual):not(.feito),.tm-lic:not(.atual):not(.feita){
   background:var(--c-fundo);border-color:var(--c-borda);border-top-color:var(--c-borda-topo);box-shadow:var(--c-sombra)}
 .stats{border-color:var(--c-borda);border-top-color:var(--c-borda-topo);box-shadow:var(--c-sombra)}
 .tm-mod.feito,.tm-lic.feita{background:transparent;border-color:var(--c-assent);box-shadow:none}
@@ -2077,7 +2087,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.37';
+const APP_VERSION = '0.9.38';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -2200,7 +2210,7 @@ function curSym(c = cur()) { return c === 'BRL' ? 'R$' : c === 'USD' ? 'US$' : '
 function defaultState() {
   return {
     v: 2, createdAt: Date.now(), updatedAt: 0, demo: false,
-    settings: { offline: false  , currency: 'BRL', monthly: 100, day: 10, goalSats: 1000000, unit: 'sats', theme: 'auto', hide: false, utxo: false, feeRate: 2  , wdFee: 0, wdPct: 1, wdNotif: false, exchange: '', onboarded: false, pin: null, bio: null, lockMin: 5, gridAll: false, viewCur: null, bkAt: 0, bkSig: '', bkAdiar: 0, bkLembrar: true, grafModo: 'valor'  , apGraf: false  , irExOutro: {}   },
+    settings: { offline: false  , currency: 'BRL', monthly: 100, day: 10, goalSats: 1000000, unit: 'sats', theme: 'auto', hide: false, utxo: false, feeRate: 2  , wdFee: 0, wdPct: 1, wdNotif: false, exchange: '', onboarded: false, trilhaLivre: null  , pin: null, bio: null, lockMin: 5, gridAll: false, viewCur: null, bkAt: 0, bkSig: '', bkAdiar: 0, bkLembrar: true, grafModo: 'valor'  , apGraf: false  , irExOutro: {}   },
     aportes: [], saques: [], utxos: [], wallets: [], addresses: [], spends: [],
     corretoras: [],
     vinculos: [],
@@ -2289,7 +2299,7 @@ function sanitizeState(o) {
   o.corretoras = [...porNome.values()]; if (o.corretoras.length > COR_MAX) { o.corretoras = o.corretoras.slice(-COR_MAX); n++; }
   const s = o.settings, d = defaultState().settings;
   for (const k of ['monthly', 'day', 'goalSats', 'feeRate', 'wdFee', 'wdPct', 'lockMin', 'bkAt', 'bkAdiar']) if (s[k] != null) { const f = toNum(s[k]); if (!isNum(f)) { s[k] = d[k]; n++; } else if (f !== s[k]) { s[k] = f; n++; } }
-  for (const k of ['offline', 'hide', 'utxo', 'onboarded', 'gridAll', 'bkLembrar', 'apGraf', 'wdNotif']) if (s[k] != null && typeof s[k] !== 'boolean') { s[k] = !!s[k]; n++; }
+  for (const k of ['offline', 'hide', 'utxo', 'onboarded', 'gridAll', 'bkLembrar', 'apGraf', 'wdNotif', 'trilhaLivre']) if (s[k] != null && typeof s[k] !== 'boolean') { s[k] = !!s[k]; n++; }
   if (s.bkSig != null && !(typeof s.bkSig === 'string' && /^[0-9a-f]{0,16}$/.test(s.bkSig))) { s.bkSig = ''; n++; }
   const pick = (k, list, def) => { if (s[k] != null && !list.includes(s[k])) { s[k] = def; n++; } };
   pick('currency', ['BRL', 'USD', 'EUR'], 'BRL'); pick('unit', ['sats', 'btc'], 'sats'); pick('theme', ['auto', 'light', 'dark'], 'auto'); pick('viewCur', ['BRL', 'USD'], null); pick('grafModo', ['valor', 'pilha'], 'valor');
@@ -2325,6 +2335,7 @@ function migrate(s) {
   for (const x of o.aportes) if (isDefEx(x.ex)) x.ex = '';
   migrateV2(o);
   migrateLearn(o);
+  if (o.settings.trilhaLivre == null && o.settings.onboarded) o.settings.trilhaLivre = !o.demo && temRegistros(o);
   o.vinculos = [];
   return o;
 }
@@ -3549,9 +3560,29 @@ const licoesDe = m => m.licoes.map(id => LESSONS.find(l => l.id === id)).filter(
 const feitaL = l => !!state.learn.done[l.id];
 const proxTrilha = () => LESSONS.find(l => !feitaL(l)) || null;
 
-const TRILHA_BLOQUEIO_ATIVO = false;
+const TRILHA_BLOQUEIO_ATIVO = true;
+const TRILHA_TRAVA = Object.freeze(['gestao', 'sacar', 'importar', 'etiquetas', 'mapa']);
+const TRAVA_NOME = Object.freeze({ etiquetas: 'Etiquetas BIP-329' });
+const travaNome = id => TRAVA_NOME[id] || TRILHA_RECURSOS[id].nome;
+const trilhaLivre = () => S().trilhaLivre !== false;
+const recursoEmUso = id => id === 'gestao' ? S().utxo === true : id === 'sacar' ? S().wdFee > 0 : false;
 const recursoPelaTrilha = id => { const r = TRILHA_RECURSOS[id]; return !r || (state.learn.nivel[r.licao] || 0) >= 1; };
-const recursoLiberado = id => !TRILHA_BLOQUEIO_ATIVO || recursoPelaTrilha(id);
+const recursoLiberado = id => !TRILHA_BLOQUEIO_ATIVO || !TRILHA_TRAVA.includes(id) || trilhaLivre() || recursoPelaTrilha(id) || recursoEmUso(id);
+function recursoAbre(id, abrir) { if (recursoLiberado(id)) return abrir(); sheetConvite(id); }
+function conviteHTML(id, solto) {
+  const r = TRILHA_RECURSOS[id], l = LESSONS.find(x => x.id === r.licao), m = modDe(l);
+  return `<div class="convite${solto ? ' convite-tr' : ''}"><p class="tm-k at">Modo guiado</p>${solto ? '' : `<h2>${esc(travaNome(id))}</h2>`}
+    <p class="cv-p">Este recurso abre quando você conclui a aula prática dele, na Trilha do holder: Módulo&nbsp;${modNum(m)}, lição&nbsp;${m.licoes.indexOf(l.id) + 1}.</p>
+    <button class="btn btn-p block" data-act="convite-missao" data-id="${l.id}">Ir para a ${esc(l.title)}</button>
+    <button class="btn btn-q block" data-act="trilha-livre">Liberar todos os recursos</button></div>`;
+}
+function sheetConvite(id) { openSheet('convite', () => conviteHTML(id, false), { label: travaNome(id) }); }
+const libTxt = l => l.desbloqueia && TRILHA_BLOQUEIO_ATIVO && !trilhaLivre() && TRILHA_TRAVA.includes(l.desbloqueia.id) && recursoPelaTrilha(l.desbloqueia.id) ? ` Recurso liberado: ${esc(travaNome(l.desbloqueia.id))}.` : '';
+function trilhaContaTxt() {
+  const ns = TRILHA_TRAVA.filter(recursoPelaTrilha).map(travaNome), n = ns.length;
+  const fim = trilhaLivre() ? ' No Tudo liberado, todos ficam abertos.' : n === TRILHA_TRAVA.length ? '' : n ? ' Os outros abrem com as aulas práticas.' : ' Eles abrem com as aulas práticas.';
+  return `Liberados pela trilha: ${n} de ${TRILHA_TRAVA.length} recursos avançados${n ? ` (${n > 1 ? ns.slice(0, -1).join(', ') + ' e ' + ns[n - 1] : ns[0]})` : ''}.${fim}`;
+}
 const modEst = (m, next) => licoesDe(m).every(feitaL) ? 'feito' : next && modDe(next) === m ? 'atual' : 'prox';
 const MOD_EST = { feito: 'Concluído', atual: 'Em andamento', prox: 'A seguir' };
 const pctL = (f, n) => (n ? 100 * f / n : 0).toFixed(1) + '%';
@@ -3714,9 +3745,9 @@ function pageLesson() {
   const quiz = fechado || mudou ? '' : `<div class="quiz"><h3>Teste rápido</h3><p style="font-weight:600">${esc(q.q)}</p>${opts}${ans != null ? `<p class="why"><b class="${acertou ? 'pos' : 'neg'}">${acertou ? 'Isso mesmo.' : 'Não exatamente.'}</b> ${esc(q.why)}</p>` : ''}</div>${ans != null && !acertou ? opsHTML() : ''}`;
   const desf = done && aberto && ui.autoFeita === l.id;
   const feito = !done ? ''
-    : fechado ? `<div class="quiz-feito"><span class="ic ${acertou ? 'ok' : 'nok'}" aria-hidden="true">${acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b><small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button></div>`
+    : fechado ? `<div class="quiz-feito"><span class="ic ${acertou ? 'ok' : 'nok'}" aria-hidden="true">${acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b><small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.${acertou ? libTxt(l) : ''}</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button></div>`
     : mudou ? `<div class="quiz-feito"><span class="ic novo" aria-hidden="true">↻</span><span class="t"><b>Lição concluída</b><small>O teste desta lição foi atualizado.</small></span><button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Fazer o teste novo</button></div>`
-    : `<div class="quiz-feito${desf ? ' lf-auto' : ''}"><span class="ic ${ans == null || acertou ? 'ok' : 'nok'}" aria-hidden="true">${ans == null || acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b>${ans != null ? `<small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.</small>` : ''}</span>${desf ? `<button class="link-btn lf-desf" data-act="lesson-desfazer" data-id="${l.id}" aria-label="Desfazer a conclusão da lição">Desfazer</button>` : ans != null && !acertou ? `<button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button>` : ''}</div>`;
+    : `<div class="quiz-feito${desf ? ' lf-auto' : ''}"><span class="ic ${ans == null || acertou ? 'ok' : 'nok'}" aria-hidden="true">${ans == null || acertou ? I.ok : I.close}</span><span class="t"><b>Lição concluída</b>${ans != null ? `<small>Teste rápido: você ${acertou ? 'acertou' : 'errou'}.${acertou ? libTxt(l) : ''}</small>` : ''}</span>${desf ? `<button class="link-btn lf-desf" data-act="lesson-desfazer" data-id="${l.id}" aria-label="Desfazer a conclusão da lição">Desfazer</button>` : ans != null && !acertou ? `<button class="btn btn-q btn-s" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button>` : ''}</div>`;
   const concluir = done ? '' : ans != null && !acertou ? `<button class="btn btn-p block lrefaz" data-act="quiz-refazer" data-id="${l.id}">Refazer o teste</button>`
     : `<button class="btn btn-p block" data-act="lesson-done" data-id="${l.id}" ${ans == null ? 'disabled' : ''}>${ans == null ? 'Responda o teste para concluir' : 'Concluir lição'}</button>`;
   const convite = ans != null || done ? ksConvite() : '';
@@ -4021,7 +4052,7 @@ function resumoDados() {
   a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(16);
 }
-const temRegistros = () => DADOS.some(k => state[k].length > 0);
+const temRegistros = (o = state) => DADOS.some(k => Array.isArray(o[k]) && o[k].length > 0);
 function backupDevido() {
   const s = S(), agora = Date.now();
   if (state.demo || s.bkLembrar === false || !temRegistros() || agora < (s.bkAdiar || 0)) return null;
@@ -4598,7 +4629,9 @@ function setCorpo(k, s, seg) {
       ${viewCurField()}
       <div class="field"><span class="lbl">Unidade principal</span>${seg('unit', [['sats', 'sats'], ['btc', 'BTC']])}</div>
       <div class="field"><span class="lbl">Tema</span>${seg('theme', [['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']])}</div>
-      <div class="switch"><span><span class="t">Ocultar valores</span><br><span class="d">Esconde saldos e valores. Também no ícone do olho.</span></span><button class="tog ${s.hide ? 'on' : ''}" data-act="toggle-hide" aria-pressed="${s.hide}" aria-label="Ocultar valores"></button></div>`;
+      <div class="switch"><span><span class="t">Ocultar valores</span><br><span class="d">Esconde saldos e valores. Também no ícone do olho.</span></span><button class="tog ${s.hide ? 'on' : ''}" data-act="toggle-hide" aria-pressed="${s.hide}" aria-label="Ocultar valores"></button></div>
+      <div class="field set-trilha"><span class="lbl" id="set-l-trilha">Recursos do app</span><div class="seg" role="group" aria-labelledby="set-l-trilha">${[['guiado', 'Modo guiado'], ['livre', 'Tudo liberado']].map(([v, t]) => `<button class="${(v === 'livre') === trilhaLivre() ? 'on' : ''}" data-act="trilha-modo" data-v="${v}" aria-pressed="${(v === 'livre') === trilhaLivre()}">${t}</button>`).join('')}</div>
+      <p class="hint">${esc(trilhaContaTxt())}</p></div>`;
   if (k === 'cart') return `
       <div class="switch"><span><span class="t">Gestão de carteira</span><br><span class="d">Opcional: saques, autocustódia, taxas e etiquetas.</span></span><button class="tog ${s.utxo ? 'on' : ''}" data-act="toggle-utxo" aria-pressed="${s.utxo}" aria-label="Gestão de carteira"></button></div>`;
   if (k === 'seg') return `
@@ -4993,7 +5026,7 @@ function applyImport() {
   if (state.demo) clearDemo(true);
   if (!state.aportes.length) S().currency = p.currency;
   for (const a of p.list) state.aportes.push({ id: uid(), date: a.date, fiat: a.fiat, price: a.price, sats: a.sats, fee: a.fee || 0, ex: exGrava(a.ex), note: a.note || '', type: a.type || 'compra', ...(isSale(a) ? { src: 'ex' } : { dest: 'ex' }) });
-  S().onboarded = true; save(); closeSheet(false, false); ui.tab = doOb ? 'home' : 'aportes'; ui.page = null; render(); toast(`${p.list.length} ${p.list.length === 1 ? 'registro importado' : 'registros importados'}`); if (doOb) obImportou(); fxSync();
+  S().onboarded = true; if (doOb) S().trilhaLivre = true; save(); closeSheet(false, false); ui.tab = doOb ? 'home' : 'aportes'; ui.page = null; render(); toast(`${p.list.length} ${p.list.length === 1 ? 'registro importado' : 'registros importados'}`); if (doOb) obImportou(); fxSync();
 }
 
 async function importBackupText(text) {
@@ -5071,7 +5104,7 @@ function restoreBackupState(st, info) {
   confirmSheet('Restaurar backup do app?', `${bkOrigem(info)}O backup tem ${n} ${n === 1 ? 'aporte' : 'aportes'} e ${m.utxos.length} UTXOs. Ele substitui tudo o que está no app agora.`, 'Restaurar backup do app', () => {
     const doOb = !S().onboarded, rede = S().offline;
     const keep = { pin: S().pin, bio: S().bio }; state = m; state.settings.pin = keep.pin; state.settings.bio = keep.bio; state.settings.onboarded = true; state.demo = false;
-    if (doOb) state.settings.offline = rede;
+    if (doOb) { state.settings.offline = rede; if (!(st && st.settings && typeof st.settings.trilhaLivre === 'boolean')) state.settings.trilhaLivre = true; }
     const em = info.at ? Math.min(info.at.getTime(), Date.now()) : 0; Object.assign(state.settings, { bkAt: em, bkSig: em ? resumoDados() : '', bkAdiar: 0 });
     save(); closeSheet(false, false); ui.page = null; ui.tab = 'home'; render(); toast(doOb && rede == null ? 'Backup do app restaurado. Para o app usar a internet, escolha a conexão em Configurações › Conexão.' : 'Backup do app restaurado'); if (doOb) obImportou();
   }, true, (sig ? `<p class="note restore-${sig[0]}">${sig[1]}</p>` : '') + avisos.map(t => `<p class="note restore-warn">${t}</p>`).join(''));
@@ -5496,10 +5529,10 @@ async function pinKey(k) {
 }
 
 
-const ob = { passo: 1, pin: false, tela1: true, bio: false };
+const ob = { passo: 1, pin: false, tela1: true, bio: false, modo: 'guiado' };
 const BIO_SEM_INTERNET = false;
 function obAbre() {
-  ob.passo = 1; ob.pin = false; S().offline = false; sheetOnboarding();
+  ob.passo = 1; ob.pin = false; ob.modo = 'guiado'; S().offline = false; sheetOnboarding();
 }
 function sheetOnboarding() {
   ob.tela1 = subtleOk();
@@ -5584,8 +5617,13 @@ function obTela2() {
     <span class="lbl ob-imp">Já tem registros?</span>
     <button class="btn btn-o block" data-act="ob-import">Importar planilha ou backup do app</button>
     <p class="hint">Planilha do Hold BTC 100 (.xlsx), arquivo CSV ou cópia dos registros do app (.json).</p>
+    <span class="lbl ob-imp" id="ob-l-modo">Recursos do app</span>${seg('modo', ob.modo, [['guiado', 'Modo guiado'], ['livre', 'Tudo liberado']])}
+    <p class="hint ob-modo-h" id="ob-modo-h" aria-live="polite">${modoHint(ob.modo)}</p>
     <button class="btn btn-p block ob-explorar" data-act="ob-go" data-v="explorar">Começar a explorar o aplicativo</button>`;
 }
+
+const modoHint = m => m === 'livre' ? 'Acesso imediato à gestão de carteira, UTXOs e Mapa dos sats.'
+  : 'Recomendado: foco nos aportes; recursos avançados abrem conforme você avança na trilha.';
 function netHint(off) {
   return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `Depois das boas-vindas, o app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`;
 }
@@ -5599,7 +5637,7 @@ const obExtra = () => ob.passo === 2 && ob.tela1 && !!ui.sheet && (ui.sheet.kind
 function obMarca(el) { for (const b of el.parentNode.children) { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', String(b === el)); } }
 
 async function obConclui() {
-  const s = S(); s.onboarded = true;
+  const s = S(); s.onboarded = true; s.trilhaLivre = ob.modo === 'livre';
   if (IN_CLAUDE && s.offline === false && !cloudTried && await initCloud()) { netStart(); return true; }
   save(); setSwOffline(s.offline === true); netStart(); return false;
 }
@@ -5658,7 +5696,7 @@ const ACT = {
   'form-frozen': el => { ui.form.frozen = !ui.form.frozen; el.classList.toggle('on', ui.form.frozen); el.setAttribute('aria-pressed', ui.form.frozen); },
   'month': el => { if (mtip.suppress) return; sheetMonth(el.dataset.m); },
   'plus': el => openPlus(el.dataset.tab || 'aporte'),
-  'plus-utxo-on': el => { if (!S().utxo) ACT['toggle-utxo'](); openPlus(el.dataset.tab); },
+  'plus-utxo-on': el => { if (!S().utxo && !recursoLiberado('gestao')) return sheetConvite('gestao'); if (!S().utxo) ACT['toggle-utxo'](); openPlus(el.dataset.tab); },
   'ptx-kind': el => { ui.ptx.kind = el.dataset.k; refreshPlusTx(); },
   'ptx-wallet': el => { ui.ptx.wallet = el.dataset.id; ui.ptx.sel = new Set(); refreshPlusTx(); },
   'ptx-coin': el => { const id = el.dataset.id; ui.ptx.sel.has(id) ? ui.ptx.sel.delete(id) : ui.ptx.sel.add(id); refreshPlusTx(); },
@@ -5710,9 +5748,10 @@ const ACT = {
   'bk-force': () => { const b = ui.form && ui.form.bkForce; if (b) restoreBackupState(b.st, { ...b.info, forced: true }); },
   'copy-ir': () => copyText(ui.irText || ''),
   'wipe': () => confirmSheet('Apagar todos os dados?', 'Aportes, carteira, lições e ajustes deste aparelho serão apagados. Exporte o backup do app antes, se quiser guardar.', 'Apagar tudo', () => { cofreLimpa(); state = defaultState(); state.updatedAt = Date.now(); persist(); cloudPush(); closeSheet(true); ui.tab = 'home'; ui.page = null; render(); obAbre(); }, true),
-  'utxo-on': () => { S().utxo = true; addDemoUtxos(); save(); render(); toast('Gestão de carteira ativada'); },
-  'toggle-utxo': () => { S().utxo = !S().utxo; if (S().utxo) addDemoUtxos(); ui.selMode = false; ui.sel.clear(); save(); if (ui.sheet && ui.sheet.kind === 'utxo-set') closeSheet(); render(); refreshSheet(); toast(S().utxo ? 'Gestão de carteira ativada' : 'Gestão de carteira desativada'); },
+  'utxo-on': () => recursoAbre('gestao', () => { S().utxo = true; addDemoUtxos(); save(); render(); toast('Gestão de carteira ativada'); }),
+  'toggle-utxo': () => { if (!S().utxo && !recursoLiberado('gestao')) return sheetConvite('gestao'); S().utxo = !S().utxo; if (S().utxo) addDemoUtxos(); ui.selMode = false; ui.sel.clear(); save(); if (ui.sheet && ui.sheet.kind === 'utxo-set') closeSheet(); render(); refreshSheet(); toast(S().utxo ? 'Gestão de carteira ativada' : 'Gestão de carteira desativada'); },
   'utxo-settings': () => sheetUtxoSettings(),
+  'sacar-config': () => recursoAbre('sacar', sheetUtxoSettings),
   'wd-notif': async el => {
     const s = S(), poe = on => { el.classList.toggle('on', on); el.setAttribute('aria-pressed', String(on)); };
     if (s.wdNotif) { s.wdNotif = false; save(); poe(false); return toast('Notificação do celular desligada'); }
@@ -5757,8 +5796,8 @@ const ACT = {
   'new-wallet': () => sheetWallet(null),
   'edit-wallet': el => sheetWallet(el.dataset.id),
   'save-wallet': saveWallet,
-  'bip329-save': () => { const t = bip329(); if (!t) return toast('Preencha TXID e vout dos UTXOs para exportar etiquetas.'); saveFile(`holdbtc100-etiquetas-bip329.${caps.downloads ? 'txt' : 'jsonl'}`, t + '\n', 'application/jsonl'); },
-  'bip329-copy': () => { const t = bip329(); if (!t) return toast('Preencha TXID e vout dos UTXOs para exportar etiquetas.'); copyText(t); },
+  'bip329-save': () => recursoAbre('etiquetas', () => { const t = bip329(); if (!t) return toast('Preencha TXID e vout dos UTXOs para exportar etiquetas.'); saveFile(`holdbtc100-etiquetas-bip329.${caps.downloads ? 'txt' : 'jsonl'}`, t + '\n', 'application/jsonl'); }),
+  'bip329-copy': () => recursoAbre('etiquetas', () => { const t = bip329(); if (!t) return toast('Preencha TXID e vout dos UTXOs para exportar etiquetas.'); copyText(t); }),
   'open-ir': () => irMenu('pilha'),
   'ir-menu': () => irMenu(ui.page === 'ir' ? 'aqui' : 'pagina'),
   'ir-pick': el => irMenuMarca(el, 'fora'),
@@ -5783,6 +5822,17 @@ const ACT = {
   'ob-bio': () => obBio(),
   'bio-beta': el => bioBeta(el.dataset.v === 'ok', el.dataset.t),
   'ob-import': () => sheetImport(),
+  'ob-modo': el => { ob.modo = el.dataset.v === 'livre' ? 'livre' : 'guiado'; obMarca(el); const h = $('#ob-modo-h'); if (h) h.textContent = modoHint(ob.modo); },
+  'convite-missao': el => { ui.revisao = false; ui.quizAberto = null; openPage('lesson', el.dataset.id); },
+  'trilha-livre': () => {
+    S().trilhaLivre = true; save(); if (ui.sheet && ui.sheet.kind === 'convite') closeSheet(); render(); refreshSheet();
+    toast('Todos os recursos liberados. Para voltar ao Modo guiado, use Configurações › Exibição.');
+  },
+  'trilha-modo': el => {
+    const livre = el.dataset.v === 'livre'; if (trilhaLivre() === livre) return;
+    S().trilhaLivre = livre; save(); render(); refreshSheet();
+    toast(livre ? 'Todos os recursos liberados' : 'Modo guiado: os recursos avançados abrem com as aulas práticas');
+  },
   'ob-go': async () => {
     if (await obConclui()) return;
     closeSheet(true); ui.tab = 'home'; ui.page = null; render();
@@ -7824,9 +7874,9 @@ function viewCarteira() {
   if (!set.utxo) return `<section class="sec"><h1 class="sec-t" style="font-size:28px">Gestão de carteira</h1>
     <p class="lead">Separe o que está na corretora do que já está em autocustódia, no celular ou numa hardware wallet.</p>
     <p class="note"><b>O app nunca pede a sua seed nem a sua chave privada.</b> A chave pública mestra é opcional: só importa os endereços e é apagada da memória logo depois.</p>
-    <div class="gc-acoes"><button class="btn btn-p block" data-act="utxo-on">Ativar gestão de carteira</button>
+    ${recursoLiberado('gestao') ? `<div class="gc-acoes"><button class="btn btn-p block" data-act="utxo-on">Ativar gestão de carteira</button>
     <button class="btn btn-q block" data-act="xpub-import" aria-describedby="gc-xi">Importar pela chave pública mestra</button>
-    <p class="hint" id="gc-xi">xpub, ypub ou zpub</p></div></section>
+    <p class="hint" id="gc-xi">xpub, ypub ou zpub</p></div>` : conviteHTML('gestao', true)}</section>
     <section class="sec" style="padding-top:0">${ksCard('hw')}</section>`;
   const c = calc(), fr = taxaRede().rate;
   setTimeout(taxaAuto, 0);
@@ -7852,7 +7902,7 @@ function viewCarteira() {
 }
 function withdrawPanel(c) {
   const set = S();
-  if (!set.wdFee) return `<div class="panel"><b>Quando sacar?</b><p class="small muted" style="margin:4px 0 10px">Informe a taxa de saque da sua corretora e o app mostra a partir de quanto vale a pena levar os sats para a sua carteira.</p><button class="btn btn-q btn-s" data-act="utxo-settings">Informar taxa de saque</button></div>`;
+  if (!set.wdFee) return `<div class="panel"><b>Quando sacar?</b><p class="small muted" style="margin:4px 0 10px">Informe a taxa de saque da sua corretora e o app mostra a partir de quanto vale a pena levar os sats para a sua carteira.</p><button class="btn btn-q btn-s" data-act="sacar-config">Informar taxa de saque</button></div>`;
   const thr = wdLimite(), ex = Math.max(0, c.ex), pct = Math.min(1, ex / thr), ready = ex >= thr;
   const per = set.monthly / c.Pr * 1e8, n = Math.ceil((thr - ex) / per);
   return `<div class="panel"><div class="sec-head"><b>Quando sacar</b><span class="small muted">taxa de saque ${esc(fmtSats(set.wdFee))} sats</span></div>
@@ -8067,7 +8117,7 @@ Object.assign(ACT, {
     t.simple = true; t.parte = false; t.outputs[0].sats = ''; if (t.feeMode === 'troco') t.feeMode = 'rate'; t.dustOk = false; t.taxaOk = null;
     txRerender();
   },
-  'mapa-abre': el => { ui.mapaArg = null; ui.mapaSel = null; ui.mapaPop = false; ui.mapaCmp = null; ui.mapaX = null; ui.mapaY = null; ACT.page(el); },
+  'mapa-abre': el => recursoAbre('mapa', () => { ui.mapaArg = null; ui.mapaSel = null; ui.mapaPop = false; ui.mapaCmp = null; ui.mapaX = null; ui.mapaY = null; ACT.page(el); }),
   'mapa-utxo': el => mapaDe('u:' + el.dataset.id),
   'mapa-tx': el => mapaDe('t:' + el.dataset.id),
   'mapa-b': el => { const k = el.dataset.k; if (ui.mapaCmp) mapaCmpToca(k); else if (ui.mapaSel !== k) mapaEscolhe(k); else if (ui.mapaPop) mapaPopFecha(); else mapaPopAbre(); },
@@ -8108,6 +8158,7 @@ Object.assign(ACT, {
 });
 
 function mapaDe(arg) {
+  if (!recursoLiberado('mapa')) return sheetConvite('mapa');
   if (ui.mapaCmp) mapaCmpFim();
   if (ui.page === 'mapa' && ui.mapa) { closeSheet(true); if (ui.mapa.nos.has(arg)) { mapaEscolhe(arg); mapaCentra(arg, true, true); } return; }
   ui.mapaArg = null; openPage('mapa', arg);
@@ -9084,7 +9135,11 @@ function xiSection() {
   return `<section class="sec"><h2 class="sec-t">Importar pela chave pública</h2><p class="small muted">Traga todos os endereços de uma carteira pela chave pública mestra (xpub, ypub ou zpub), já com o saldo, e dê nome a cada um antes de importar. Só leitura: com ela não dá para mover bitcoins.</p><button class="btn btn-q block" data-act="xpub-import">Importar pela chave pública mestra</button></section>`;
 }
 Object.assign(ACT, {
-  'xpub-import': () => { closeSheet(true); sheetXpub(); },
+  'xpub-import': () => {
+    const trava = !S().utxo && !recursoLiberado('gestao') ? 'gestao' : !recursoLiberado('importar') ? 'importar' : null;
+    if (trava) return sheetConvite(trava);
+    closeSheet(true); sheetXpub();
+  },
   'xi-ok': () => { ui.form.step = 'form'; xiRender(); },
   'xi-scan': () => { ui.form.phase = ''; xiScan(false); },
   'xi-derive': () => { ui.form.phase = ''; xiScan(true); },
