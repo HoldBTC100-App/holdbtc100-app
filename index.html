@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="App do Projeto Hold BTC 100: registre seus aportes mensais em bitcoin, acompanhe preço médio e resultado, gerencie UTXOs e aprenda autocustódia.">
 <title>Hold BTC 100</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-APtswBh7Wu+CWpAT6G2lnMRjgVz1XGXoH8paaZ6oMYU='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MK0zyEBmsE/YaLMQjoVXWQnfGkGyr8ZZ7mYAhi7bhso='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -761,25 +761,49 @@ button.io:active{background:var(--surface-2)}
 .sheet.still{animation:none}
 .ov.still{animation:none}
 a.set-row{color:inherit;text-decoration:none}
-.ob-passo{margin:6px 0 8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sheet.ob-sheet{position:relative;display:flex;flex-direction:column;height:calc(100vh - var(--ob-topo,64px));height:calc(100dvh - var(--ob-topo,64px));max-height:none;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.ob-sheet>.grab{flex:none;margin:6px auto 8px}
+.ob-sheet>.sheet-x{position:absolute;top:19px;right:12px;margin:0;float:none;z-index:1}
+.ob-sheet>#sheet-body{flex:1 0 auto;display:flex;flex-direction:column}
+.ob-sheet .ob-fim{margin-top:auto;padding-top:14px}
+.ob-sheet .ob-hero{margin:auto 0}
+@media (min-width:600px){.sheet.ob-sheet{height:auto;max-height:calc(100dvh - 48px)}}
+.ob-passo{margin:2px 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .ob-h:focus{outline:none}
-.ob-pin>.lbl,.ob-imp{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 6px}
-.ob-pin .ob-t{margin:0;font-size:15px}
-.ob-pin .note{margin:12px 0 16px}
-.ob-pin .btn+.btn{margin-top:10px}
+.ob-sheet .sub{margin-bottom:14px}
+.ob-sheet .ob-hero .sub{margin-bottom:0}
+.ob-modos{padding-top:14px}
+.ob-modos>.lbl{display:block;font-size:13.5px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.ob-rodape{margin:12px 0 0;text-wrap:pretty}
 .ob-ok{display:flex;align-items:flex-start;gap:8px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--pos-bg);color:var(--pos-ink);font-size:14.5px;font-weight:600}
 .ob-ok svg{flex:none;width:18px;height:18px;margin-top:1px}
-.ob-prefs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px 14px;margin:0 0 20px}
+.ob-ok:focus{outline:none}
+.ob-pin .ob-ok{margin:0;padding:12px 14px;min-height:58px;align-items:center}
+.ob-prefs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 14px;margin:0}
 .ob-prefs>.lbl{font-size:15px;font-weight:600;color:var(--ink)}
 .ob-prefs .seg button{padding:0 6px}
-.ob-prefs .hint{grid-column:1/-1;margin:-2px 0 0}
-.ob-imp+.btn+.hint{margin-bottom:20px}
-.ob-pin .ob-t+.btn{margin-top:14px}
+.ob-prefs .seg button.on{background:var(--surface);background:color-mix(in srgb,var(--orange) 16%,var(--surface));box-shadow:inset 0 0 0 1px rgba(247,147,26,.55);color:var(--ink);font-weight:700}
+.ob-prefs .hint{grid-column:1/-1;margin:-2px 0 0;text-wrap:pretty}
+.ob-op{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:0;padding:11px 12px 11px 14px;border:0;border-radius:14px;text-align:left;font-weight:400;color:var(--ink);background:var(--surface-2);background:color-mix(in srgb,var(--orange) 12%,var(--surface));box-shadow:inset 0 0 0 1px rgba(247,147,26,.42)}
+.ob-op+.ob-op,.ob-pin+.ob-op{margin-top:10px}
+.ob-op:active{filter:brightness(.95)}
+.ob-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--surface);color:var(--orange-txt)}
+.ob-ic svg{width:20px;height:20px}
+.ob-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ob-tt{font-weight:700;font-size:16px;line-height:1.25;text-wrap:balance}
+.ob-ds{font-size:13.5px;line-height:1.4;color:var(--muted);text-wrap:pretty}
+.ob-op.pri,.btn.ob-cta{background:var(--orange) linear-gradient(180deg,#FFAA4F 0%,var(--orange) 100%);color:#000;box-shadow:0 8px 20px -12px rgba(247,147,26,.95),inset 0 0 0 1px rgba(0,0,0,.05)}
+.ob-op.pri .ob-ic{background:rgba(255,255,255,.6);color:#000}
+.ob-op.pri .ob-ds{color:#2B1700}
+.btn.ob-cta:active{background:var(--orange-press)}
+.ob-fim .ob-explorar{margin-top:14px}
+.ob-bio-bts .btn+.btn{margin-top:10px}
+.ob-bio-bts+.hint{margin-top:10px}
+@media (max-width:340px),(max-height:700px){.ob-op{padding-left:12px;padding-right:12px}.ob-ic{display:none}}
+@media (max-width:340px){.ob-tt{font-size:15.5px}}
+@media (max-height:700px){.ob-op{min-height:52px;padding-top:8px;padding-bottom:8px}.ob-op+.ob-op,.ob-pin+.ob-op{margin-top:8px}.ob-sheet .ob-fim{padding-top:10px}.ob-fim .ob-explorar{margin-top:10px}.ob-pin .ob-ok{min-height:52px;padding-top:8px;padding-bottom:8px}}
 .note.bio-beta{background:var(--warn-bg);margin:0 0 12px}
-@media (max-width:340px){#ov .ob-imp+.btn{padding:0 10px}}
-#ov .seg.seg-s[aria-labelledby="ob-l-modo"]{display:flex}
-#ov .seg.seg-s[aria-labelledby="ob-l-modo"] button{flex:1 1 0;min-width:0;padding:0 8px}
-#ov .ob-modo-h{margin:6px 0 16px}
+.ov-fundo{position:fixed;inset:0;z-index:49;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
 .set-trilha{margin-top:14px}.set-trilha .seg{display:flex}.set-trilha .seg button{flex:1 1 0;min-width:0}
 .convite .tm-k{margin:0 0 6px}
 .convite .cv-p{margin:0 0 16px;font-size:15px;line-height:1.5;text-wrap:pretty}
@@ -2087,7 +2111,7 @@ const CORRETORAS_BR = [
 
 
 
-const APP_VERSION = '0.9.38';
+const APP_VERSION = '0.9.40';
 
 const APP_SERIE = 2;
 const APP_CANAL = 'beta';
@@ -4003,10 +4027,11 @@ function openSheet(kind, build, opts = {}) {
   const back = !from || from.kind === kind ? null : from.opts.reopen ? { open: from.opts.reopen, top: cur0 ? cur0.scrollTop : 0 } : (from.back || null);
   closeSheet(true);
   ui.sheet = { kind, build, opts, plus, back };
+  obFundo(from && from.kind === 'onboarding' ? cur0 : null);
   const ov = document.createElement('div'); ov.className = still ? 'ov still' : 'ov'; ov.id = 'ov';
   const x = opts.x ? `<button class="icon-btn sheet-x" data-act="${opts.x.act}" data-v="${opts.x.v}" aria-label="${esc(opts.x.label)}">${I.close}</button>`
     : opts.noClose ? '' : `<button class="icon-btn sheet-x" data-act="close-sheet" aria-label="Fechar">${I.close}</button>`;
-  ov.innerHTML = `<div class="sheet${still ? ' still' : ''}" tabindex="-1" role="dialog" aria-modal="true" aria-label="${esc(opts.label || '')}"><div class="grab" aria-hidden="true"></div>${x}${plus ? plusBar(plus) : ''}<div id="sheet-body">${build()}</div></div>`;
+  ov.innerHTML = `<div class="sheet${still ? ' still' : ''}${opts.cls ? ' ' + opts.cls : ''}" tabindex="-1" role="dialog" aria-modal="true" aria-label="${esc(opts.label || '')}"><div class="grab" aria-hidden="true"></div>${x}${plus ? plusBar(plus) : ''}<div id="sheet-body">${build()}</div></div>`;
   ov.addEventListener('click', e => { if (e.target === ov && !opts.noClose) closeSheet(); });
   $('#sheet-root').appendChild(ov);
   document.body.style.overflow = 'hidden';
@@ -4016,14 +4041,25 @@ function openSheet(kind, build, opts = {}) {
 }
 function refreshSheet() { if (!ui.sheet || ui.sheet.kind !== 'settings' && ui.sheet.kind !== 'price') return; const b = $('#sheet-body'), sh = $('.sheet'); if (!b) return; const top = sh.scrollTop; b.innerHTML = ui.sheet.build(); sh.scrollTop = top; }
 function closeSheet(instant = false, up = true) {
-  const ov = $('#ov'); if (!ov) { ui.sheet = null; histQueue(); syncInert(); return; }
+  const ov = $('#ov'); if (!ov) { ui.sheet = null; obFundo(); histQueue(); syncInert(); return; }
   const was = ui.sheet; ui.sheet = null; document.body.style.overflow = '';
   if (was && was.kind === 'xpub') { if (xiCtl) xiCtl.abort(); xiEsquece(ui.form && ui.form.kind === 'xpub' ? ui.form : null); }
-  if (instant) { ov.remove(); histQueue(); syncInert(); return; }
+  if (instant) { ov.remove(); queueMicrotask(() => obFundo()); histQueue(); syncInert(); return; }
   ov.classList.add('closing'); ov.firstElementChild.classList.add('closing'); setTimeout(() => ov.remove(), 170);
   if (was && was.opts.onClose) was.opts.onClose();
   if (up && was && was.back && !ui.sheet && !ui.locked) { ui.stillNext = true; was.back.open(); const sh = $('#ov .sheet'); if (sh) sh.scrollTop = was.back.top; }
-  histQueue(); syncInert();
+  obFundo(); histQueue(); syncInert();
+}
+
+function obFundo(origem) {
+  const sr = $('#sheet-root'), velho = sr && sr.querySelector(':scope > .ov-fundo');
+  const sobre = !!ui.sheet && ui.sheet.kind !== 'onboarding' && !!ui.sheet.back && ui.sheet.back.open === sheetOnboarding;
+  if (!sobre) { if (velho) velho.remove(); return; }
+  if (velho || !origem || !sr) return;
+  const c = origem.cloneNode(true); c.classList.remove('closing'); c.classList.add('still');
+  for (const e of [c, ...c.querySelectorAll('[id]')]) e.removeAttribute('id');
+  const f = document.createElement('div'); f.className = 'ov-fundo'; f.setAttribute('aria-hidden', 'true'); f.inert = true; f.appendChild(c);
+  sr.insertBefore(f, sr.firstChild);
 }
 const fv = name => { const el = $(`#sheet-body [name="${name}"]`); return el ? el.value : ''; };
 const fvn = name => numDe($(`#sheet-body [name="${name}"]`));
@@ -5372,7 +5408,7 @@ function sheetPin(mode) {
   openSheet('pin', () => `<h2>${mode === 'set' ? 'Criar PIN' : mode === 'change' ? 'Alterar PIN' : 'Remover PIN'}</h2><p class="sub">${sub}</p>
     ${needOld ? `<div class="field"><label for="p-o">PIN atual</label><input class="inp" id="p-o" name="old" type="password" inputmode="numeric" maxlength="${PIN_MAX}" autocomplete="off"></div>` : ''}
     ${mode !== 'remove' ? `<div class="field"><label for="p-n">Novo PIN</label><input class="inp" id="p-n" name="pin" type="password" inputmode="numeric" maxlength="${PIN_MAX}" autocomplete="off" data-inp="pin-forca"><p class="hint" id="pin-forca" aria-live="polite">${pinForcaHTML(0)}</p></div><div class="field"><label for="p-c">Repita o PIN</label><input class="inp" id="p-c" name="pin2" type="password" inputmode="numeric" maxlength="${PIN_MAX}" autocomplete="off"></div><p class="hint">Cada número a mais deixa o PIN 10 vezes mais difícil de adivinhar.</p>` : ''}
-    <p class="err form" hidden></p><button class="btn ${mode === 'remove' ? 'btn-d' : 'btn-p'} block" data-act="save-pin">${mode === 'remove' ? 'Remover PIN' : 'Salvar PIN'}</button>`, { label: 'PIN', focus: needOld ? '#p-o' : '#p-n' });
+    <p class="err form" hidden></p><button class="btn ${mode === 'remove' ? 'btn-d' : 'btn-p'} block${mode === 'set' && ui.sheet && ui.sheet.back && ui.sheet.back.open === sheetOnboarding ? ' ob-cta' : ''}" data-act="save-pin">${mode === 'remove' ? 'Remover PIN' : 'Salvar PIN'}</button>`, { label: 'PIN', focus: needOld ? '#p-o' : '#p-n' });
 }
 async function savePin() {
   const f = ui.form, s = S(); if (f.ocupado) return;
@@ -5397,7 +5433,9 @@ async function savePin() {
         s.pin = { len: p.length, cofre: true };
       }
     } catch (e) { return formErr('Não deu para criptografar neste navegador.'); }
-    await gravaJa(); closeSheet(); if (!ui.sheet) sheetSettings();
+    await gravaJa();
+    if (f.mode === 'set' && ui.sheet && ui.sheet.back && ui.sheet.back.open === sheetOnboarding) return bio.ok && !S().bio ? sheetObBio() : closeSheet();
+    closeSheet(); if (!ui.sheet) sheetSettings();
     toast(f.mode === 'set' ? 'PIN salvo. Seus registros agora ficam criptografados neste aparelho.' : 'PIN salvo');
   } finally { ocupa(false); }
 }
@@ -5529,115 +5567,110 @@ async function pinKey(k) {
 }
 
 
-const ob = { passo: 1, pin: false, tela1: true, bio: false, modo: 'guiado' };
+const ob = { passo: 1, cripto: true, bio: false, modo: 'guiado' };
 const BIO_SEM_INTERNET = false;
 function obAbre() {
-  ob.passo = 1; ob.pin = false; ob.modo = 'guiado'; S().offline = false; sheetOnboarding();
+  ob.passo = 1; ob.modo = 'guiado'; S().offline = false; sheetOnboarding();
 }
+function obTopo() { const t = $('.top'), b = t ? Math.round(t.getBoundingClientRect().bottom) : 0; document.documentElement.style.setProperty('--ob-topo', `${b > 0 ? b : 64}px`); }
+window.addEventListener('resize', () => { if (ui.sheet && ui.sheet.kind === 'onboarding') obTopo(); }, { passive: true });
 function sheetOnboarding() {
-  ob.tela1 = subtleOk();
-  if (!ob.tela1 || (ob.pin && S().pin && !bio.ok)) ob.passo = 2;
-  ob.pin = false;
-  openSheet('onboarding', obTela, { label: 'Boas-vindas', noClose: true, reopen: sheetOnboarding, x: { act: 'ob-go', v: 'explorar', label: 'Fechar e explorar o app' } });
+  ob.cripto = subtleOk(); obTopo();
+  openSheet('onboarding', obTela, { label: 'Boas-vindas', noClose: true, cls: 'ob-sheet', reopen: sheetOnboarding, x: { act: 'ob-go', v: 'explorar', label: 'Fechar e explorar o app' } });
 }
 const obTela = () => ob.passo === 2 ? obTela2() : obTela1();
-const obPasso = n => ob.tela1 ? `<p class="ob-passo">Passo ${n} de 2</p>` : '';
+const obPasso = n => `<p class="ob-passo">Passo ${n} de 2</p>`;
+
+const obOp = (id, act, v, ic, t, d, pri = false) => `<button class="ob-op${pri ? ' pri' : ''}" data-act="${act}"${v ? ` data-v="${v}"` : ''} aria-labelledby="ob-t-${id}" aria-describedby="ob-d-${id}"><span class="ob-ic">${ic}</span><span class="ob-tx"><span class="ob-tt" id="ob-t-${id}">${t}</span><span class="ob-ds" id="ob-d-${id}">${d}</span></span></button>`;
 function obPinOk() {
   const s = S(), soTrava = s.bio && cifrado() && !(cofre.chaves && cofre.chaves.bio);
-  return `<p class="ob-ok">${I.ok}<span>${!s.bio ? 'PIN criado. Seus registros ficam criptografados neste aparelho.'
-    : soTrava ? 'PIN e biometria ativos. Seus registros ficam criptografados neste aparelho e abrem com o PIN; aqui, a biometria só destrava o app já aberto.'
-    : 'PIN e biometria ativos. Seus registros ficam criptografados neste aparelho e abrem com a digital, o rosto ou o PIN.'}</span></p>`;
+  return `<p class="ob-ok" tabindex="-1">${I.ok}<span>${!s.bio ? 'PIN criado. Seus registros ficam criptografados neste aparelho.'
+    : soTrava ? 'PIN e biometria ativos. Os registros abrem com o PIN; aqui, a biometria só destrava o app já aberto.'
+    : 'PIN e biometria ativos. Seus registros abrem com a digital, o rosto ou o PIN.'}</span></p>`;
 }
-function obBioHTML() {
-  if (!bio.ok || S().bio) return `<button class="btn btn-p block" data-act="ob-passo" data-v="2">Continuar</button>`;
-  return `<span class="lbl ob-bio">Desbloqueio por biometria (opcional)</span>
-      <p class="ob-t">Abra o app com a digital ou o rosto do aparelho. O PIN continua valendo e abre o app sempre que a biometria não puder.</p>
-      <button class="btn btn-p block" data-act="ob-bio">Ativar a biometria</button>
-      <button class="btn btn-q block" data-act="ob-passo" data-v="2">Continuar sem biometria</button>
-      <p class="hint">Dá para ativar depois, em Configurações › Segurança.</p>`;
-}
+
+const OB_MODOS = [
+  ['guiado', 'Versão guiada (recomendado)', 'Foco nos aportes mensais. Recursos avançados abrem conforme você avança na trilha educativa.', I.book],
+  ['livre', 'Versão completa (tudo liberado)', 'Acesso imediato à gestão de carteira e Mapa&nbsp;dos&nbsp;sats.', I.mapa]
+];
 function obTela1() {
-  return `${obPasso(1)}<img src="${LOGO}" alt="" width="64" style="display:block;margin:2px 0 10px"><h2 class="ob-h" tabindex="-1">Boas-vindas ao Hold&nbsp;BTC&nbsp;100</h2>
-    <p class="sub">Um valor fixo em bitcoin todo mês, registrado aqui e guardado no longo prazo. Seus dados ficam neste aparelho, sem cadastro.</p>
-    <div class="ob-pin"><span class="lbl">Proteção com PIN (recomendado)</span>${S().pin ? obPinOk() + obBioHTML()
-    : `<p class="ob-t">Com o PIN, seus registros ficam criptografados neste aparelho: sem ele, ninguém os abre, nem o app. Só números, quantos você quiser: quanto mais dígitos, mais difícil descobrir.</p>
-      <p class="note">Se você esquecer o PIN, só dá para apagar os dados e restaurar um backup do app.</p>
-      <button class="btn btn-p block" data-act="ob-pin">Criar um PIN</button>
-      <button class="btn btn-q block" data-act="ob-passo" data-v="2">Continuar sem PIN</button>
-      <p class="hint">É opcional: dá para criar depois, em Configurações › Segurança.</p>`}</div>`;
+  return `${obPasso(1)}<div class="ob-hero"><img src="${LOGO}" alt="" width="64" style="display:block;margin:2px 0 10px"><h2 class="ob-h" tabindex="-1">Boas-vindas ao Hold&nbsp;BTC&nbsp;100</h2>
+    <p class="sub">Um valor fixo em bitcoin todo mês, registrado aqui e guardado no longo prazo. Seus dados ficam neste aparelho, sem cadastro.</p></div>
+    <div class="ob-modos" role="group" aria-labelledby="ob-l-modo"><span class="lbl" id="ob-l-modo">Escolha como quer começar</span>
+    ${OB_MODOS.map(([v, t, d, ic]) => obOp(v, 'ob-modo', v, ic, t, d, v === 'guiado')).join('')}
+    <p class="hint ob-rodape">É opcional: dá para mudar depois em Configurações&nbsp;› Exibição.</p></div>`;
+}
+
+const obPinBloco = () => S().pin ? obPinOk() : obOp('pin', 'ob-pin', '', I.cadeado, 'Criar um PIN', 'Recomendado: criptografa seus registros.');
+
+function sheetObBio() {
+  const off = S().offline === true;
+  openSheet('ob-bio', () => `${obPinOk()}<h2>Desbloqueio por biometria</h2>
+    <p class="sub">Abra o app com a digital ou o rosto do aparelho. O PIN continua valendo.</p>
+    ${bioBetaPede() ? `<p class="note bio-beta">${!navigator.onLine ? 'Este aparelho está sem internet agora. ' : ''}Durante o beta, enquanto o app funciona como página da web, o desbloqueio por biometria não está disponível sem internet: sem conexão, só o PIN abre o app.${off ? ' Para ativá-la, o app fica Online.' : ''}</p>` : ''}
+    <div class="ob-bio-bts"><button class="btn btn-p block ob-cta" data-act="ob-bio">${off ? 'Ficar online e ativar' : 'Ativar a biometria'}</button><button class="btn btn-q block" data-act="ob-bio-nao">Agora não</button></div>
+    <p class="hint">Dá para ativar depois, em Configurações&nbsp;› Segurança.</p>`, { label: 'Desbloqueio por biometria' });
 }
 async function obBio() {
   if (ob.bio || !S().pin || !bio.ok) return;
-  if (bioBetaPede()) return sheetBioBeta('ob1');
-  await obBioAtiva();
-}
-async function obBioAtiva() {
-  ob.bio = true; const b = $('#sheet-body [data-act="ob-bio"]'); if (b) b.disabled = true;
+  const s = S(), antes = s.offline; ob.bio = true; for (const b of $$('#sheet-body .btn')) b.disabled = true;
+  s.offline = false;
   try { await bioRegister(); } finally { ob.bio = false; }
-  if (!ui.sheet || ui.sheet.kind !== 'onboarding' || ob.passo !== 1) return;
-  const c = $('#sheet-body'); if (!c) return; c.innerHTML = obTela();
-  const f = c.querySelector('.btn-p'); if (f) f.focus({ preventScroll: true });
+  if (!s.bio) s.offline = antes;
+  if (ui.sheet && ui.sheet.kind === 'ob-bio') closeSheet();
 }
 
-const BIO_ATIVAR = new Set(['ob1', 'seg']);
 const bioBetaPede = () => !BIO_SEM_INTERNET && (S().offline === true || !navigator.onLine);
 const bioBetaSai = () => !BIO_SEM_INTERNET && !!S().bio;
 function sheetBioBeta(ctx) {
-  const ativar = BIO_ATIVAR.has(ctx), agora = ativar && !navigator.onLine ? 'Este aparelho está sem internet agora. ' : '';
+  const ativar = ctx === 'seg', agora = ativar && !navigator.onLine ? 'Este aparelho está sem internet agora. ' : '';
+  const noOb = ctx === 'obNet';
   openSheet('bio-beta', () => `<h2>Biometria sem internet</h2>
     <p class="note bio-beta">Durante o beta, enquanto o app funciona como página da web, o desbloqueio por biometria não está disponível sem internet: sem conexão, só o PIN abre o app.</p>
     <p class="sub">${agora}<b>Confirmar</b> deixa o app no modo 100% offline, sem a biometria; o PIN continua abrindo o app. <b>Ficar online</b> mantém a conexão Online ${ativar ? 'e ativa a biometria' : 'e a biometria ativa'}.</p>
-    <div class="btn-row"><button class="btn btn-p" data-act="bio-beta" data-v="ok" data-t="${ctx}">Confirmar</button><button class="btn btn-o" data-act="bio-beta" data-v="on" data-t="${ctx}">Ficar online</button></div>`, { label: 'Biometria sem internet' });
+    <div class="btn-row"><button class="btn btn-p${noOb ? ' ob-cta' : ''}" data-act="bio-beta" data-v="ok" data-t="${ctx}">Confirmar</button><button class="btn ${noOb ? 'btn-q' : 'btn-o'}" data-act="bio-beta" data-v="on" data-t="${ctx}">Ficar online</button></div>`, { label: 'Biometria sem internet' });
 }
 async function bioBeta(confirma, ctx) {
-  const s = S(), noOb = ctx === 'ob1' || ctx === 'ob2', antes = s.offline, tinhaBio = !!s.bio, volta = ui.sheet && ui.sheet.back;
+  const s = S(), noOb = ctx === 'obNet', antes = s.offline, tinhaBio = !!s.bio, volta = ui.sheet && ui.sheet.back;
   s.offline = confirma;
   if (confirma && tinhaBio) { s.bio = null; if (cofre.chaves) cofre.chaves = { pin: cofre.chaves.pin }; }
   if (!noOb && s.offline !== antes) { setSwOffline(s.offline); if (!s.offline) { netStart(); cloudSchedule(); } render(); }
   if (s.offline !== antes && !noOb || confirma && tinhaBio) save();
-  if (confirma && ctx === 'ob1') ob.passo = 2;
   closeSheet(true);
-  if (volta) { ui.stillNext = true; volta.open(); const sh = $('#ov .sheet'); if (sh) sh.scrollTop = confirma && ctx === 'ob1' ? 0 : volta.top; }
+  if (volta) { ui.stillNext = true; volta.open(); const sh = $('#ov .sheet'); if (sh) sh.scrollTop = volta.top; }
   if (confirma) return toast('Modo 100% offline: sem a biometria, o PIN abre o app.');
-  if (ctx === 'ob1') await obBioAtiva(); else if (ctx === 'seg') await bioRegister();
+  if (ctx === 'seg') await bioRegister();
   else if (!noOb && antes == null) toast('Online: o app passa a buscar a cotação e as taxas da rede sozinho.');
 }
 function obTela2() {
   const s = S(), net = s.offline ? 'off' : 'on';
   const seg = (k, v, ops) => `<div class="seg seg-s" role="group" aria-labelledby="ob-l-${k}">${ops.map(([x, l]) => `<button class="${v === x ? 'on' : ''}" data-act="ob-${k}" data-v="${x}" aria-pressed="${v === x}">${l}</button>`).join('')}</div>`;
-  return `${obPasso(2)}${ob.tela1 ? '' : `<img src="${LOGO}" alt="" width="64" style="display:block;margin:2px 0 10px">`}<h2 class="ob-h" tabindex="-1">${ob.tela1 ? 'Preferências' : 'Boas-vindas ao Hold&nbsp;BTC&nbsp;100'}</h2>
-    <p class="sub">Como ver os valores e se o app usa a internet. Tudo muda depois, em Configurações.</p>
-    ${s.pin ? obPinOk() : ''}
+  return `${obPasso(2)}<h2 class="ob-h" tabindex="-1">${ob.cripto ? 'Preferências e PIN' : 'Preferências'}</h2>
+    <p class="sub">Tudo muda depois, em Configurações.</p>
     <div class="ob-prefs">
       <span class="lbl" id="ob-l-cur">Moeda</span>${seg('cur', s.currency, [['BRL', 'R$'], ['USD', 'US$']])}
       <span class="lbl" id="ob-l-unit">Unidade</span>${seg('unit', s.unit, [['sats', 'sats'], ['btc', 'BTC']])}
       <span class="lbl" id="ob-l-net">Conexão</span>${seg('net', net, [['on', 'Online'], ['off', '100% offline']])}
       <p class="hint" id="ob-net-h" aria-live="polite">${netHint(s.offline)}</p>
     </div>
-    <span class="lbl ob-imp">Já tem registros?</span>
-    <button class="btn btn-o block" data-act="ob-import">Importar planilha ou backup do app</button>
-    <p class="hint">Planilha do Hold BTC 100 (.xlsx), arquivo CSV ou cópia dos registros do app (.json).</p>
-    <span class="lbl ob-imp" id="ob-l-modo">Recursos do app</span>${seg('modo', ob.modo, [['guiado', 'Modo guiado'], ['livre', 'Tudo liberado']])}
-    <p class="hint ob-modo-h" id="ob-modo-h" aria-live="polite">${modoHint(ob.modo)}</p>
-    <button class="btn btn-p block ob-explorar" data-act="ob-go" data-v="explorar">Começar a explorar o aplicativo</button>`;
+    <div class="ob-fim">${ob.cripto ? `<div class="ob-pin">${obPinBloco()}</div>` : ''}
+    ${obOp('imp', 'ob-import', '', I.doc, 'Importar planilha ou backup do app', 'Já tem registros? Traga-os para cá.')}
+    <button class="btn btn-p block ob-cta ob-explorar" data-act="ob-go" data-v="explorar">Começar a explorar o aplicativo</button></div>`;
 }
-
-const modoHint = m => m === 'livre' ? 'Acesso imediato à gestão de carteira, UTXOs e Mapa dos sats.'
-  : 'Recomendado: foco nos aportes; recursos avançados abrem conforme você avança na trilha.';
 function netHint(off) {
-  return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `Depois das boas-vindas, o app busca a cotação e as taxas da rede sozinho (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`;
+  return off ? `O app não se conecta à internet. Você informa a cotação quando quiser.${IN_CLAUDE ? ' Nesta prévia, os dados ficam só neste aparelho.' : ''}` : `Depois das boas-vindas, o app busca a cotação e as taxas da rede (CoinGecko, Binance e mempool.space).${IN_CLAUDE ? ' Nesta prévia, os dados também ficam guardados na sua conta do Claude.' : ''}`;
 }
 function obVai(n) {
   if (!ui.sheet || ui.sheet.kind !== 'onboarding') return;
-  ob.passo = ob.tela1 ? n : 2; const b = $('#sheet-body'), sh = $('#ov .sheet'); if (b) b.innerHTML = obTela();
+  ob.passo = n; const b = $('#sheet-body'), sh = $('#ov .sheet'); if (b) b.innerHTML = obTela();
   if (sh) sh.scrollTop = 0; const h = b && b.querySelector('.ob-h'); if (h) h.focus({ preventScroll: true });
   histQueue();
 }
-const obExtra = () => ob.passo === 2 && ob.tela1 && !!ui.sheet && (ui.sheet.kind === 'onboarding' || !!(ui.sheet.back && ui.sheet.back.open === sheetOnboarding)) ? 1 : 0;
+const obExtra = () => ob.passo === 2 && !!ui.sheet && (ui.sheet.kind === 'onboarding' || !!(ui.sheet.back && ui.sheet.back.open === sheetOnboarding)) ? 1 : 0;
 function obMarca(el) { for (const b of el.parentNode.children) { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', String(b === el)); } }
 
 async function obConclui() {
-  const s = S(); s.onboarded = true; s.trilhaLivre = ob.modo === 'livre';
+  const s = S(); s.onboarded = true; s.trilhaLivre = ob.passo === 2 && ob.modo === 'livre';
   if (IN_CLAUDE && s.offline === false && !cloudTried && await initCloud()) { netStart(); return true; }
   save(); setSwOffline(s.offline === true); netStart(); return false;
 }
@@ -5810,19 +5843,19 @@ const ACT = {
   'pin-del': () => { pinBuf = pinBuf.slice(0, -1); $$('#pin-dots i').forEach((d, i) => d.classList.toggle('f', i < pinBuf.length)); },
   'pin-bio': tryBio,
   'pin-forgot': lockForgot, 'pin-back': () => lockPad(), 'pin-wipe': pinWipe,
-  'ob-passo': el => obVai(+el.dataset.v),
+  'ob-modo': el => { ob.modo = el.dataset.v === 'livre' ? 'livre' : 'guiado'; obVai(2); },
   'ob-cur': el => { if (state.aportes.length) return; S().currency = el.dataset.v; obMarca(el); },
   'ob-unit': el => { S().unit = el.dataset.v; obMarca(el); },
   'ob-net': el => {
     const off = el.dataset.v === 'off';
-    if (off && !S().offline && bioBetaSai()) return sheetBioBeta('ob2');
+    if (off && !S().offline && bioBetaSai()) return sheetBioBeta('obNet');
     S().offline = off; obMarca(el); const h = $('#ob-net-h'); if (h) h.textContent = netHint(off);
   },
-  'ob-pin': () => { ob.pin = true; sheetPin('set'); },
+  'ob-pin': () => sheetPin('set'),
   'ob-bio': () => obBio(),
+  'ob-bio-nao': () => closeSheet(),
   'bio-beta': el => bioBeta(el.dataset.v === 'ok', el.dataset.t),
   'ob-import': () => sheetImport(),
-  'ob-modo': el => { ob.modo = el.dataset.v === 'livre' ? 'livre' : 'guiado'; obMarca(el); const h = $('#ob-modo-h'); if (h) h.textContent = modoHint(ob.modo); },
   'convite-missao': el => { ui.revisao = false; ui.quizAberto = null; openPage('lesson', el.dataset.id); },
   'trilha-livre': () => {
     S().trilhaLivre = true; save(); if (ui.sheet && ui.sheet.kind === 'convite') closeSheet(); render(); refreshSheet();
